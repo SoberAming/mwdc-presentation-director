@@ -1,0 +1,9 @@
+{
+  "file": "examples/v15/verified/composition-narrative-demo.pptx",
+  "sha256": "f3104235e9644e56f7ebadcdecea4ff2e84d32605ff212370115bfb8bd58ce4d",
+  "errors": [],
+  "warnings": [],
+  "slides": 9,
+  "edges_checked": 6,
+  "status": "PASS_STRUCTURAL_ONLY"
+}

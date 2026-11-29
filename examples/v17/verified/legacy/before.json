@@ -1,0 +1,198 @@
+{
+  "status": "REVIEW_REQUIRED",
+  "pptx_sha256": "94107ef956ed823c4d35f70cd8c4afa9e5972db8a3dd6b02d9518d1f122b8388",
+  "pdf_sha256": "01a47d5f8df9908ec7e3ce675b774249e4b545a64e3171fd85a9e5dc290afa78",
+  "rules": [
+    {
+      "label": "同页标题、正文、页脚真实文字起点",
+      "metric": "origin_x",
+      "status": "UNVERIFIED",
+      "drift_pt": 0.0,
+      "tolerance_pt": 0.5,
+      "measurements": [
+        {
+          "ref": {
+            "page": 2,
+            "name": "footer"
+          },
+          "value_pt": 54.72,
+          "fonts": [
+            "Calibri"
+          ]
+        }
+      ],
+      "unverified": [
+        {
+          "ref": {
+            "page": 2,
+            "name": "title"
+          },
+          "reason": "0 exact first-paragraph matches; may be wrapped, split, duplicated, or rasterized"
+        },
+        {
+          "ref": {
+            "page": 2,
+            "name": "body"
+          },
+          "reason": "0 exact first-paragraph matches; may be wrapped, split, duplicated, or rasterized"
+        }
+      ]
+    },
+    {
+      "label": "同页标题、正文、页脚真实文字起点",
+      "metric": "origin_x",
+      "status": "UNVERIFIED",
+      "drift_pt": 0.0,
+      "tolerance_pt": 0.5,
+      "measurements": [
+        {
+          "ref": {
+            "page": 3,
+            "name": "footer"
+          },
+          "value_pt": 54.72,
+          "fonts": [
+            "Calibri"
+          ]
+        }
+      ],
+      "unverified": [
+        {
+          "ref": {
+            "page": 3,
+            "name": "title"
+          },
+          "reason": "0 exact first-paragraph matches; may be wrapped, split, duplicated, or rasterized"
+        },
+        {
+          "ref": {
+            "page": 3,
+            "name": "body"
+          },
+          "reason": "0 exact first-paragraph matches; may be wrapped, split, duplicated, or rasterized"
+        }
+      ]
+    },
+    {
+      "label": "同页标题、正文、页脚真实文字起点",
+      "metric": "origin_x",
+      "status": "UNVERIFIED",
+      "drift_pt": 0.0,
+      "tolerance_pt": 0.5,
+      "measurements": [
+        {
+          "ref": {
+            "page": 4,
+            "name": "footer"
+          },
+          "value_pt": 54.72,
+          "fonts": [
+            "Calibri"
+          ]
+        }
+      ],
+      "unverified": [
+        {
+          "ref": {
+            "page": 4,
+            "name": "title"
+          },
+          "reason": "0 exact first-paragraph matches; may be wrapped, split, duplicated, or rasterized"
+        },
+        {
+          "ref": {
+            "page": 4,
+            "name": "body"
+          },
+          "reason": "0 exact first-paragraph matches; may be wrapped, split, duplicated, or rasterized"
+        }
+      ]
+    },
+    {
+      "label": "P2 首行基线",
+      "metric": "baseline_y",
+      "status": "UNVERIFIED",
+      "drift_pt": 0.0,
+      "tolerance_pt": 0.5,
+      "measurements": [
+        {
+          "ref": {
+            "page": 2,
+            "name": "diagram-label-0"
+          },
+          "value_pt": 172.97,
+          "fonts": [
+            "MicrosoftYaHei-Bold"
+          ]
+        }
+      ],
+      "unverified": [
+        {
+          "ref": {
+            "page": 2,
+            "name": "body"
+          },
+          "reason": "0 exact first-paragraph matches; may be wrapped, split, duplicated, or rasterized"
+        }
+      ]
+    },
+    {
+      "label": "P3 首行基线",
+      "metric": "baseline_y",
+      "status": "UNVERIFIED",
+      "drift_pt": 0.0,
+      "tolerance_pt": 0.5,
+      "measurements": [
+        {
+          "ref": {
+            "page": 3,
+            "name": "diagram-label-0"
+          },
+          "value_pt": 172.97,
+          "fonts": [
+            "MicrosoftYaHei-Bold"
+          ]
+        }
+      ],
+      "unverified": [
+        {
+          "ref": {
+            "page": 3,
+            "name": "body"
+          },
+          "reason": "0 exact first-paragraph matches; may be wrapped, split, duplicated, or rasterized"
+        }
+      ]
+    },
+    {
+      "label": "P4 首行基线",
+      "metric": "baseline_y",
+      "status": "UNVERIFIED",
+      "drift_pt": 0.0,
+      "tolerance_pt": 0.5,
+      "measurements": [
+        {
+          "ref": {
+            "page": 4,
+            "name": "diagram-label-0"
+          },
+          "value_pt": 172.97,
+          "fonts": [
+            "MicrosoftYaHei-Bold"
+          ]
+        }
+      ],
+      "unverified": [
+        {
+          "ref": {
+            "page": 4,
+            "name": "body"
+          },
+          "reason": "0 exact first-paragraph matches; may be wrapped, split, duplicated, or rasterized"
+        }
+      ]
+    }
+  ],
+  "limits": "Actual PDF text origins, not visual ink or full overflow detection. Exact unique first paragraph only. Font fallback, clipping, complex slides and PowerPoint renderer parity still require visual review.",
+  "renderer": "Microsoft PowerPoint"
+}

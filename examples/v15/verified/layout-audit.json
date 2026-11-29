@@ -1,0 +1,9 @@
+{
+  "status": "PASS_GEOMETRY_ONLY",
+  "file_sha256": "f3104235e9644e56f7ebadcdecea4ff2e84d32605ff212370115bfb8bd58ce4d",
+  "objects_checked": 154,
+  "text_boxes_checked": 93,
+  "errors": [],
+  "warnings": [],
+  "limits": "Top-level geometry only. Does not measure actual text ink/overflow, inherited master objects, chart internals, groups, rendered occlusion, contrast, reading order or aesthetic quality. Inspect actual renders."
+}

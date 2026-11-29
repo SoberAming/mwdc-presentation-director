@@ -1,0 +1,420 @@
+{
+  "version": "1.5",
+  "slide_size": [
+    13.333333,
+    7.5
+  ],
+  "locked_order": true,
+  "slides": [
+    {
+      "page": 1,
+      "id": "cover",
+      "role": "cover",
+      "takeaway": "让内容成为视觉。",
+      "relation": "statement",
+      "source_refs": [],
+      "layout": "hero-asymmetric",
+      "alternatives": [
+        "hero-centered"
+      ],
+      "focus": "hero",
+      "intent": "独立品牌主视觉与文本安全区，主体偏右或镜像",
+      "theme": "dark",
+      "density": "low",
+      "estimated_copy_units": 22,
+      "slots": {
+        "identity": [
+          0.73333,
+          0.45,
+          5.33333,
+          0.675
+        ],
+        "title": [
+          0.73333,
+          2.025,
+          6.0,
+          2.325
+        ],
+        "subtitle": [
+          0.73333,
+          4.65,
+          5.73333,
+          1.275
+        ],
+        "hero": [
+          7.06667,
+          0.525,
+          5.6,
+          6.15
+        ],
+        "footer": [
+          0.73333,
+          7.05,
+          11.86667,
+          0.2625
+        ]
+      },
+      "issues": []
+    },
+    {
+      "page": 2,
+      "id": "thesis",
+      "role": "statement",
+      "takeaway": "视觉的专业度，来自信息的秩序。",
+      "relation": "statement",
+      "source_refs": [],
+      "layout": "typographic-statement",
+      "alternatives": [],
+      "focus": "title",
+      "intent": "一句核心观点，少量文字与充足留白；无需强行配图",
+      "theme": "light",
+      "density": "low",
+      "estimated_copy_units": 35,
+      "slots": {
+        "identity": [
+          0.73333,
+          0.45,
+          11.86667,
+          0.525
+        ],
+        "title": [
+          0.73333,
+          1.8,
+          11.86667,
+          2.7
+        ],
+        "subtitle": [
+          0.73333,
+          4.95,
+          10.93333,
+          1.275
+        ],
+        "footer": [
+          0.73333,
+          7.05,
+          11.86667,
+          0.2625
+        ]
+      },
+      "issues": []
+    },
+    {
+      "page": 3,
+      "id": "compare",
+      "role": "compare",
+      "takeaway": "同一信息，不同的阅读路径。",
+      "relation": "comparison",
+      "source_refs": [],
+      "layout": "balanced-compare",
+      "alternatives": [
+        "stacked-compare"
+      ],
+      "focus": "right",
+      "intent": "两个方案共享对齐轴、同口径比较；右侧高亮不代表虚构优势",
+      "theme": "light",
+      "density": "low",
+      "estimated_copy_units": 27,
+      "slots": {
+        "header": [
+          0.73333,
+          0.375,
+          11.86667,
+          1.05
+        ],
+        "left": [
+          0.73333,
+          1.875,
+          5.66667,
+          4.5
+        ],
+        "right": [
+          6.93333,
+          1.875,
+          5.66667,
+          4.5
+        ],
+        "footer": [
+          0.73333,
+          7.05,
+          11.86667,
+          0.2625
+        ]
+      },
+      "issues": []
+    },
+    {
+      "page": 4,
+      "id": "section",
+      "role": "section",
+      "takeaway": "从单页设计到整套叙事",
+      "relation": "statement",
+      "source_refs": [],
+      "layout": "section-number",
+      "alternatives": [],
+      "focus": "title",
+      "intent": "以章节编号、短标题与品牌母题形成呼吸页",
+      "theme": "dark",
+      "density": "low",
+      "estimated_copy_units": 19,
+      "slots": {
+        "identity": [
+          0.73333,
+          0.45,
+          11.86667,
+          0.6
+        ],
+        "number": [
+          0.73333,
+          1.65,
+          2.93333,
+          2.4
+        ],
+        "title": [
+          4.0,
+          2.025,
+          8.66667,
+          1.875
+        ],
+        "subtitle": [
+          4.0,
+          4.5,
+          8.66667,
+          1.35
+        ],
+        "footer": [
+          0.73333,
+          7.05,
+          11.86667,
+          0.2625
+        ]
+      },
+      "issues": []
+    },
+    {
+      "page": 5,
+      "id": "process",
+      "role": "diagram",
+      "takeaway": "构图决策先于制作。",
+      "relation": "sequence",
+      "source_refs": [],
+      "layout": "diagram-stage",
+      "alternatives": [
+        "diagram-full"
+      ],
+      "focus": "visual",
+      "intent": "核心关系图占主舞台，留足标签和方向可读空间",
+      "theme": "light",
+      "density": "low",
+      "estimated_copy_units": 31,
+      "slots": {
+        "header": [
+          0.73333,
+          0.375,
+          11.86667,
+          1.05
+        ],
+        "visual": [
+          0.73333,
+          1.725,
+          11.86667,
+          4.125
+        ],
+        "takeaway": [
+          0.73333,
+          6.15,
+          11.86667,
+          0.5625
+        ],
+        "footer": [
+          0.73333,
+          7.05,
+          11.86667,
+          0.2625
+        ]
+      },
+      "issues": []
+    },
+    {
+      "page": 6,
+      "id": "layers",
+      "role": "editorial",
+      "takeaway": "有质感，也要保持核心信息可编辑。",
+      "relation": "hierarchy",
+      "source_refs": [],
+      "layout": "editorial-split",
+      "alternatives": [
+        "editorial-stack"
+      ],
+      "focus": "visual",
+      "intent": "图为主体，文字只解释视觉结论；可镜像，不压图",
+      "theme": "light",
+      "density": "low",
+      "estimated_copy_units": 34,
+      "slots": {
+        "header": [
+          0.73333,
+          0.375,
+          11.86667,
+          1.05
+        ],
+        "text": [
+          0.73333,
+          1.875,
+          4.66667,
+          4.575
+        ],
+        "visual": [
+          5.86667,
+          1.725,
+          6.73333,
+          4.875
+        ],
+        "footer": [
+          0.73333,
+          7.05,
+          11.86667,
+          0.2625
+        ]
+      },
+      "issues": []
+    },
+    {
+      "page": 7,
+      "id": "atlas",
+      "role": "data",
+      "takeaway": "已有的知识库，是构图决策的基础。",
+      "relation": "statement",
+      "source_refs": [
+        "自拟关系图谱目录"
+      ],
+      "layout": "metric-led",
+      "alternatives": [
+        "editorial-stack",
+        "editorial-split"
+      ],
+      "focus": "metric",
+      "intent": "一个真实关键数字作为焦点，其余证据保持次级；无数据不使用",
+      "theme": "light",
+      "density": "low",
+      "estimated_copy_units": 37,
+      "slots": {
+        "header": [
+          0.73333,
+          0.375,
+          11.86667,
+          1.05
+        ],
+        "metric": [
+          0.73333,
+          1.875,
+          5.73333,
+          4.5
+        ],
+        "support": [
+          7.06667,
+          1.875,
+          5.53333,
+          4.5
+        ],
+        "footer": [
+          0.73333,
+          7.05,
+          11.86667,
+          0.2625
+        ]
+      },
+      "issues": []
+    },
+    {
+      "page": 8,
+      "id": "path",
+      "role": "roadmap",
+      "takeaway": "每一份成品都要经过四次决策。",
+      "relation": "sequence",
+      "source_refs": [],
+      "layout": "timeline-spine",
+      "alternatives": [
+        "diagram-full",
+        "diagram-stage"
+      ],
+      "focus": "visual",
+      "intent": "阶段沿一条明确的时间或执行轴组织，里程碑与动作分层",
+      "theme": "light",
+      "density": "low",
+      "estimated_copy_units": 29,
+      "slots": {
+        "header": [
+          0.73333,
+          0.375,
+          11.86667,
+          1.05
+        ],
+        "visual": [
+          0.73333,
+          2.025,
+          11.86667,
+          3.825
+        ],
+        "takeaway": [
+          0.73333,
+          6.15,
+          11.86667,
+          0.5625
+        ],
+        "footer": [
+          0.73333,
+          7.05,
+          11.86667,
+          0.2625
+        ]
+      },
+      "issues": []
+    },
+    {
+      "page": 9,
+      "id": "closing",
+      "role": "closing",
+      "takeaway": "从能生成，到会表达。",
+      "relation": "statement",
+      "source_refs": [],
+      "layout": "typographic-statement",
+      "alternatives": [
+        "hero-centered"
+      ],
+      "focus": "title",
+      "intent": "一句核心观点，少量文字与充足留白；无需强行配图",
+      "theme": "dark",
+      "density": "low",
+      "estimated_copy_units": 18,
+      "slots": {
+        "identity": [
+          0.73333,
+          0.45,
+          11.86667,
+          0.525
+        ],
+        "title": [
+          0.73333,
+          1.8,
+          11.86667,
+          2.7
+        ],
+        "subtitle": [
+          0.73333,
+          4.95,
+          10.93333,
+          1.275
+        ],
+        "footer": [
+          0.73333,
+          7.05,
+          11.86667,
+          0.2625
+        ]
+      },
+      "issues": []
+    }
+  ],
+  "rhythm_notes": [],
+  "limits": "Planning geometry and heuristics only; actual typography, optical alignment, semantic arrows, image crop/contrast, and brand contract need render QA."
+}

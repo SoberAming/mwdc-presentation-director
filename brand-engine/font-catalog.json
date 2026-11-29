@@ -1,0 +1,31 @@
+{
+  "version":"1.4.0",
+  "policy":"Select available faces using their actual glyphs. Confirm the exact installed version and its document embedding rights.",
+  "families":[
+    {"id":"source-han-sans","names":["Source Han Sans SC","Source Han Sans CN","思源黑体"],"scripts":["cjk","latin"],"license":"OFL-1.1","license_url":null},
+    {"id":"noto-sans-sc","names":["Noto Sans CJK SC","Noto Sans SC"],"scripts":["cjk","latin"],"license":"OFL-1.1 (current official releases)","license_url":null},
+    {"id":"source-han-serif","names":["Source Han Serif SC","Source Han Serif CN","思源宋体"],"scripts":["cjk","latin"],"license":"OFL-1.1","license_url":null},
+    {"id":"noto-serif-sc","names":["Noto Serif CJK SC","Noto Serif SC"],"scripts":["cjk","latin"],"license":"OFL-1.1 (current official releases)","license_url":null},
+    {"id":"inter","names":["Inter"],"scripts":["latin"],"license":"OFL-1.1","license_url":null},
+    {"id":"plex-sans","names":["IBM Plex Sans"],"scripts":["latin"],"license":"OFL-1.1","license_url":null},
+    {"id":"montserrat","names":["Montserrat"],"scripts":["latin"],"license":"OFL-1.1","license_url":null},
+    {"id":"lora","names":["Lora"],"scripts":["latin"],"license":"OFL-1.1","license_url":null},
+    {"id":"archivo-narrow","names":["Archivo Narrow"],"scripts":["latin"],"license":"OFL-1.1","license_url":null},
+    {"id":"plex-mono","names":["IBM Plex Mono"],"scripts":["latin"],"license":"OFL-1.1","license_url":null},
+    {"id":"manrope","names":["Manrope"],"scripts":["latin"],"license":"OFL-1.1","license_url":null}
+  ],
+  "profiles":{
+    "enterprise-tech":{"cjk_title":["source-han-sans","noto-sans-sc"],"cjk_body":["source-han-sans","noto-sans-sc"],"latin_title":["inter","plex-sans","montserrat"],"latin_body":["inter","plex-sans"]},
+    "consulting":{"cjk_title":["source-han-sans","noto-sans-sc"],"cjk_body":["source-han-sans","noto-sans-sc"],"latin_title":["inter","plex-sans"],"latin_body":["inter","plex-sans"]},
+    "keynote-minimal":{"cjk_title":["source-han-sans","noto-sans-sc"],"cjk_body":["source-han-sans","noto-sans-sc"],"latin_title":["montserrat","inter","plex-sans"],"latin_body":["inter","plex-sans"]},
+    "editorial":{"cjk_title":["source-han-serif","noto-serif-sc","source-han-sans","noto-sans-sc"],"cjk_body":["source-han-sans","noto-sans-sc"],"latin_title":["inter","plex-sans"],"latin_body":["inter","plex-sans"]},
+    "industrial":{"cjk_title":["source-han-sans","noto-sans-sc"],"cjk_body":["source-han-sans","noto-sans-sc"],"latin_title":["plex-sans","inter"],"latin_body":["plex-sans","inter"]},
+    "premium-brand":{"cjk_title":["source-han-serif","noto-serif-sc","source-han-sans","noto-sans-sc"],"cjk_body":["source-han-sans","noto-sans-sc"],"latin_title":["inter","plex-sans"],"latin_body":["inter","plex-sans"]},
+    "digital-service":{"cjk_title":["source-han-sans","noto-sans-sc"],"cjk_body":["source-han-sans","noto-sans-sc"],"latin_title":["inter","montserrat","plex-sans"],"latin_body":["inter","plex-sans"]},
+    "research":{"cjk_title":["source-han-sans","noto-sans-sc"],"cjk_body":["source-han-sans","noto-sans-sc"],"latin_title":["inter","plex-sans"],"latin_body":["inter","plex-sans"]},
+    "editorial-book":{"cjk_title":["source-han-serif","noto-serif-sc","source-han-sans","noto-sans-sc"],"cjk_body":["source-han-sans","noto-sans-sc"],"latin_title":["lora","inter","plex-sans"],"latin_body":["inter","plex-sans"],"roles":{"hero":{"size_pt":50,"weight":600},"title":{"size_pt":34},"number":{"latin":["plex-mono","inter","plex-sans"],"size_pt":42}}},
+    "cinematic-stage":{"cjk_title":["source-han-sans","noto-sans-sc"],"cjk_body":["source-han-sans","noto-sans-sc"],"latin_title":["archivo-narrow","montserrat","inter","plex-sans"],"latin_body":["inter","plex-sans"],"roles":{"hero":{"size_pt":60},"title":{"size_pt":38},"subtitle":{"size_pt":25},"number":{"size_pt":56,"latin":["archivo-narrow","inter","plex-sans"]}}},
+    "fabrication-lab":{"cjk_title":["source-han-sans","noto-sans-sc"],"cjk_body":["source-han-sans","noto-sans-sc"],"latin_title":["plex-sans","inter"],"latin_body":["plex-sans","inter"],"roles":{"label":{"latin":["plex-mono","inter","plex-sans"]},"number":{"latin":["plex-mono","inter","plex-sans"],"size_pt":44}}},
+    "beauty-studio":{"cjk_title":["source-han-serif","noto-serif-sc","source-han-sans","noto-sans-sc"],"cjk_body":["source-han-sans","noto-sans-sc"],"latin_title":["lora","manrope","inter","plex-sans"],"latin_body":["manrope","inter","plex-sans"],"roles":{"hero":{"size_pt":50,"weight":600},"title":{"size_pt":34,"weight":600},"number":{"latin":["manrope","inter","plex-sans"],"size_pt":42}}}
+  }
+}

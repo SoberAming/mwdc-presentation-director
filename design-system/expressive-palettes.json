@@ -1,0 +1,14 @@
+{"version":"1.4","recipes":[
+{"id":"blue-copper","mode":"brand_calm","name":"深蓝 × 铜橙","primary":"#205C93","accent":"#C56A36","support":"#82A8BC"},
+{"id":"forest-gold","mode":"brand_calm","name":"森林绿 × 哑金","primary":"#225446","accent":"#D3A54B","support":"#8CAFA1"},
+{"id":"cobalt-orange","mode":"vivid_contrast","name":"钴蓝 × 电橙","primary":"#244DFF","accent":"#FF6A1A","support":"#00B7D4"},
+{"id":"violet-lime","mode":"vivid_contrast","name":"亮紫 × 青柠","primary":"#7134E9","accent":"#C9F541","support":"#FF6DCB"},
+{"id":"navy-cyan","mode":"premium_dark","name":"午夜蓝 × 冰青","primary":"#176BFF","accent":"#50E5EF","support":"#B6C7FE"},
+{"id":"obsidian-amber","mode":"premium_dark","name":"曜石黑 × 琥珀","primary":"#333D4A","accent":"#FFB52B","support":"#6B9AFE"},
+{"id":"paper-burgundy","mode":"editorial_light","name":"纸白 × 酒红","primary":"#802C46","accent":"#C58A3C","support":"#A8B9A5"},
+{"id":"ivory-teal","mode":"editorial_light","name":"象牙白 × 深青","primary":"#006B6B","accent":"#E77C63","support":"#99B9C6"},
+{"id":"blue-rust","mode":"data_high_contrast","name":"蓝 × 锈橙 × 青","primary":"#1764A0","accent":"#D66A28","support":"#188B80"},
+{"id":"plum-gold","mode":"data_high_contrast","name":"李紫 × 金 × 蓝","primary":"#7445A8","accent":"#C99016","support":"#287DB6"},
+{"id":"electric-magenta","mode":"launch_keynote","name":"电蓝 × 玫红","primary":"#1749FF","accent":"#FF3BA8","support":"#37E5E5"},
+{"id":"acid-red","mode":"launch_keynote","name":"朱红 × 酸黄","primary":"#E3314B","accent":"#D9FA45","support":"#819AFF"}
+]}

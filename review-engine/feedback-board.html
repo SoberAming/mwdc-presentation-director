@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>幻灯片局部批注</title><style>
+[hidden]{display:none!important}*{box-sizing:border-box}body{font:16px/1.5 "Microsoft YaHei",system-ui,sans-serif;color:#173831;background:#f4f6f2;margin:0}main{max-width:1200px;margin:auto;padding:20px}h1{font-size:26px;margin:0 0 8px}p{margin:5px 0 14px}.view{position:relative;touch-action:none;user-select:none}.view img{display:block;width:100%;pointer-events:none}.rect{position:absolute;pointer-events:none;border:2px solid #ec4c27;box-shadow:0 0 0 1px white}.controls{display:flex;align-items:end;flex-wrap:wrap;gap:10px;margin:12px 0}label{display:grid;gap:3px}input,select,button{font:inherit;padding:6px 9px;border:1px solid #a9bcb2;border-radius:4px}button{background:#175a49;color:white;cursor:pointer}output{color:#764a26}</style>
+<main><h1>标注需要修改的对象</h1><p id="caption"></p><div id="view" class="view"><img alt="实际演示页" src="data:image/png;base64,[[PNG]]"><div id="rect" class="rect" hidden></div></div>
+<div class="controls"><label>目标对象<select id="object"></select></label><label>修改<select id="op"><option value="title">改标题</option><option value="move">挪位置</option><option value="image">换图片</option></select></label><label id="t">新标题<input id="newtext" size="34"></label><label id="m" hidden>横移、纵移（占页面百分比）<span><input id="dx" type="number" step="0.1" value="1" style="width:80px"> %　<input id="dy" type="number" step="0.1" value="0" style="width:80px"> %</span></label><label id="f" hidden>替换图片<input id="photo" type="file" accept="image/png,image/jpeg"></label><button id="save">导出批注</button></div><output id="message" aria-live="polite"></output></main>
+<script id="payload" type="application/json">[[DATA]]</script><script>
+const {view,objects}=JSON.parse(document.getElementById('payload').textContent),el=x=>document.getElementById(x);
+el('caption').textContent='第 '+view.page+' 页　·　拖动圈选修改区域，再确认对象和动作。';
+for(const x of objects)el('object').add(new Option(x.id+'　'+(x.text||x.name).slice(0,30),x.id));
+const pick=()=>objects.find(x=>x.id===el('object').value);let area,start;
+function show(a){area=a;const shape=el('rect');shape.hidden=false;Object.assign(shape.style,{left:a[0]*100+'%',top:a[1]*100+'%',width:(a[2]-a[0])*100+'%',height:(a[3]-a[1])*100+'%'})}
+function selected(){const o=pick();if(!o)return;const [x,y,w,h]=o.box;show([Math.max(0,x),Math.max(0,y),Math.min(1,x+w),Math.min(1,y+h)]);el('newtext').value=o.text}
+function point(event){const b=el('view').getBoundingClientRect();return [Math.max(0,Math.min(1,(event.clientX-b.left)/b.width)),Math.max(0,Math.min(1,(event.clientY-b.top)/b.height))]}
+el('view').onpointerdown=e=>{start=point(e);el('view').setPointerCapture(e.pointerId)};
+el('view').onpointermove=e=>{if(!start)return;const [x,y]=point(e);show([Math.min(start[0],x),Math.min(start[1],y),Math.max(start[0],x),Math.max(start[1],y)])};
+el('view').onpointerup=e=>{if(!start)return;const end=point(e),lo=[Math.min(start[0],end[0]),Math.min(start[1],end[1])],hi=[Math.max(start[0],end[0]),Math.max(start[1],end[1])];start=null;
+ if(hi[0]-lo[0]<.002||hi[1]-lo[1]<.002){selected();return}show([...lo,...hi]);
+ const overlap=o=>Math.max(0,Math.min(o.box[0]+o.box[2],hi[0])-Math.max(o.box[0],lo[0]))*Math.max(0,Math.min(o.box[1]+o.box[3],hi[1])-Math.max(o.box[1],lo[1]));
+ const ranked=objects.filter(o=>overlap(o)>0).sort((a,b)=>overlap(b)/(b.box[2]*b.box[3])-overlap(a)/(a.box[2]*a.box[3]));
+ if(ranked.length){el('object').value=ranked[0].id;el('newtext').value=ranked[0].text}else el('message').textContent='该区域没有可定位的原生对象，请重新圈选。'};
+el('object').onchange=selected;el('op').onchange=()=>{for(const [id,v] of [['t','title'],['m','move'],['f','image']])el(id).hidden=el('op').value!==v};
+el('save').onclick=async()=>{try{const o=pick(),op=el('op').value;const req={...view,id:crypto.randomUUID(),object:o.id,region:area,op};
+ if(op==='title'){req.expected_text=o.text;req.text=el('newtext').value;if(!req.text.trim()||req.text===o.text)throw Error('请填写不同的新标题。')}
+ if(op==='move')req.offset=[Number(el('dx').value)/100,Number(el('dy').value)/100];
+ if(op==='image'){const f=el('photo').files[0];if(!f)throw Error('请选择替换图片。');req.image_sha256=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await f.arrayBuffer())),v=>v.toString(16).padStart(2,'0')).join('')}
+ const url=URL.createObjectURL(new Blob([JSON.stringify(req,null,2)],{type:'application/json'})), a=document.createElement('a');a.href=url;a.download='批注-'+req.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);el('message').textContent='批注已导出。'}catch(e){el('message').textContent=e.message}};
+selected();el('op').onchange();
+</script></html>

@@ -1,0 +1,212 @@
+{
+  "edges": [
+    {
+      "edge": "s1-roadmap-edge-25",
+      "from": "s1-roadmap-node-2",
+      "to": "s1-roadmap-node-5",
+      "meaning": "阶段顺序",
+      "tolerance_in": 0.22,
+      "slide": 1
+    },
+    {
+      "edge": "s1-roadmap-edge-26",
+      "from": "s1-roadmap-node-5",
+      "to": "s1-roadmap-node-8",
+      "meaning": "阶段顺序",
+      "tolerance_in": 0.22,
+      "slide": 1
+    },
+    {
+      "edge": "s1-roadmap-edge-27",
+      "from": "s1-roadmap-node-8",
+      "to": "s1-roadmap-node-11",
+      "meaning": "阶段顺序",
+      "tolerance_in": 0.22,
+      "slide": 1
+    },
+    {
+      "edge": "s1-roadmap-edge-28",
+      "from": "s1-roadmap-node-11",
+      "to": "s1-roadmap-node-14",
+      "meaning": "阶段顺序",
+      "tolerance_in": 0.22,
+      "slide": 1
+    },
+    {
+      "edge": "s1-roadmap-edge-29",
+      "from": "s1-roadmap-node-14",
+      "to": "s1-roadmap-node-17",
+      "meaning": "阶段顺序",
+      "tolerance_in": 0.22,
+      "slide": 1
+    },
+    {
+      "edge": "s1-roadmap-edge-30",
+      "from": "s1-roadmap-node-17",
+      "to": "s1-roadmap-node-20",
+      "meaning": "阶段顺序",
+      "tolerance_in": 0.22,
+      "slide": 1
+    },
+    {
+      "edge": "s1-roadmap-edge-31",
+      "from": "s1-roadmap-node-20",
+      "to": "s1-roadmap-node-23",
+      "meaning": "阶段顺序",
+      "tolerance_in": 0.22,
+      "slide": 1
+    },
+    {
+      "edge": "s4-swimlane-edge-19",
+      "from": "s4-swimlane-node-7",
+      "to": "s4-swimlane-node-11",
+      "meaning": "任务交接",
+      "tolerance_in": 0.22,
+      "slide": 4
+    },
+    {
+      "edge": "s4-swimlane-edge-20",
+      "from": "s4-swimlane-node-11",
+      "to": "s4-swimlane-node-17",
+      "meaning": "提交审核",
+      "tolerance_in": 0.22,
+      "slide": 4
+    },
+    {
+      "edge": "s4-swimlane-edge-21",
+      "from": "s4-swimlane-node-17",
+      "to": "s4-swimlane-node-13",
+      "meaning": "确认发布",
+      "tolerance_in": 0.22,
+      "slide": 4
+    },
+    {
+      "edge": "s5-decision-edge-9",
+      "from": "s5-decision-node-1",
+      "to": "s5-decision-decision-3",
+      "meaning": "进入判断",
+      "tolerance_in": 0.22,
+      "slide": 5
+    },
+    {
+      "edge": "s5-decision-edge-10",
+      "from": "s5-decision-decision-3",
+      "to": "s5-decision-node-5",
+      "meaning": "满足条件",
+      "tolerance_in": 0.22,
+      "slide": 5
+    },
+    {
+      "edge": "s5-decision-edge-11",
+      "from": "s5-decision-decision-3",
+      "to": "s5-decision-node-7",
+      "meaning": "不满足条件",
+      "tolerance_in": 0.22,
+      "slide": 5
+    },
+    {
+      "edge": "s7-mapping-edge-13",
+      "from": "s7-mapping-node-7",
+      "to": "s7-mapping-node-9",
+      "meaning": "问题对应策略",
+      "tolerance_in": 0.22,
+      "slide": 7
+    },
+    {
+      "edge": "s7-mapping-edge-14",
+      "from": "s7-mapping-node-9",
+      "to": "s7-mapping-node-11",
+      "meaning": "策略对应交付/验收",
+      "tolerance_in": 0.22,
+      "slide": 7
+    },
+    {
+      "edge": "s7-mapping-edge-21",
+      "from": "s7-mapping-node-15",
+      "to": "s7-mapping-node-17",
+      "meaning": "问题对应策略",
+      "tolerance_in": 0.22,
+      "slide": 7
+    },
+    {
+      "edge": "s7-mapping-edge-22",
+      "from": "s7-mapping-node-17",
+      "to": "s7-mapping-node-19",
+      "meaning": "策略对应交付/验收",
+      "tolerance_in": 0.22,
+      "slide": 7
+    },
+    {
+      "edge": "s7-mapping-edge-29",
+      "from": "s7-mapping-node-23",
+      "to": "s7-mapping-node-25",
+      "meaning": "问题对应策略",
+      "tolerance_in": 0.22,
+      "slide": 7
+    },
+    {
+      "edge": "s7-mapping-edge-30",
+      "from": "s7-mapping-node-25",
+      "to": "s7-mapping-node-27",
+      "meaning": "策略对应交付/验收",
+      "tolerance_in": 0.22,
+      "slide": 7
+    },
+    {
+      "edge": "s8-exchange-edge-13",
+      "from": "s8-exchange-node-1",
+      "to": "s8-exchange-node-3",
+      "meaning": "品牌资料",
+      "tolerance_in": 0.22,
+      "slide": 8
+    },
+    {
+      "edge": "s8-exchange-edge-15",
+      "from": "s8-exchange-node-9",
+      "to": "s8-exchange-node-7",
+      "meaning": "反馈记录",
+      "tolerance_in": 0.22,
+      "slide": 8
+    },
+    {
+      "edge": "s8-exchange-edge-17",
+      "from": "s8-exchange-node-3",
+      "to": "s8-exchange-node-5",
+      "meaning": "专业内容",
+      "tolerance_in": 0.22,
+      "slide": 8
+    },
+    {
+      "edge": "s8-exchange-edge-19",
+      "from": "s8-exchange-node-11",
+      "to": "s8-exchange-node-9",
+      "meaning": "需求问题",
+      "tolerance_in": 0.22,
+      "slide": 8
+    },
+    {
+      "edge": "s9-triad-edge-9",
+      "from": "s9-triad-node-3",
+      "to": "s9-triad-node-1",
+      "meaning": "共同支撑",
+      "tolerance_in": 0.22,
+      "slide": 9
+    },
+    {
+      "edge": "s9-triad-edge-10",
+      "from": "s9-triad-node-5",
+      "to": "s9-triad-node-1",
+      "meaning": "共同支撑",
+      "tolerance_in": 0.22,
+      "slide": 9
+    },
+    {
+      "edge": "s9-triad-edge-11",
+      "from": "s9-triad-node-7",
+      "to": "s9-triad-node-1",
+      "meaning": "共同支撑",
+      "tolerance_in": 0.22,
+      "slide": 9
+    }
+  ]
+}

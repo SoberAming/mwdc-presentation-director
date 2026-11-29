@@ -1,0 +1,12 @@
+{
+  "unit": "pt",
+  "width_pt": {
+    "main": 3.25,
+    "feedback": 2.25,
+    "branch": 1.5,
+    "guide": 0.8
+  },
+  "outside_gap_floor_in": 0.06,
+  "gap_in_stroke_widths": 1.75,
+  "min_directed_length_in_stroke_widths": 4
+}

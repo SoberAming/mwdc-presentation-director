@@ -1,0 +1,751 @@
+{
+  "profile": "standard",
+  "extra_render_budget": 6,
+  "extra_allocated": 4,
+  "repair_round_limit": 2,
+  "tasks": [
+    {
+      "slide_id": "cover",
+      "page": 1,
+      "role": "cover",
+      "priority": "auto",
+      "rank": 100,
+      "candidates": [
+        {
+          "id": "cover-A",
+          "layout": "hero-asymmetric",
+          "direction": "baseline",
+          "plan": {
+            "page": 1,
+            "id": "cover",
+            "role": "cover",
+            "takeaway": "让内容成为视觉。",
+            "relation": "statement",
+            "source_refs": [],
+            "layout": "hero-asymmetric",
+            "alternatives": [
+              "hero-centered"
+            ],
+            "focus": "hero",
+            "intent": "独立品牌主视觉与文本安全区，主体偏右或镜像",
+            "theme": "dark",
+            "density": "low",
+            "estimated_copy_units": 22,
+            "slots": {
+              "identity": [
+                0.73333,
+                0.45,
+                5.33333,
+                0.675
+              ],
+              "title": [
+                0.73333,
+                2.025,
+                6.0,
+                2.325
+              ],
+              "subtitle": [
+                0.73333,
+                4.65,
+                5.73333,
+                1.275
+              ],
+              "hero": [
+                7.06667,
+                0.525,
+                5.6,
+                6.15
+              ],
+              "footer": [
+                0.73333,
+                7.05,
+                11.86667,
+                0.2625
+              ]
+            },
+            "issues": []
+          }
+        },
+        {
+          "id": "cover-B",
+          "layout": "hero-centered",
+          "direction": "alternate-composition",
+          "plan": {
+            "page": 1,
+            "id": "cover",
+            "role": "cover",
+            "takeaway": "让内容成为视觉。",
+            "relation": "statement",
+            "source_refs": [],
+            "layout": "hero-centered",
+            "alternatives": [
+              "hero-asymmetric"
+            ],
+            "focus": "title",
+            "intent": "对称、安静的品牌收束或无图封面",
+            "theme": "dark",
+            "density": "low",
+            "estimated_copy_units": 22,
+            "slots": {
+              "identity": [
+                1.33333,
+                0.6,
+                10.66667,
+                0.75
+              ],
+              "title": [
+                1.33333,
+                2.325,
+                10.66667,
+                1.725
+              ],
+              "subtitle": [
+                2.0,
+                4.35,
+                9.33333,
+                1.425
+              ],
+              "footer": [
+                0.73333,
+                7.05,
+                11.86667,
+                0.2625
+              ]
+            },
+            "issues": []
+          }
+        }
+      ],
+      "source_digest": "c2bf82fddc4eed8ed6dfa22c0d7b0152bf6998ac0ed070d8d5dff350c52a5fbd"
+    },
+    {
+      "slide_id": "thesis",
+      "page": 2,
+      "role": "statement",
+      "priority": "auto",
+      "rank": 55,
+      "candidates": [
+        {
+          "id": "thesis-A",
+          "layout": "typographic-statement",
+          "direction": "baseline",
+          "plan": {
+            "page": 2,
+            "id": "thesis",
+            "role": "statement",
+            "takeaway": "视觉的专业度，来自信息的秩序。",
+            "relation": "statement",
+            "source_refs": [],
+            "layout": "typographic-statement",
+            "alternatives": [],
+            "focus": "title",
+            "intent": "一句核心观点，少量文字与充足留白；无需强行配图",
+            "theme": "light",
+            "density": "low",
+            "estimated_copy_units": 35,
+            "slots": {
+              "identity": [
+                0.73333,
+                0.45,
+                11.86667,
+                0.525
+              ],
+              "title": [
+                0.73333,
+                1.8,
+                11.86667,
+                2.7
+              ],
+              "subtitle": [
+                0.73333,
+                4.95,
+                10.93333,
+                1.275
+              ],
+              "footer": [
+                0.73333,
+                7.05,
+                11.86667,
+                0.2625
+              ]
+            },
+            "issues": []
+          }
+        }
+      ],
+      "source_digest": "999e887246f3cc0c520194fee347875a68fb35e2808459e7ae715711e98abe03"
+    },
+    {
+      "slide_id": "compare",
+      "page": 3,
+      "role": "compare",
+      "priority": "auto",
+      "rank": 70,
+      "candidates": [
+        {
+          "id": "compare-A",
+          "layout": "balanced-compare",
+          "direction": "baseline",
+          "plan": {
+            "page": 3,
+            "id": "compare",
+            "role": "compare",
+            "takeaway": "同一信息，不同的阅读路径。",
+            "relation": "comparison",
+            "source_refs": [],
+            "layout": "balanced-compare",
+            "alternatives": [
+              "stacked-compare"
+            ],
+            "focus": "right",
+            "intent": "两个方案共享对齐轴、同口径比较；右侧高亮不代表虚构优势",
+            "theme": "light",
+            "density": "low",
+            "estimated_copy_units": 27,
+            "slots": {
+              "header": [
+                0.73333,
+                0.375,
+                11.86667,
+                1.05
+              ],
+              "left": [
+                0.73333,
+                1.875,
+                5.66667,
+                4.5
+              ],
+              "right": [
+                6.93333,
+                1.875,
+                5.66667,
+                4.5
+              ],
+              "footer": [
+                0.73333,
+                7.05,
+                11.86667,
+                0.2625
+              ]
+            },
+            "issues": []
+          }
+        },
+        {
+          "id": "compare-B",
+          "layout": "stacked-compare",
+          "direction": "alternate-composition",
+          "plan": {
+            "page": 3,
+            "id": "compare",
+            "role": "compare",
+            "takeaway": "同一信息，不同的阅读路径。",
+            "relation": "comparison",
+            "source_refs": [],
+            "layout": "stacked-compare",
+            "alternatives": [
+              "balanced-compare"
+            ],
+            "focus": "right",
+            "intent": "窄画幅双方案上下对照，保留一致比较口径",
+            "theme": "light",
+            "density": "low",
+            "estimated_copy_units": 27,
+            "slots": {
+              "header": [
+                0.73333,
+                0.375,
+                11.86667,
+                1.05
+              ],
+              "left": [
+                0.73333,
+                1.725,
+                11.86667,
+                2.325
+              ],
+              "right": [
+                0.73333,
+                4.35,
+                11.86667,
+                2.325
+              ],
+              "footer": [
+                0.73333,
+                7.05,
+                11.86667,
+                0.2625
+              ]
+            },
+            "issues": []
+          }
+        }
+      ],
+      "source_digest": "fbf64e90695a8c8786139f4b8f8a5df07e198d3a3e444abf14e52d1d88fa6c2c"
+    },
+    {
+      "slide_id": "section",
+      "page": 4,
+      "role": "section",
+      "priority": "auto",
+      "rank": 50,
+      "candidates": [
+        {
+          "id": "section-A",
+          "layout": "section-number",
+          "direction": "baseline",
+          "plan": {
+            "page": 4,
+            "id": "section",
+            "role": "section",
+            "takeaway": "从单页设计到整套叙事",
+            "relation": "statement",
+            "source_refs": [],
+            "layout": "section-number",
+            "alternatives": [],
+            "focus": "title",
+            "intent": "以章节编号、短标题与品牌母题形成呼吸页",
+            "theme": "dark",
+            "density": "low",
+            "estimated_copy_units": 19,
+            "slots": {
+              "identity": [
+                0.73333,
+                0.45,
+                11.86667,
+                0.6
+              ],
+              "number": [
+                0.73333,
+                1.65,
+                2.93333,
+                2.4
+              ],
+              "title": [
+                4.0,
+                2.025,
+                8.66667,
+                1.875
+              ],
+              "subtitle": [
+                4.0,
+                4.5,
+                8.66667,
+                1.35
+              ],
+              "footer": [
+                0.73333,
+                7.05,
+                11.86667,
+                0.2625
+              ]
+            },
+            "issues": []
+          }
+        }
+      ],
+      "source_digest": "c96b12a46f6f659f2d2367a6d5a89135eaf6c71ad5a8f8093a711710fc8c97f0"
+    },
+    {
+      "slide_id": "process",
+      "page": 5,
+      "role": "diagram",
+      "priority": "auto",
+      "rank": 85,
+      "candidates": [
+        {
+          "id": "process-A",
+          "layout": "diagram-stage",
+          "direction": "baseline",
+          "plan": {
+            "page": 5,
+            "id": "process",
+            "role": "diagram",
+            "takeaway": "构图决策先于制作。",
+            "relation": "sequence",
+            "source_refs": [],
+            "layout": "diagram-stage",
+            "alternatives": [
+              "diagram-full"
+            ],
+            "focus": "visual",
+            "intent": "核心关系图占主舞台，留足标签和方向可读空间",
+            "theme": "light",
+            "density": "low",
+            "estimated_copy_units": 31,
+            "slots": {
+              "header": [
+                0.73333,
+                0.375,
+                11.86667,
+                1.05
+              ],
+              "visual": [
+                0.73333,
+                1.725,
+                11.86667,
+                4.125
+              ],
+              "takeaway": [
+                0.73333,
+                6.15,
+                11.86667,
+                0.5625
+              ],
+              "footer": [
+                0.73333,
+                7.05,
+                11.86667,
+                0.2625
+              ]
+            },
+            "issues": []
+          }
+        },
+        {
+          "id": "process-B",
+          "layout": "diagram-stage",
+          "direction": "recompose-focus-within-locked-slots",
+          "plan": {
+            "page": 5,
+            "id": "process",
+            "role": "diagram",
+            "takeaway": "构图决策先于制作。",
+            "relation": "sequence",
+            "source_refs": [],
+            "layout": "diagram-stage",
+            "alternatives": [
+              "diagram-full"
+            ],
+            "focus": "visual",
+            "intent": "核心关系图占主舞台，留足标签和方向可读空间",
+            "theme": "light",
+            "density": "low",
+            "estimated_copy_units": 31,
+            "slots": {
+              "header": [
+                0.73333,
+                0.375,
+                11.86667,
+                1.05
+              ],
+              "visual": [
+                0.73333,
+                1.725,
+                11.86667,
+                4.125
+              ],
+              "takeaway": [
+                0.73333,
+                6.15,
+                11.86667,
+                0.5625
+              ],
+              "footer": [
+                0.73333,
+                7.05,
+                11.86667,
+                0.2625
+              ]
+            },
+            "issues": []
+          }
+        }
+      ],
+      "source_digest": "d7fe68e931d17a555202f508e834a3c04cb221813f8f124299b4811e8f8394a4"
+    },
+    {
+      "slide_id": "layers",
+      "page": 6,
+      "role": "editorial",
+      "priority": "auto",
+      "rank": 40,
+      "candidates": [
+        {
+          "id": "layers-A",
+          "layout": "editorial-split",
+          "direction": "baseline",
+          "plan": {
+            "page": 6,
+            "id": "layers",
+            "role": "editorial",
+            "takeaway": "有质感，也要保持核心信息可编辑。",
+            "relation": "hierarchy",
+            "source_refs": [],
+            "layout": "editorial-split",
+            "alternatives": [
+              "editorial-stack"
+            ],
+            "focus": "visual",
+            "intent": "图为主体，文字只解释视觉结论；可镜像，不压图",
+            "theme": "light",
+            "density": "low",
+            "estimated_copy_units": 34,
+            "slots": {
+              "header": [
+                0.73333,
+                0.375,
+                11.86667,
+                1.05
+              ],
+              "text": [
+                0.73333,
+                1.875,
+                4.66667,
+                4.575
+              ],
+              "visual": [
+                5.86667,
+                1.725,
+                6.73333,
+                4.875
+              ],
+              "footer": [
+                0.73333,
+                7.05,
+                11.86667,
+                0.2625
+              ]
+            },
+            "issues": []
+          }
+        }
+      ],
+      "source_digest": "88f9c3599fe4ee7ed8404637e2dc2396c76e0972a042c4d1f543948b38853ef8"
+    },
+    {
+      "slide_id": "atlas",
+      "page": 7,
+      "role": "data",
+      "priority": "auto",
+      "rank": 75,
+      "candidates": [
+        {
+          "id": "atlas-A",
+          "layout": "metric-led",
+          "direction": "baseline",
+          "plan": {
+            "page": 7,
+            "id": "atlas",
+            "role": "data",
+            "takeaway": "已有的知识库，是构图决策的基础。",
+            "relation": "statement",
+            "source_refs": [
+              "V1.4 README / B01+B02 atlas registry"
+            ],
+            "layout": "metric-led",
+            "alternatives": [
+              "editorial-stack",
+              "editorial-split"
+            ],
+            "focus": "metric",
+            "intent": "一个真实关键数字作为焦点，其余证据保持次级；无数据不使用",
+            "theme": "light",
+            "density": "low",
+            "estimated_copy_units": 37,
+            "slots": {
+              "header": [
+                0.73333,
+                0.375,
+                11.86667,
+                1.05
+              ],
+              "metric": [
+                0.73333,
+                1.875,
+                5.73333,
+                4.5
+              ],
+              "support": [
+                7.06667,
+                1.875,
+                5.53333,
+                4.5
+              ],
+              "footer": [
+                0.73333,
+                7.05,
+                11.86667,
+                0.2625
+              ]
+            },
+            "issues": []
+          }
+        },
+        {
+          "id": "atlas-B",
+          "layout": "editorial-stack",
+          "direction": "alternate-composition",
+          "plan": {
+            "page": 7,
+            "id": "atlas",
+            "role": "data",
+            "takeaway": "已有的知识库，是构图决策的基础。",
+            "relation": "statement",
+            "source_refs": [
+              "V1.4 README / B01+B02 atlas registry"
+            ],
+            "layout": "editorial-stack",
+            "alternatives": [
+              "metric-led",
+              "editorial-split"
+            ],
+            "focus": "visual",
+            "intent": "窄画幅或高密度内容，视觉在上、解释在下",
+            "theme": "light",
+            "density": "low",
+            "estimated_copy_units": 37,
+            "slots": {
+              "header": [
+                0.73333,
+                0.375,
+                11.86667,
+                1.05
+              ],
+              "visual": [
+                0.73333,
+                1.725,
+                11.86667,
+                3.0
+              ],
+              "text": [
+                0.73333,
+                5.025,
+                11.86667,
+                1.65
+              ],
+              "footer": [
+                0.73333,
+                7.05,
+                11.86667,
+                0.2625
+              ]
+            },
+            "issues": []
+          }
+        }
+      ],
+      "source_digest": "7ec29f362efb42c765593ac409d1bd5ef4b19dccce0a9fea68c2edd2f3fcfadb"
+    },
+    {
+      "slide_id": "path",
+      "page": 8,
+      "role": "roadmap",
+      "priority": "auto",
+      "rank": 60,
+      "candidates": [
+        {
+          "id": "path-A",
+          "layout": "timeline-spine",
+          "direction": "baseline",
+          "plan": {
+            "page": 8,
+            "id": "path",
+            "role": "roadmap",
+            "takeaway": "每一份成品都要经过四次决策。",
+            "relation": "sequence",
+            "source_refs": [],
+            "layout": "timeline-spine",
+            "alternatives": [
+              "diagram-full",
+              "diagram-stage"
+            ],
+            "focus": "visual",
+            "intent": "阶段沿一条明确的时间或执行轴组织，里程碑与动作分层",
+            "theme": "light",
+            "density": "low",
+            "estimated_copy_units": 29,
+            "slots": {
+              "header": [
+                0.73333,
+                0.375,
+                11.86667,
+                1.05
+              ],
+              "visual": [
+                0.73333,
+                2.025,
+                11.86667,
+                3.825
+              ],
+              "takeaway": [
+                0.73333,
+                6.15,
+                11.86667,
+                0.5625
+              ],
+              "footer": [
+                0.73333,
+                7.05,
+                11.86667,
+                0.2625
+              ]
+            },
+            "issues": []
+          }
+        }
+      ],
+      "source_digest": "4af65c7183e17878c1e0fbf23de89f4ed4c0ef1e2193160e6251f4ccf1d6ebe2"
+    },
+    {
+      "slide_id": "closing",
+      "page": 9,
+      "role": "closing",
+      "priority": "auto",
+      "rank": 65,
+      "candidates": [
+        {
+          "id": "closing-A",
+          "layout": "typographic-statement",
+          "direction": "baseline",
+          "plan": {
+            "page": 9,
+            "id": "closing",
+            "role": "closing",
+            "takeaway": "从能生成，到会表达。",
+            "relation": "statement",
+            "source_refs": [],
+            "layout": "typographic-statement",
+            "alternatives": [
+              "hero-centered"
+            ],
+            "focus": "title",
+            "intent": "一句核心观点，少量文字与充足留白；无需强行配图",
+            "theme": "dark",
+            "density": "low",
+            "estimated_copy_units": 18,
+            "slots": {
+              "identity": [
+                0.73333,
+                0.45,
+                11.86667,
+                0.525
+              ],
+              "title": [
+                0.73333,
+                1.8,
+                11.86667,
+                2.7
+              ],
+              "subtitle": [
+                0.73333,
+                4.95,
+                10.93333,
+                1.275
+              ],
+              "footer": [
+                0.73333,
+                7.05,
+                11.86667,
+                0.2625
+              ]
+            },
+            "issues": []
+          }
+        }
+      ],
+      "source_digest": "17df1d937be422822b545854137bc69d04cb1d574c5755905e35fd91428169a3"
+    }
+  ],
+  "limits": "Only candidate briefs; not renders or scores. Keep source, page order and brand contract locked."
+}

@@ -1,0 +1,52 @@
+{
+  "edges": [
+    {
+      "slide": 5,
+      "edge": "PD15-083",
+      "from": "PD15-068",
+      "to": "PD15-072",
+      "meaning": "决策推进",
+      "tolerance_in": 0.21
+    },
+    {
+      "slide": 5,
+      "edge": "PD15-084",
+      "from": "PD15-072",
+      "to": "PD15-076",
+      "meaning": "决策推进",
+      "tolerance_in": 0.21
+    },
+    {
+      "slide": 5,
+      "edge": "PD15-085",
+      "from": "PD15-076",
+      "to": "PD15-080",
+      "meaning": "决策推进",
+      "tolerance_in": 0.21
+    },
+    {
+      "slide": 8,
+      "edge": "PD15-143",
+      "from": "PD15-123",
+      "to": "PD15-128",
+      "meaning": "交付阶段",
+      "tolerance_in": 0.21
+    },
+    {
+      "slide": 8,
+      "edge": "PD15-144",
+      "from": "PD15-128",
+      "to": "PD15-133",
+      "meaning": "交付阶段",
+      "tolerance_in": 0.21
+    },
+    {
+      "slide": 8,
+      "edge": "PD15-145",
+      "from": "PD15-133",
+      "to": "PD15-138",
+      "meaning": "交付阶段",
+      "tolerance_in": 0.21
+    }
+  ]
+}

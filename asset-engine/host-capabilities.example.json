@@ -1,0 +1,8 @@
+{
+  "image_generation":{"state":"unknown","evidence":"Replace only after the host exposes an authorized image tool; don't infer from ChatGPT/Codex/Claude names."},
+  "web_search":{"state":"unknown","evidence":"Replace after actual web/search capability is established."},
+  "visual_review":{"state":"unknown","evidence":"Replace after the agent can actually inspect rendered images."},
+  "host_pptx":{"state":"unknown","evidence":"Replace after host PPTX export capability is verified."},
+  "approved_local_assets":{"state":"unknown","evidence":"Folder access does not authorize any given image."},
+  "three_render":{"state":"unknown","evidence":"Replace after a trusted local 3D scene is rendered to PNG."}
+}

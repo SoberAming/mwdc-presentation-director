@@ -1,0 +1,9 @@
+{
+  "file": "examples/adaptive-visual/verified/adaptive-visual-demo.pptx",
+  "sha256": "b849b74a82214223197c988dc32e8435c103e86ea64eecf8fa9f4fb00d6ba6f0",
+  "errors": [],
+  "warnings": [],
+  "slides": 5,
+  "edges_checked": 6,
+  "status": "PASS_STRUCTURAL_ONLY"
+}

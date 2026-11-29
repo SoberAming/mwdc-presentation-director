@@ -1,0 +1,79 @@
+{
+  "status": "FAIL",
+  "file_sha256": "94107ef956ed823c4d35f70cd8c4afa9e5972db8a3dd6b02d9518d1f122b8388",
+  "tolerance_pt": 0.5,
+  "checks": 2,
+  "failures": [
+    {
+      "label": "标题正文页脚共同左线",
+      "kind": "align",
+      "error_pt": 1.44,
+      "pass": false,
+      "detail": {
+        "actual": [
+          50.4,
+          51.839999999999996,
+          50.4,
+          50.4,
+          51.839999999999996,
+          50.4,
+          50.4,
+          51.839999999999996,
+          50.4
+        ],
+        "target": 50.4
+      }
+    },
+    {
+      "label": "正文首行与右侧第一标签基线（基于渲染标定）",
+      "kind": "align",
+      "error_pt": 2.64,
+      "pass": false,
+      "detail": {
+        "actual": [
+          147.6,
+          147.6,
+          147.6
+        ],
+        "target": 150.24
+      }
+    }
+  ],
+  "results": [
+    {
+      "label": "标题正文页脚共同左线",
+      "kind": "align",
+      "error_pt": 1.44,
+      "pass": false,
+      "detail": {
+        "actual": [
+          50.4,
+          51.839999999999996,
+          50.4,
+          50.4,
+          51.839999999999996,
+          50.4,
+          50.4,
+          51.839999999999996,
+          50.4
+        ],
+        "target": 50.4
+      }
+    },
+    {
+      "label": "正文首行与右侧第一标签基线（基于渲染标定）",
+      "kind": "align",
+      "error_pt": 2.64,
+      "pass": false,
+      "detail": {
+        "actual": [
+          147.6,
+          147.6,
+          147.6
+        ],
+        "target": 150.24
+      }
+    }
+  ],
+  "limits": "Only explicit layout constraints; no inferred semantic edges, actual text fitting, optical alignment, group/master/chart-internal geometry, or aesthetic approval."
+}

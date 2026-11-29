@@ -1,0 +1,28 @@
+{
+  "edges": [
+    {
+      "slide": 2,
+      "edge": "edge__observe__plan",
+      "from": "node__observe",
+      "to": "node__plan"
+    },
+    {
+      "slide": 2,
+      "edge": "edge__plan__act",
+      "from": "node__plan",
+      "to": "node__act"
+    },
+    {
+      "slide": 2,
+      "edge": "edge__act__review",
+      "from": "node__act",
+      "to": "node__review"
+    },
+    {
+      "slide": 2,
+      "edge": "edge__review__observe",
+      "from": "node__review",
+      "to": "node__observe"
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "schema": 2,
+  "case_origin": "original synthetic examples",
+  "entries": [
+    {
+      "id": "SYN-F01",
+      "family": "F01",
+      "name": "山地观测站的分层能力",
+      "relation": "支撑与依赖",
+      "observed_structure": "供电与防护支撑本地采集，采集生成记录，记录支撑值班判断。相邻层边界对齐，层间用支撑标签连接。",
+      "review_rule": "按依赖从底层向上读，层宽保持一致。四层宽度不编码数据。",
+      "component": "stack"
+    },
+    {
+      "id": "SYN-F02",
+      "family": "F02",
+      "name": "社区工具间的共用借用单",
+      "relation": "中心连接、四方共享平台",
+      "observed_structure": "借用单放在中心，物主、借用人、值班员与修理人分别连接到它。各连接标明角色使用的信息。",
+      "review_rule": "仅凭共享归属选择无向线。需要交接时另画有方向且有载荷的关系。",
+      "component": "orbit"
+    },
+    {
+      "id": "SYN-F03",
+      "family": "F03",
+      "name": "晚间自习同时满足安静与求助",
+      "relation": "双目标通过同一中枢机制实现",
+      "observed_structure": "中间放分区规则，左边放低噪学习，右边放随时求助。两侧分别说明静区约定和咨询席安排。",
+      "review_rule": "两个目标平齐，各自有一条支撑关系；避免暗示获益先后。",
+      "component": null
+    },
+    {
+      "id": "SYN-F04",
+      "family": "F04",
+      "name": "旧书修护组的职责边界",
+      "relation": "并列角色与互相独立的工作范围",
+      "observed_structure": "清洁、装订、目录三个工作范围横向对齐，每栏列出决策权和一项交付物。",
+      "review_rule": "并列栏无箭头。材料受损跨两类处理时另写交接说明。",
+      "component": null
+    },
+    {
+      "id": "SYN-F05",
+      "family": "F05",
+      "name": "旧剧场可以先开放哪一块",
+      "relation": "主张与可追溯证据支撑",
+      "observed_structure": "先呈现假设结论「可先开放排练室」。下方独立放门禁检查、通风记录和容量核对，三项都指向同一主张。",
+      "review_rule": "三类证据不承担相同测量任务。使用同权标签表达支撑，不用面积或进度环。",
+      "component": "stage"
+    },
+    {
+      "id": "SYN-F06",
+      "family": "F06",
+      "name": "票据档案如何执行权限标准",
+      "relation": "约束横切、多执行环节共用规范",
+      "observed_structure": "收件、查阅、销毁各自成块，权限标准作为跨块侧栏。异常事件仅回报到指定复核岗位。",
+      "review_rule": "共用标准用带标题的边界或横带。回报箭头应有发起者、接收人和信息类型。",
+      "component": "architecture"
+    },
+    {
+      "id": "SYN-F07",
+      "family": "F07",
+      "name": "快件保温箱的两个检查循环",
+      "relation": "有序双环、共用交接记录",
+      "observed_structure": "使用环为领取、归还、备齐，检修环为测温、换衬、复检。两环各有独立的明确回点，共用箱号记录。",
+      "review_rule": "两条环路各自闭合。共用记录作为底座，不暗示环间有额外方向。",
+      "component": "dual_loop"
+    },
+    {
+      "id": "SYN-F07-SINGLE",
+      "family": "F07",
+      "name": "苗箱复测回到湿度设定",
+      "relation": "反馈、复测、明确返回点",
+      "observed_structure": "查看湿度、重设喷淋、再次取样是主线。样本偏离目标时只回到喷淋设定，回边携带「新读数」。",
+      "review_rule": "返程线沿主线下沿布置并留出箭头转向空间。核对已证实的返回目标与条件。",
+      "component": null
+    },
+    {
+      "id": "SYN-F08",
+      "family": "F08",
+      "name": "共享排练室预约筛选",
+      "relation": "候选逐阶段收窄",
+      "observed_structure": "报名、确认人数、确认时段、发出入场凭证逐阶段筛选。所有层统一标注为定性示意。",
+      "review_rule": "核对相邻数量是否属于同一批预约人。没有人数时保留阶段语义；需要比较转化率时换用数据图。",
+      "component": "funnel"
+    },
+    {
+      "id": "SYN-F09",
+      "family": "F09",
+      "name": "值班记录提炼成共用条目",
+      "relation": "收敛到中介物后面向不同用途发散",
+      "observed_structure": "电话记录、交班手记和巡检表合成一条设施事件记录。记录分别生成值班提示、待办列表和月度索引。",
+      "review_rule": "明确两侧如何经由中间记录联系。左右项目数只反映分类。",
+      "component": "hourglass"
+    },
+    {
+      "id": "SYN-F09-JOURNEY",
+      "family": "F09",
+      "name": "社区种子寄存的前后两段路径",
+      "relation": "同一枢纽连接两段有序旅程",
+      "observed_structure": "核对来源、填写标签、登记批次进入存放。存放之后依次查询、领取、补记用途。",
+      "review_rule": "标明两段的阅读方向。只有进出动作有先后顺序。",
+      "component": "dual_journey"
+    },
+    {
+      "id": "SYN-F10",
+      "family": "F10",
+      "name": "维修称呼转成库存标签",
+      "relation": "跨框架映射与重分类",
+      "observed_structure": "把工单里的本地称呼对到通用零件类型，每一行保留旧称、规范类别和判断依据，两个旧称可共用一类。",
+      "review_rule": "只连接有字段依据的项。无法确认规格时记录待辨识，保留空格含义。",
+      "component": "mapping"
+    },
+    {
+      "id": "SYN-F11",
+      "family": "F11",
+      "name": "展馆设备台账的四层架构",
+      "relation": "基础设施、共享服务、应用、横切权限",
+      "observed_structure": "标签与存储在底层，记录检索在第二层，审批和报修居上，应用置顶。用共同的权限带标明横切约束。",
+      "review_rule": "依赖图逐层阅读。实际调用路径有具体接口时另画定向边。",
+      "component": "architecture"
+    },
+    {
+      "id": "SYN-F12",
+      "family": "F12",
+      "name": "路灯试点逐步扩大维护范围",
+      "relation": "共同目标与逐级里程碑",
+      "observed_structure": "以可维护的三条街为目标，下方排列清点原灯、完成一段样路、按验收标准扩大三个门槛。",
+      "review_rule": "竖向进阶表达依赖。里程碑间距未对应时间。",
+      "component": "target_path"
+    },
+    {
+      "id": "SYN-F13",
+      "family": "F13",
+      "name": "交接柜周检的三个步骤",
+      "relation": "单向顺序、先后关系",
+      "observed_structure": "先排查未归还，再补全登记，最后跟踪未结条目。用相同宽度的三段及编号表示阅读次序。",
+      "review_rule": "后一项使用前一项输出。材料只给出后续动作时保持线性推进。",
+      "component": "roadmap"
+    },
+    {
+      "id": "SYN-F13-STATE",
+      "family": "F13",
+      "name": "维修夹具的四个连续位置",
+      "relation": "同一物体的连续状态",
+      "observed_structure": "固定视角绘制夹具开口、定位、夹紧和释放四帧。工件与夹具底座位置一致，活动臂变换角度。",
+      "review_rule": "按同尺度同视角说明状态差别。帧间箭头表示阅读次序。",
+      "component": null
+    },
+    {
+      "id": "SYN-F14",
+      "family": "F14",
+      "name": "展柜维护手册按部位拆解",
+      "relation": "父子归属与分类",
+      "observed_structure": "展柜为根，分为结构件、照明件、防护件。每支列出可单独维护的子件。",
+      "review_rule": "同层支路大小和缩进保持一致。归属线不使用流程箭头。",
+      "component": "tree"
+    },
+    {
+      "id": "SYN-F15",
+      "family": "F15",
+      "name": "出借前按天气与包材选择防护",
+      "relation": "二维交叉矩阵、比较、对照",
+      "observed_structure": "行按晴天、降雨划分，列是可重复袋和纸箱。交叉格分别给出可直接运送、加防水层或暂停运送。",
+      "review_rule": "两个轴定义独立且完整，结论写在交叉格内。条件不足的格写「待核」。",
+      "component": "matrix"
+    },
+    {
+      "id": "SYN-F16",
+      "family": "F16",
+      "name": "展品借出时跨部门交接",
+      "relation": "责任泳道、共同阶段轴",
+      "observed_structure": "保管员、包装员与押运员按验件、封装、装车、接收分列。保管员仅在验件完成后交给包装员，封装后交押运员。",
+      "review_rule": "箭头跨轨时写交接物。仅在某阶段知情的角色用标记说明，保持轨道函数清楚。",
+      "component": "swimlane"
+    },
+    {
+      "id": "SYN-F17",
+      "family": "F17",
+      "name": "短时停电时的样品分流",
+      "relation": "明确阈值上的条件分支",
+      "observed_structure": "先读记录仪。样品温度在许可范围时继续储存，越界则隔离并登记最高读数。",
+      "review_rule": "每个出口都写条件。读数缺失单列待检，不能当作温度合格。",
+      "component": "decision"
+    },
+    {
+      "id": "SYN-F18",
+      "family": "F18",
+      "name": "夜间阅览室的访客旅程",
+      "relation": "各阶段并行展示访客动作、服务触点与后台工作",
+      "observed_structure": "预约、入场、阅览、离场共用阶段轴，每一列对齐访客动作、触点和场务支持三轨。",
+      "review_rule": "把等待时间与感受分开记录。未经调查的感受不转为量化曲线。",
+      "component": "journey"
+    },
+    {
+      "id": "SYN-F19",
+      "family": "F19",
+      "name": "从馆藏差错到可核验的修正",
+      "relation": "诊断、策略和结果判据逐行对应",
+      "observed_structure": "标签错位、借出漏记、位置变更各有不同处理，分别对应复核新标签、补齐借用单、查验新位置记录。",
+      "review_rule": "一行内保留问题、动作和核验记录。只将经过检查的结果标为完成。",
+      "component": "mapping"
+    },
+    {
+      "id": "SYN-F20",
+      "family": "F20",
+      "name": "自行车照明实验的能量流",
+      "relation": "有向载荷流、机械能与电能的转换",
+      "observed_structure": "轮转带动小发电机，发电机向车灯供电。标注轮到机为机械能，机到灯为电能。灯内部变化可单独放在灯节点。",
+      "review_rule": "按输入证据逐段命名载荷；真实有储能或回收时另画相应支路。固定角色的 exchange 组件只适于匹配的双向业务。",
+      "component": "exchange"
+    },
+    {
+      "id": "SYN-F21",
+      "family": "F21",
+      "name": "焊台共享预约的三项共同条件",
+      "relation": "约束共同作用",
+      "observed_structure": "培训签收、工位空闲、排风有效共同约束可预约结果。三张条件卡分别以归属线连到结果。",
+      "review_rule": "统一条件的视觉权重。仅在存在集合定义和可核成员时使用相交区域图。",
+      "component": "triad"
+    },
+    {
+      "id": "SYN-F22",
+      "family": "F22",
+      "name": "一周馆藏处理量的同口径对比",
+      "relation": "按相同单位比较真实记录",
+      "observed_structure": "用同一起点的平面条形图比较三班提交的条目数。假设小例为甲班 32 条、乙班 26 条、丙班 31 条。",
+      "review_rule": "核对同一周、同样统计范围和去重口径。例数是虚构数据；正式图使用可编辑原生图表。",
+      "component": "native_chart"
+    }
+  ]
+}

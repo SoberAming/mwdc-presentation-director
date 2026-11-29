@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.3",
+  "plans": [
+    {
+      "id": "cover-art",
+      "role": "abstract_hero",
+      "selected": "svg",
+      "action": "produce_candidate_then_review",
+      "constraint": "Illustration only; validate relevance, legibility, rights and final appearance.",
+      "candidates": [
+        {
+          "backend": "existing",
+          "eligible": false,
+          "reason": "no approved per-element asset ID"
+        },
+        {
+          "backend": "imagegen",
+          "eligible": false,
+          "reason": "model unavailable/unverified or external generation disallowed"
+        },
+        {
+          "backend": "svg",
+          "eligible": true,
+          "reason": "eligible; subject to output/rights/visual gate"
+        },
+        {
+          "backend": "html",
+          "eligible": true,
+          "reason": "eligible; subject to output/rights/visual gate"
+        },
+        {
+          "backend": "three",
+          "eligible": false,
+          "reason": "host 3D smoke test not attested"
+        },
+        {
+          "backend": "stock_research",
+          "eligible": false,
+          "reason": "web or search/data-transfer permission unavailable"
+        },
+        {
+          "backend": "native",
+          "eligible": true,
+          "reason": "eligible; subject to output/rights/visual gate"
+        }
+      ],
+      "failed_backends": [],
+      "needs_manifest": true,
+      "needs_visual_review": true,
+      "warning": "Selection is a plan, not proof a tool ran, an asset exists, or a license is valid. Re-route after actual failure; no more than two candidate iterations by default."
+    },
+    {
+      "id": "approved-logo",
+      "role": "logo",
+      "selected": "existing",
+      "action": "verify_manifest_and_reuse",
+      "constraint": "Only approved authentic asset; cannot synthesize or substitute stock as evidence/official identity.",
+      "candidates": [
+        {
+          "backend": "existing",
+          "eligible": true,
+          "reason": "eligible; subject to output/rights/visual gate"
+        }
+      ],
+      "failed_backends": [],
+      "needs_manifest": true,
+      "needs_visual_review": true,
+      "warning": "Selection is a plan, not proof a tool ran, an asset exists, or a license is valid. Re-route after actual failure; no more than two candidate iterations by default."
+    },
+    {
+      "id": "framework",
+      "role": "semantic_diagram",
+      "selected": "native",
+      "action": "produce_candidate_then_review",
+      "constraint": "Core factual data and semantic diagrams must remain native/editable; no silent flattening.",
+      "candidates": [
+        {
+          "backend": "native",
+          "eligible": true,
+          "reason": "eligible; subject to output/rights/visual gate"
+        }
+      ],
+      "failed_backends": [],
+      "needs_manifest": true,
+      "needs_visual_review": true,
+      "warning": "Selection is a plan, not proof a tool ran, an asset exists, or a license is valid. Re-route after actual failure; no more than two candidate iterations by default."
+    },
+    {
+      "id": "case-screenshot",
+      "role": "evidence",
+      "selected": null,
+      "action": "request_authentic_asset_or_mark_missing",
+      "constraint": "Only approved authentic asset; cannot synthesize or substitute stock as evidence/official identity.",
+      "candidates": [
+        {
+          "backend": "existing",
+          "eligible": false,
+          "reason": "no approved per-element asset ID"
+        }
+      ],
+      "failed_backends": [],
+      "needs_manifest": true,
+      "needs_visual_review": true,
+      "warning": "Selection is a plan, not proof a tool ran, an asset exists, or a license is valid. Re-route after actual failure; no more than two candidate iterations by default."
+    },
+    {
+      "id": "generic-industry-photo",
+      "role": "generic_photo",
+      "selected": null,
+      "action": "omit_or_reframe_without_fabrication",
+      "constraint": "Illustration only; validate relevance, legibility, rights and final appearance.",
+      "candidates": [
+        {
+          "backend": "existing",
+          "eligible": false,
+          "reason": "no approved per-element asset ID"
+        },
+        {
+          "backend": "stock_research",
+          "eligible": false,
+          "reason": "web or search/data-transfer permission unavailable"
+        }
+      ],
+      "failed_backends": [],
+      "needs_manifest": true,
+      "needs_visual_review": true,
+      "warning": "Selection is a plan, not proof a tool ran, an asset exists, or a license is valid. Re-route after actual failure; no more than two candidate iterations by default."
+    }
+  ]
+}

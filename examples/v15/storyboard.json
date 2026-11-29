@@ -1,0 +1,14 @@
+{
+ "slide_size":[13.333333,7.5],"allowed_themes":["light","dark"],
+ "slides":[
+ {"id":"cover","role":"cover","takeaway":"让内容成为视觉。","copy":"Presentation Director V1.5 整页构图与视觉叙事","relation":"statement","visual_available":true,"theme":"dark"},
+ {"id":"thesis","role":"statement","takeaway":"视觉的专业度，来自信息的秩序。","copy":"不是填满一页，而是让观众知道先看什么、再理解什么。","theme":"light"},
+ {"id":"compare","role":"compare","takeaway":"同一信息，不同的阅读路径。","copy":"元素堆砌与主次清晰的表达方式对照。","relation":"comparison","theme":"light"},
+ {"id":"section","role":"section","takeaway":"从单页设计到整套叙事","copy":"品牌一致，节奏有变化。","theme":"dark"},
+ {"id":"process","role":"diagram","takeaway":"构图决策先于制作。","copy":"确定页面职责，建立视觉焦点，选择图形及素材，渲染审查。","relation":"sequence","layout":"diagram-stage","theme":"light"},
+ {"id":"layers","role":"editorial","takeaway":"有质感，也要保持核心信息可编辑。","copy":"信息层，主体层，氛围层。分离视觉生产与信息表达。","relation":"hierarchy","visual_available":true,"theme":"light"},
+ {"id":"atlas","role":"data","takeaway":"已有的知识库，是构图决策的基础。","copy":"25 个自拟关系示例，22 类关系族，18 种原生参数化组件。","verified_flags":["verified_metric"],"source_refs":["自拟关系图谱目录"],"theme":"light"},
+ {"id":"path","role":"roadmap","takeaway":"每一份成品都要经过四次决策。","copy":"内容策划，视觉设计，工程生成，质量复核。","relation":"sequence","theme":"light"},
+ {"id":"closing","role":"closing","takeaway":"从能生成，到会表达。","copy":"PRESENTATION DIRECTOR · 专业表达体系","theme":"dark"}
+ ]
+}

@@ -1,0 +1,877 @@
+{
+  "source_sha256": "1afa52b7116ddeeef21b8d7e1da14d94bff335fe620add3443eda6a18923c703",
+  "spec": {
+    "protect_first": true,
+    "font_policy_acknowledged": true,
+    "groups": {
+      "2": "standard",
+      "3": "standard",
+      "4": "standard"
+    },
+    "roles": {
+      "standard": {
+        "title": {
+          "rect_in": [
+            0.7,
+            0.53,
+            11.9,
+            0.9
+          ],
+          "size_pt": 32,
+          "cjk": "Noto Sans CJK SC",
+          "latin": "Inter",
+          "align": "l",
+          "anchor": "ctr",
+          "bold": true
+        },
+        "body": {
+          "rect_in": [
+            0.72,
+            2.05,
+            5.85,
+            3.5
+          ],
+          "size_pt": 21,
+          "cjk": "Noto Sans CJK SC",
+          "latin": "Inter",
+          "align": "l",
+          "anchor": "t"
+        }
+      }
+    }
+  },
+  "canvas_in": [
+    13.333332239720034,
+    7.5
+  ],
+  "changes": [
+    {
+      "page": 2,
+      "part": "ppt/slides/slide2.xml",
+      "id": "2",
+      "name": "title",
+      "role": "title",
+      "old_rect_in": [
+        0.4,
+        0.32,
+        9.0,
+        0.85
+      ],
+      "old_size_pt": 27.0,
+      "target": {
+        "rect_in": [
+          0.7,
+          0.53,
+          11.9,
+          0.9
+        ],
+        "size_pt": 32,
+        "cjk": "Noto Sans CJK SC",
+        "latin": "Inter",
+        "align": "l",
+        "anchor": "ctr",
+        "bold": true
+      }
+    },
+    {
+      "page": 2,
+      "part": "ppt/slides/slide2.xml",
+      "id": "3",
+      "name": "body",
+      "role": "body",
+      "old_rect_in": [
+        0.48,
+        2.15,
+        5.25,
+        3.35
+      ],
+      "old_size_pt": 18.0,
+      "target": {
+        "rect_in": [
+          0.72,
+          2.05,
+          5.85,
+          3.5
+        ],
+        "size_pt": 21,
+        "cjk": "Noto Sans CJK SC",
+        "latin": "Inter",
+        "align": "l",
+        "anchor": "t"
+      }
+    },
+    {
+      "page": 3,
+      "part": "ppt/slides/slide3.xml",
+      "id": "2",
+      "name": "title",
+      "role": "title",
+      "old_rect_in": [
+        1.2,
+        0.72,
+        10.0,
+        0.95
+      ],
+      "old_size_pt": 36.0,
+      "target": {
+        "rect_in": [
+          0.7,
+          0.53,
+          11.9,
+          0.9
+        ],
+        "size_pt": 32,
+        "cjk": "Noto Sans CJK SC",
+        "latin": "Inter",
+        "align": "l",
+        "anchor": "ctr",
+        "bold": true
+      }
+    },
+    {
+      "page": 3,
+      "part": "ppt/slides/slide3.xml",
+      "id": "3",
+      "name": "body",
+      "role": "body",
+      "old_rect_in": [
+        1.12,
+        2.55,
+        4.85,
+        3.45
+      ],
+      "old_size_pt": 25.0,
+      "target": {
+        "rect_in": [
+          0.72,
+          2.05,
+          5.85,
+          3.5
+        ],
+        "size_pt": 21,
+        "cjk": "Noto Sans CJK SC",
+        "latin": "Inter",
+        "align": "l",
+        "anchor": "t"
+      }
+    },
+    {
+      "page": 4,
+      "part": "ppt/slides/slide4.xml",
+      "id": "2",
+      "name": "title",
+      "role": "title",
+      "old_rect_in": [
+        0.95,
+        0.45,
+        10.0,
+        0.78
+      ],
+      "old_size_pt": 24.0,
+      "target": {
+        "rect_in": [
+          0.7,
+          0.53,
+          11.9,
+          0.9
+        ],
+        "size_pt": 32,
+        "cjk": "Noto Sans CJK SC",
+        "latin": "Inter",
+        "align": "l",
+        "anchor": "ctr",
+        "bold": true
+      }
+    },
+    {
+      "page": 4,
+      "part": "ppt/slides/slide4.xml",
+      "id": "3",
+      "name": "body",
+      "role": "body",
+      "old_rect_in": [
+        0.85,
+        1.75,
+        5.5,
+        3.55
+      ],
+      "old_size_pt": 16.0,
+      "target": {
+        "rect_in": [
+          0.72,
+          2.05,
+          5.85,
+          3.5
+        ],
+        "size_pt": 21,
+        "cjk": "Noto Sans CJK SC",
+        "latin": "Inter",
+        "align": "l",
+        "anchor": "t"
+      }
+    }
+  ],
+  "skipped": [
+    {
+      "page": 1,
+      "id": "3",
+      "name": "subtitle",
+      "reason": "protected/ambiguous/unsupported/repeated role/no group target: subtitle-like name"
+    }
+  ],
+  "inventory": [
+    {
+      "page": 1,
+      "part": "ppt/slides/slide1.xml",
+      "group": "standard",
+      "protected": true,
+      "items": [
+        {
+          "id": "2",
+          "name": "title",
+          "role": null,
+          "reason": "",
+          "editable_candidate": false,
+          "rect_in": [
+            0.85,
+            2.3,
+            11.5,
+            1.2
+          ],
+          "font_size_pt": 48.0,
+          "font_faces": [
+            "Noto Sans CJK SC"
+          ],
+          "alignments": [
+            "l"
+          ],
+          "text": "统一，而不雷同。",
+          "type": "sp"
+        },
+        {
+          "id": "3",
+          "name": "subtitle",
+          "role": "subtitle",
+          "reason": "subtitle-like name",
+          "editable_candidate": false,
+          "rect_in": [
+            0.88,
+            3.7,
+            10.0,
+            1.0
+          ],
+          "font_size_pt": 23.0,
+          "font_faces": [
+            "Noto Sans CJK SC"
+          ],
+          "alignments": [
+            "l"
+          ],
+          "text": "旧稿规范化 · 原内容与视觉关系保留",
+          "type": "sp"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "part": "ppt/slides/slide2.xml",
+      "group": "standard",
+      "protected": false,
+      "items": [
+        {
+          "id": "2",
+          "name": "title",
+          "role": "title",
+          "reason": "explicit title-like name in header",
+          "editable_candidate": true,
+          "rect_in": [
+            0.4,
+            0.32,
+            9.0,
+            0.85
+          ],
+          "font_size_pt": 27.0,
+          "font_faces": [
+            "Noto Serif CJK SC"
+          ],
+          "alignments": [
+            "l"
+          ],
+          "text": "品牌表达，先建立一致性。",
+          "type": "sp"
+        },
+        {
+          "id": "3",
+          "name": "body",
+          "role": "body",
+          "reason": "explicit body-like name in content area",
+          "editable_candidate": true,
+          "rect_in": [
+            0.48,
+            2.15,
+            5.25,
+            3.35
+          ],
+          "font_size_pt": 18.0,
+          "font_faces": [
+            "Noto Serif CJK SC"
+          ],
+          "alignments": [
+            "l"
+          ],
+          "text": "固定同类页面的标题基线。\n统一正文文字的字号与字体。\n保留原始图表及核心信息。",
+          "type": "sp"
+        },
+        {
+          "id": "4",
+          "name": "Rectangle 3",
+          "role": null,
+          "reason": "",
+          "editable_candidate": false,
+          "rect_in": [
+            7.28,
+            2.0,
+            4.95,
+            0.85
+          ],
+          "font_size_pt": null,
+          "font_faces": [],
+          "alignments": [
+            "ctr"
+          ],
+          "text": "",
+          "type": "sp"
+        },
+        {
+          "id": "5",
+          "name": "diagram-label-0",
+          "role": null,
+          "reason": "",
+          "editable_candidate": true,
+          "rect_in": [
+            7.48,
+            2.1,
+            4.55,
+            0.55
+          ],
+          "font_size_pt": 20.0,
+          "font_faces": [
+            "Noto Sans CJK SC"
+          ],
+          "alignments": [
+            "ctr"
+          ],
+          "text": "内容",
+          "type": "sp"
+        },
+        {
+          "id": "6",
+          "name": "Rectangle 5",
+          "role": null,
+          "reason": "",
+          "editable_candidate": false,
+          "rect_in": [
+            7.28,
+            3.05,
+            4.95,
+            0.85
+          ],
+          "font_size_pt": null,
+          "font_faces": [],
+          "alignments": [
+            "ctr"
+          ],
+          "text": "",
+          "type": "sp"
+        },
+        {
+          "id": "7",
+          "name": "diagram-label-1",
+          "role": null,
+          "reason": "",
+          "editable_candidate": true,
+          "rect_in": [
+            7.48,
+            3.15,
+            4.55,
+            0.55
+          ],
+          "font_size_pt": 20.0,
+          "font_faces": [
+            "Noto Sans CJK SC"
+          ],
+          "alignments": [
+            "ctr"
+          ],
+          "text": "结构",
+          "type": "sp"
+        },
+        {
+          "id": "8",
+          "name": "Rectangle 7",
+          "role": null,
+          "reason": "",
+          "editable_candidate": false,
+          "rect_in": [
+            7.28,
+            4.099998906386702,
+            4.95,
+            0.85
+          ],
+          "font_size_pt": null,
+          "font_faces": [],
+          "alignments": [
+            "ctr"
+          ],
+          "text": "",
+          "type": "sp"
+        },
+        {
+          "id": "9",
+          "name": "diagram-label-2",
+          "role": null,
+          "reason": "",
+          "editable_candidate": true,
+          "rect_in": [
+            7.48,
+            4.2,
+            4.55,
+            0.55
+          ],
+          "font_size_pt": 20.0,
+          "font_faces": [
+            "Noto Sans CJK SC"
+          ],
+          "alignments": [
+            "ctr"
+          ],
+          "text": "交付",
+          "type": "sp"
+        },
+        {
+          "id": "10",
+          "name": "footer",
+          "role": null,
+          "reason": "",
+          "editable_candidate": true,
+          "rect_in": [
+            0.7,
+            7.04,
+            3.0,
+            0.25
+          ],
+          "font_size_pt": 10.0,
+          "font_faces": [
+            "Inter"
+          ],
+          "alignments": [
+            "l"
+          ],
+          "text": "ILLUSTRATIVE EXAMPLE",
+          "type": "sp"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "part": "ppt/slides/slide3.xml",
+      "group": "standard",
+      "protected": false,
+      "items": [
+        {
+          "id": "2",
+          "name": "title",
+          "role": "title",
+          "reason": "explicit title-like name in header",
+          "editable_candidate": true,
+          "rect_in": [
+            1.2,
+            0.72,
+            10.0,
+            0.95
+          ],
+          "font_size_pt": 36.0,
+          "font_faces": [
+            "Noto Sans CJK SC"
+          ],
+          "alignments": [
+            "l"
+          ],
+          "text": "复杂信息，先理清层级。",
+          "type": "sp"
+        },
+        {
+          "id": "3",
+          "name": "body",
+          "role": "body",
+          "reason": "explicit body-like name in content area",
+          "editable_candidate": true,
+          "rect_in": [
+            1.12,
+            2.55,
+            4.85,
+            3.45
+          ],
+          "font_size_pt": 25.0,
+          "font_faces": [
+            "Noto Sans CJK SC"
+          ],
+          "alignments": [
+            "l"
+          ],
+          "text": "不同职责使用不同版式。\n核心结论优先，辅助内容次之。\n检查与图形区域的安全距离。",
+          "type": "sp"
+        },
+        {
+          "id": "4",
+          "name": "Rectangle 3",
+          "role": null,
+          "reason": "",
+          "editable_candidate": false,
+          "rect_in": [
+            7.28,
+            2.0,
+            4.95,
+            0.85
+          ],
+          "font_size_pt": null,
+          "font_faces": [],
+          "alignments": [
+            "ctr"
+          ],
+          "text": "",
+          "type": "sp"
+        },
+        {
+          "id": "5",
+          "name": "diagram-label-0",
+          "role": null,
+          "reason": "",
+          "editable_candidate": true,
+          "rect_in": [
+            7.48,
+            2.1,
+            4.55,
+            0.55
+          ],
+          "font_size_pt": 20.0,
+          "font_faces": [
+            "Noto Sans CJK SC"
+          ],
+          "alignments": [
+            "ctr"
+          ],
+          "text": "内容",
+          "type": "sp"
+        },
+        {
+          "id": "6",
+          "name": "Rectangle 5",
+          "role": null,
+          "reason": "",
+          "editable_candidate": false,
+          "rect_in": [
+            7.28,
+            3.05,
+            4.95,
+            0.85
+          ],
+          "font_size_pt": null,
+          "font_faces": [],
+          "alignments": [
+            "ctr"
+          ],
+          "text": "",
+          "type": "sp"
+        },
+        {
+          "id": "7",
+          "name": "diagram-label-1",
+          "role": null,
+          "reason": "",
+          "editable_candidate": true,
+          "rect_in": [
+            7.48,
+            3.15,
+            4.55,
+            0.55
+          ],
+          "font_size_pt": 20.0,
+          "font_faces": [
+            "Noto Sans CJK SC"
+          ],
+          "alignments": [
+            "ctr"
+          ],
+          "text": "结构",
+          "type": "sp"
+        },
+        {
+          "id": "8",
+          "name": "Rectangle 7",
+          "role": null,
+          "reason": "",
+          "editable_candidate": false,
+          "rect_in": [
+            7.28,
+            4.099998906386702,
+            4.95,
+            0.85
+          ],
+          "font_size_pt": null,
+          "font_faces": [],
+          "alignments": [
+            "ctr"
+          ],
+          "text": "",
+          "type": "sp"
+        },
+        {
+          "id": "9",
+          "name": "diagram-label-2",
+          "role": null,
+          "reason": "",
+          "editable_candidate": true,
+          "rect_in": [
+            7.48,
+            4.2,
+            4.55,
+            0.55
+          ],
+          "font_size_pt": 20.0,
+          "font_faces": [
+            "Noto Sans CJK SC"
+          ],
+          "alignments": [
+            "ctr"
+          ],
+          "text": "交付",
+          "type": "sp"
+        },
+        {
+          "id": "10",
+          "name": "footer",
+          "role": null,
+          "reason": "",
+          "editable_candidate": true,
+          "rect_in": [
+            0.7,
+            7.04,
+            3.0,
+            0.25
+          ],
+          "font_size_pt": 10.0,
+          "font_faces": [
+            "Inter"
+          ],
+          "alignments": [
+            "l"
+          ],
+          "text": "ILLUSTRATIVE EXAMPLE",
+          "type": "sp"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "part": "ppt/slides/slide4.xml",
+      "group": "standard",
+      "protected": false,
+      "items": [
+        {
+          "id": "2",
+          "name": "title",
+          "role": "title",
+          "reason": "explicit title-like name in header",
+          "editable_candidate": true,
+          "rect_in": [
+            0.95,
+            0.45,
+            10.0,
+            0.78
+          ],
+          "font_size_pt": 24.0,
+          "font_faces": [
+            "Noto Serif CJK SC"
+          ],
+          "alignments": [
+            "l"
+          ],
+          "text": "工程交付，先核对真实结果。",
+          "type": "sp"
+        },
+        {
+          "id": "3",
+          "name": "body",
+          "role": "body",
+          "reason": "explicit body-like name in content area",
+          "editable_candidate": true,
+          "rect_in": [
+            0.85,
+            1.75,
+            5.5,
+            3.55
+          ],
+          "font_size_pt": 16.0,
+          "font_faces": [
+            "Noto Serif CJK SC"
+          ],
+          "alignments": [
+            "l"
+          ],
+          "text": "保持原始文字和对象身份。\n保留特殊页面与既有图形。\n在真实渲染后检查是否溢出。",
+          "type": "sp"
+        },
+        {
+          "id": "4",
+          "name": "Rectangle 3",
+          "role": null,
+          "reason": "",
+          "editable_candidate": false,
+          "rect_in": [
+            7.28,
+            2.0,
+            4.95,
+            0.85
+          ],
+          "font_size_pt": null,
+          "font_faces": [],
+          "alignments": [
+            "ctr"
+          ],
+          "text": "",
+          "type": "sp"
+        },
+        {
+          "id": "5",
+          "name": "diagram-label-0",
+          "role": null,
+          "reason": "",
+          "editable_candidate": true,
+          "rect_in": [
+            7.48,
+            2.1,
+            4.55,
+            0.55
+          ],
+          "font_size_pt": 20.0,
+          "font_faces": [
+            "Noto Sans CJK SC"
+          ],
+          "alignments": [
+            "ctr"
+          ],
+          "text": "内容",
+          "type": "sp"
+        },
+        {
+          "id": "6",
+          "name": "Rectangle 5",
+          "role": null,
+          "reason": "",
+          "editable_candidate": false,
+          "rect_in": [
+            7.28,
+            3.05,
+            4.95,
+            0.85
+          ],
+          "font_size_pt": null,
+          "font_faces": [],
+          "alignments": [
+            "ctr"
+          ],
+          "text": "",
+          "type": "sp"
+        },
+        {
+          "id": "7",
+          "name": "diagram-label-1",
+          "role": null,
+          "reason": "",
+          "editable_candidate": true,
+          "rect_in": [
+            7.48,
+            3.15,
+            4.55,
+            0.55
+          ],
+          "font_size_pt": 20.0,
+          "font_faces": [
+            "Noto Sans CJK SC"
+          ],
+          "alignments": [
+            "ctr"
+          ],
+          "text": "结构",
+          "type": "sp"
+        },
+        {
+          "id": "8",
+          "name": "Rectangle 7",
+          "role": null,
+          "reason": "",
+          "editable_candidate": false,
+          "rect_in": [
+            7.28,
+            4.099998906386702,
+            4.95,
+            0.85
+          ],
+          "font_size_pt": null,
+          "font_faces": [],
+          "alignments": [
+            "ctr"
+          ],
+          "text": "",
+          "type": "sp"
+        },
+        {
+          "id": "9",
+          "name": "diagram-label-2",
+          "role": null,
+          "reason": "",
+          "editable_candidate": true,
+          "rect_in": [
+            7.48,
+            4.2,
+            4.55,
+            0.55
+          ],
+          "font_size_pt": 20.0,
+          "font_faces": [
+            "Noto Sans CJK SC"
+          ],
+          "alignments": [
+            "ctr"
+          ],
+          "text": "交付",
+          "type": "sp"
+        },
+        {
+          "id": "10",
+          "name": "footer",
+          "role": null,
+          "reason": "",
+          "editable_candidate": true,
+          "rect_in": [
+            0.7,
+            7.04,
+            3.0,
+            0.25
+          ],
+          "font_size_pt": 10.0,
+          "font_faces": [
+            "Inter"
+          ],
+          "alignments": [
+            "l"
+          ],
+          "text": "ILLUSTRATIVE EXAMPLE",
+          "type": "sp"
+        }
+      ]
+    }
+  ],
+  "limits": "Plan is conservative and requires visual review; target fonts must be verified through brand-engine. No master/group/chart/image/connector rewrite. Roles/group targets from approved reference or design tokens."
+}

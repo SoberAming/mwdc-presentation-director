@@ -1,0 +1,605 @@
+{
+  "profiles": {
+    "beauty": [
+      "detail-study",
+      "match-view"
+    ],
+    "manufacturing": [
+      "step-line",
+      "trace-record"
+    ],
+    "ecommerce": [
+      "offer-led",
+      "fulfilment-check"
+    ],
+    "government": [
+      "service-guide",
+      "source-register"
+    ],
+    "technology": [
+      "system-map",
+      "trace-record"
+    ],
+    "real-estate": [
+      "site-map",
+      "match-view"
+    ],
+    "healthcare": [
+      "service-guide",
+      "data-led"
+    ],
+    "food-service": [
+      "wide-scene",
+      "fulfilment-check"
+    ],
+    "nonprofit": [
+      "wide-scene",
+      "data-led"
+    ],
+    "short-video": [
+      "event-strip",
+      "trace-record"
+    ]
+  },
+  "scenarios": {
+    "ecommerce/operations": [
+      "data-led",
+      "source-register"
+    ],
+    "short-video/retrospective": [
+      "data-led",
+      "event-strip"
+    ],
+    "short-video/storyboard": [
+      "event-strip",
+      "detail-study"
+    ]
+  },
+  "layouts": {
+    "detail-study": {
+      "focus": "whole",
+      "intent": "从对象外观到局部，再读旁注。",
+      "reading_order": [
+        "whole",
+        "detail",
+        "notes"
+      ],
+      "slots": {
+        "header": [
+          0.055,
+          0.048,
+          0.89,
+          0.143
+        ],
+        "footer": [
+          0.055,
+          0.932,
+          0.89,
+          0.041
+        ],
+        "whole": [
+          0.055,
+          0.228,
+          0.446,
+          0.637
+        ],
+        "detail": [
+          0.526,
+          0.228,
+          0.229,
+          0.637
+        ],
+        "notes": [
+          0.781,
+          0.26,
+          0.164,
+          0.55
+        ]
+      }
+    },
+    "match-view": {
+      "focus": "detail",
+      "intent": "保留同尺度的对象与局部，在共同的下边线核对条件。",
+      "reading_order": [
+        "whole",
+        "detail",
+        "notes"
+      ],
+      "slots": {
+        "header": [
+          0.055,
+          0.048,
+          0.89,
+          0.143
+        ],
+        "footer": [
+          0.055,
+          0.932,
+          0.89,
+          0.041
+        ],
+        "whole": [
+          0.055,
+          0.223,
+          0.426,
+          0.526
+        ],
+        "detail": [
+          0.49,
+          0.223,
+          0.455,
+          0.526
+        ],
+        "notes": [
+          0.055,
+          0.77,
+          0.89,
+          0.113
+        ]
+      }
+    },
+    "step-line": {
+      "focus": "path",
+      "intent": "沿横向步骤依次定位对象、动作和复核点。",
+      "reading_order": [
+        "whole",
+        "path",
+        "notes"
+      ],
+      "slots": {
+        "header": [
+          0.055,
+          0.048,
+          0.89,
+          0.143
+        ],
+        "footer": [
+          0.055,
+          0.932,
+          0.89,
+          0.041
+        ],
+        "whole": [
+          0.055,
+          0.22,
+          0.319,
+          0.362
+        ],
+        "notes": [
+          0.4,
+          0.22,
+          0.545,
+          0.362
+        ],
+        "path": [
+          0.055,
+          0.61,
+          0.89,
+          0.28
+        ]
+      }
+    },
+    "trace-record": {
+      "focus": "record",
+      "intent": "从样件及局部读到右端登记记录，核实编号。",
+      "reading_order": [
+        "whole",
+        "detail",
+        "record"
+      ],
+      "slots": {
+        "header": [
+          0.055,
+          0.048,
+          0.89,
+          0.143
+        ],
+        "footer": [
+          0.055,
+          0.932,
+          0.89,
+          0.041
+        ],
+        "whole": [
+          0.055,
+          0.22,
+          0.329,
+          0.47
+        ],
+        "detail": [
+          0.405,
+          0.22,
+          0.236,
+          0.47
+        ],
+        "record": [
+          0.663,
+          0.22,
+          0.282,
+          0.664
+        ],
+        "whole_caption": [
+          0.055,
+          0.702,
+          0.329,
+          0.15
+        ],
+        "detail_caption": [
+          0.405,
+          0.702,
+          0.236,
+          0.15
+        ]
+      }
+    },
+    "offer-led": {
+      "focus": "specs",
+      "intent": "先辨识单品外观，读显著规格，再核对交付条件。",
+      "reading_order": [
+        "whole",
+        "specs",
+        "notes"
+      ],
+      "slots": {
+        "header": [
+          0.055,
+          0.048,
+          0.89,
+          0.143
+        ],
+        "footer": [
+          0.055,
+          0.932,
+          0.89,
+          0.041
+        ],
+        "whole": [
+          0.055,
+          0.215,
+          0.485,
+          0.672
+        ],
+        "specs": [
+          0.571,
+          0.215,
+          0.374,
+          0.376
+        ],
+        "notes": [
+          0.571,
+          0.635,
+          0.374,
+          0.252
+        ]
+      }
+    },
+    "fulfilment-check": {
+      "focus": "specs",
+      "intent": "从订单规格出发，对照样件，再复核装箱记录。",
+      "reading_order": [
+        "specs",
+        "whole",
+        "record"
+      ],
+      "slots": {
+        "header": [
+          0.055,
+          0.048,
+          0.89,
+          0.143
+        ],
+        "footer": [
+          0.055,
+          0.932,
+          0.89,
+          0.041
+        ],
+        "specs": [
+          0.055,
+          0.22,
+          0.241,
+          0.66
+        ],
+        "whole": [
+          0.326,
+          0.22,
+          0.39,
+          0.66
+        ],
+        "record": [
+          0.746,
+          0.22,
+          0.199,
+          0.66
+        ]
+      }
+    },
+    "service-guide": {
+      "focus": "path",
+      "intent": "按自上而下的办理顺序，在同一高度寻找材料。",
+      "reading_order": [
+        "path",
+        "materials",
+        "notes"
+      ],
+      "slots": {
+        "header": [
+          0.055,
+          0.048,
+          0.89,
+          0.143
+        ],
+        "footer": [
+          0.055,
+          0.932,
+          0.89,
+          0.041
+        ],
+        "path": [
+          0.055,
+          0.22,
+          0.505,
+          0.67
+        ],
+        "materials": [
+          0.595,
+          0.22,
+          0.35,
+          0.41
+        ],
+        "notes": [
+          0.595,
+          0.675,
+          0.35,
+          0.215
+        ]
+      }
+    },
+    "source-register": {
+      "focus": "record",
+      "intent": "先在事项索引找到一行，再到右侧核查来源与范围。",
+      "reading_order": [
+        "record",
+        "source",
+        "notes"
+      ],
+      "slots": {
+        "header": [
+          0.055,
+          0.048,
+          0.89,
+          0.143
+        ],
+        "footer": [
+          0.055,
+          0.932,
+          0.89,
+          0.041
+        ],
+        "record": [
+          0.055,
+          0.221,
+          0.589,
+          0.664
+        ],
+        "source": [
+          0.674,
+          0.221,
+          0.271,
+          0.37
+        ],
+        "notes": [
+          0.674,
+          0.625,
+          0.271,
+          0.26
+        ]
+      }
+    },
+    "system-map": {
+      "focus": "path",
+      "intent": "沿输入、处理和输出回查关键组件。",
+      "reading_order": [
+        "path",
+        "detail",
+        "notes"
+      ],
+      "slots": {
+        "header": [
+          0.055,
+          0.048,
+          0.89,
+          0.143
+        ],
+        "footer": [
+          0.055,
+          0.932,
+          0.89,
+          0.041
+        ],
+        "path": [
+          0.055,
+          0.25,
+          0.59,
+          0.425
+        ],
+        "detail": [
+          0.67,
+          0.25,
+          0.275,
+          0.425
+        ],
+        "notes": [
+          0.055,
+          0.727,
+          0.89,
+          0.15
+        ]
+      }
+    },
+    "site-map": {
+      "focus": "whole",
+      "intent": "先在主图中确定位置，再对照局部及说明。",
+      "reading_order": [
+        "whole",
+        "detail",
+        "notes"
+      ],
+      "slots": {
+        "header": [
+          0.055,
+          0.048,
+          0.89,
+          0.143
+        ],
+        "footer": [
+          0.055,
+          0.932,
+          0.89,
+          0.041
+        ],
+        "whole": [
+          0.055,
+          0.218,
+          0.615,
+          0.668
+        ],
+        "detail": [
+          0.695,
+          0.218,
+          0.25,
+          0.415
+        ],
+        "notes": [
+          0.695,
+          0.67,
+          0.25,
+          0.216
+        ]
+      }
+    },
+    "event-strip": {
+      "focus": "path",
+      "intent": "找到时间点，对照事件与局部记录。",
+      "reading_order": [
+        "whole",
+        "path",
+        "notes"
+      ],
+      "slots": {
+        "header": [
+          0.055,
+          0.048,
+          0.89,
+          0.143
+        ],
+        "footer": [
+          0.055,
+          0.932,
+          0.89,
+          0.041
+        ],
+        "whole": [
+          0.055,
+          0.226,
+          0.34,
+          0.342
+        ],
+        "path": [
+          0.055,
+          0.606,
+          0.89,
+          0.274
+        ],
+        "notes": [
+          0.427,
+          0.226,
+          0.518,
+          0.342
+        ]
+      }
+    },
+    "data-led": {
+      "focus": "record",
+      "intent": "以同口径数据表为主，沿异常项回查证据。",
+      "reading_order": [
+        "record",
+        "detail",
+        "notes"
+      ],
+      "slots": {
+        "header": [
+          0.055,
+          0.048,
+          0.89,
+          0.143
+        ],
+        "footer": [
+          0.055,
+          0.932,
+          0.89,
+          0.041
+        ],
+        "record": [
+          0.055,
+          0.23,
+          0.57,
+          0.65
+        ],
+        "detail": [
+          0.655,
+          0.23,
+          0.29,
+          0.386
+        ],
+        "notes": [
+          0.655,
+          0.645,
+          0.29,
+          0.235
+        ]
+      }
+    },
+    "wide-scene": {
+      "focus": "whole",
+      "intent": "先定位整体场景，沿图下的行动路径查找细节。",
+      "reading_order": [
+        "whole",
+        "path",
+        "notes"
+      ],
+      "slots": {
+        "header": [
+          0.055,
+          0.048,
+          0.89,
+          0.143
+        ],
+        "footer": [
+          0.055,
+          0.932,
+          0.89,
+          0.041
+        ],
+        "whole": [
+          0.055,
+          0.225,
+          0.89,
+          0.354
+        ],
+        "path": [
+          0.055,
+          0.627,
+          0.56,
+          0.253
+        ],
+        "notes": [
+          0.65,
+          0.627,
+          0.295,
+          0.253
+        ]
+      }
+    }
+  }
+}

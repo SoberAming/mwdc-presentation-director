@@ -1,0 +1,52 @@
+{
+  "edges": [
+    {
+      "edge": "v13-mapping-edge-13",
+      "from": "v13-mapping-node-7",
+      "to": "v13-mapping-node-9",
+      "meaning": "问题对应策略",
+      "tolerance_in": 0.22,
+      "slide": 5
+    },
+    {
+      "edge": "v13-mapping-edge-14",
+      "from": "v13-mapping-node-9",
+      "to": "v13-mapping-node-11",
+      "meaning": "策略对应交付/验收",
+      "tolerance_in": 0.22,
+      "slide": 5
+    },
+    {
+      "edge": "v13-mapping-edge-21",
+      "from": "v13-mapping-node-15",
+      "to": "v13-mapping-node-17",
+      "meaning": "问题对应策略",
+      "tolerance_in": 0.22,
+      "slide": 5
+    },
+    {
+      "edge": "v13-mapping-edge-22",
+      "from": "v13-mapping-node-17",
+      "to": "v13-mapping-node-19",
+      "meaning": "策略对应交付/验收",
+      "tolerance_in": 0.22,
+      "slide": 5
+    },
+    {
+      "edge": "v13-mapping-edge-29",
+      "from": "v13-mapping-node-23",
+      "to": "v13-mapping-node-25",
+      "meaning": "问题对应策略",
+      "tolerance_in": 0.22,
+      "slide": 5
+    },
+    {
+      "edge": "v13-mapping-edge-30",
+      "from": "v13-mapping-node-25",
+      "to": "v13-mapping-node-27",
+      "meaning": "策略对应交付/验收",
+      "tolerance_in": 0.22,
+      "slide": 5
+    }
+  ]
+}

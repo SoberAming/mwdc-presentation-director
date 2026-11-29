@@ -1,0 +1,51 @@
+{
+  "status": "REPAIRED_PENDING_RENDER_REVIEW",
+  "output_sha256": "8f32c88f5d63150590b9435bc28b292b6671c97d50d62d4c63fe69ac6036affa",
+  "objects_changed": 3,
+  "changed_slide_parts": 3,
+  "unchanged_parts": 41,
+  "audit": {
+    "status": "PASS_CONSTRAINTS_ONLY",
+    "file_sha256": "8f32c88f5d63150590b9435bc28b292b6671c97d50d62d4c63fe69ac6036affa",
+    "tolerance_pt": 0.5,
+    "checks": 2,
+    "failures": [],
+    "results": [
+      {
+        "label": "标题正文页脚共同左线",
+        "kind": "align",
+        "error_pt": 0.0,
+        "pass": true,
+        "detail": {
+          "actual": [
+            50.4,
+            50.4,
+            50.4,
+            50.4,
+            50.4,
+            50.4,
+            50.4,
+            50.4,
+            50.4
+          ],
+          "target": 50.4
+        }
+      },
+      {
+        "label": "正文首行与右侧第一标签基线（基于渲染标定）",
+        "kind": "align",
+        "error_pt": 0.0,
+        "pass": true,
+        "detail": {
+          "actual": [
+            150.23999999999998,
+            150.23999999999998,
+            150.23999999999998
+          ],
+          "target": 150.24
+        }
+      }
+    ],
+    "limits": "Only explicit layout constraints; no inferred semantic edges, actual text fitting, optical alignment, group/master/chart-internal geometry, or aesthetic approval."
+  }
+}

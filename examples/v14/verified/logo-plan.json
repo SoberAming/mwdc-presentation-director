@@ -1,0 +1,176 @@
+[
+  {
+    "version": "1.4",
+    "slide": 1,
+    "logo_id": "demo",
+    "role": "cover",
+    "status": "planned_requires_visual_review",
+    "selected": {
+      "variant_id": "light",
+      "path": "logo-light.png",
+      "sha256": "c1a7915f46430326cf4290f0e6e7f662d1aaa4c584be8437c9ea8db7950e1799",
+      "pixels": [
+        688,
+        124
+      ],
+      "visible_px": [
+        0,
+        0,
+        688,
+        124
+      ],
+      "anchor": "top-left",
+      "box_in": [
+        0.618178291119186,
+        0.618178291119186,
+        3.06666659,
+        0.5527131644767442
+      ],
+      "visible_box_in": [
+        0.618178291119186,
+        0.618178291119186,
+        3.06666659,
+        0.5527131644767442
+      ],
+      "clear_box_in": [
+        0.4799999999999999,
+        0.4799999999999999,
+        3.343023172238372,
+        0.8290697467151164
+      ],
+      "clearspace_in": 0.13817829111918606,
+      "visible_height_in": 0.5527131644767442,
+      "ppi": 224.3,
+      "legibility": {
+        "status": "heuristic",
+        "fraction_at_3": 1.0,
+        "median": 17.108,
+        "note": "Raster mark vs uniform background, not certification. Opaque logo plate and brand-approved multi-color marks require visual review."
+      },
+      "warnings": []
+    },
+    "rejected": [
+      [
+        "dark",
+        "poor mark/background separation; use approved alternate or authorized quiet plate"
+      ]
+    ],
+    "policy": "Default anchor and dimensions are proposals; approved brand rules override. No recoloring, stretch, or AI reconstruction. Unknown image background => actual render review. Occupied boxes must include title, evidence, hero and existing master objects."
+  },
+  {
+    "version": "1.4",
+    "slide": 5,
+    "logo_id": "demo",
+    "role": "body",
+    "status": "planned_requires_visual_review",
+    "selected": {
+      "variant_id": "dark",
+      "path": "logo-dark.png",
+      "sha256": "cd69dd1f2a4a47dafb9521a015e01cca54b85ea0e14ed4ef4c4d61a0c128b32e",
+      "pixels": [
+        688,
+        124
+      ],
+      "visible_px": [
+        0,
+        0,
+        688,
+        124
+      ],
+      "anchor": "top-right",
+      "box_in": [
+        10.763216773183139,
+        0.5701162768168604,
+        1.99999995,
+        0.36046510726744185
+      ],
+      "visible_box_in": [
+        10.763216773183139,
+        0.5701162768168604,
+        1.99999995,
+        0.36046510726744185
+      ],
+      "clear_box_in": [
+        10.673100496366278,
+        0.4799999999999999,
+        2.180232503633721,
+        0.5406976609011628
+      ],
+      "clearspace_in": 0.09011627681686046,
+      "visible_height_in": 0.36046510726744185,
+      "ppi": 344.0,
+      "legibility": {
+        "status": "heuristic",
+        "fraction_at_3": 0.7758,
+        "median": 13.336,
+        "note": "Raster mark vs uniform background, not certification. Opaque logo plate and brand-approved multi-color marks require visual review."
+      },
+      "warnings": []
+    },
+    "rejected": [
+      [
+        "light",
+        "poor mark/background separation; use approved alternate or authorized quiet plate"
+      ]
+    ],
+    "policy": "Default anchor and dimensions are proposals; approved brand rules override. No recoloring, stretch, or AI reconstruction. Unknown image background => actual render review. Occupied boxes must include title, evidence, hero and existing master objects."
+  },
+  {
+    "version": "1.4",
+    "slide": 6,
+    "logo_id": "demo",
+    "role": "section",
+    "status": "planned_requires_visual_review",
+    "selected": {
+      "variant_id": "light",
+      "path": "logo-light.png",
+      "sha256": "c1a7915f46430326cf4290f0e6e7f662d1aaa4c584be8437c9ea8db7950e1799",
+      "pixels": [
+        688,
+        124
+      ],
+      "visible_px": [
+        0,
+        0,
+        688,
+        124
+      ],
+      "anchor": "top-right",
+      "box_in": [
+        10.484534609607557,
+        0.5821317803924418,
+        2.26666661,
+        0.40852712156976745
+      ],
+      "visible_box_in": [
+        10.484534609607557,
+        0.5821317803924418,
+        2.26666661,
+        0.40852712156976745
+      ],
+      "clear_box_in": [
+        10.382402829215115,
+        0.48,
+        2.470930170784884,
+        0.6127906823546512
+      ],
+      "clearspace_in": 0.10213178039244186,
+      "visible_height_in": 0.40852712156976745,
+      "ppi": 303.5,
+      "legibility": {
+        "status": "heuristic",
+        "fraction_at_3": 1.0,
+        "median": 17.108,
+        "note": "Raster mark vs uniform background, not certification. Opaque logo plate and brand-approved multi-color marks require visual review."
+      },
+      "warnings": []
+    },
+    "rejected": [
+      [
+        "dark",
+        "poor mark/background separation; use approved alternate or authorized quiet plate"
+      ]
+    ],
+    "policy": "Default anchor and dimensions are proposals; approved brand rules override. No recoloring, stretch, or AI reconstruction. Unknown image background => actual render review. Occupied boxes must include title, evidence, hero and existing master objects."
+  }
+]

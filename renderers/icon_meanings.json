@@ -1,0 +1,189 @@
+{
+  "image": {
+    "words": ["图片", "相片", "照片", "原图", "参考图", "photo", "image"],
+    "industries": [], "label": "图像", "kind": "object"
+  },
+  "edit": {
+    "words": ["撰写", "编辑", "写提示词", "课堂提示词", "改稿", "edit", "write"],
+    "industries": [], "label": "编辑", "kind": "action"
+  },
+  "booking": {
+    "words": [
+      "预约",
+      "预订",
+      "预约服务",
+      "appointment",
+      "booking"
+    ],
+    "industries": [
+      "美业",
+      "医疗",
+      "政务"
+    ],
+    "label": "预约",
+    "kind": "action"
+  },
+  "inspect": {
+    "words": [
+      "质检",
+      "质量检验",
+      "检验",
+      "复检",
+      "核对",
+      "检查",
+      "quality inspection",
+      "inspection"
+    ],
+    "industries": [
+      "制造",
+      "电商",
+      "医疗"
+    ],
+    "label": "质检",
+    "kind": "action"
+  },
+  "dispatch": {
+    "words": [
+      "发货",
+      "出库",
+      "发运",
+      "发货配送",
+      "dispatch",
+      "shipping"
+    ],
+    "industries": [
+      "制造",
+      "电商",
+      "餐饮"
+    ],
+    "label": "发货",
+    "kind": "action"
+  },
+  "calendar": {
+    "words": [
+      "日期",
+      "日程",
+      "calendar",
+      "date"
+    ],
+    "industries": [],
+    "label": "日程",
+    "kind": "object"
+  },
+  "package": {
+    "words": [
+      "包装",
+      "商品",
+      "包裹",
+      "parcel",
+      "package"
+    ],
+    "industries": [
+      "电商",
+      "制造"
+    ],
+    "label": "包裹",
+    "kind": "object"
+  },
+  "people": {
+    "words": [
+      "团队",
+      "人群",
+      "people",
+      "team"
+    ],
+    "industries": [],
+    "label": "团队",
+    "kind": "object"
+  },
+  "location": {
+    "words": [
+      "地点",
+      "位置",
+      "导航",
+      "location"
+    ],
+    "industries": [],
+    "label": "位置",
+    "kind": "object"
+  },
+  "document": {
+    "words": [
+      "材料",
+      "文件",
+      "document"
+    ],
+    "industries": [
+      "政务"
+    ],
+    "label": "材料",
+    "kind": "object"
+  },
+  "cart": {
+    "words": [
+      "购物车",
+      "购物",
+      "cart"
+    ],
+    "industries": [
+      "电商"
+    ],
+    "label": "购物车",
+    "kind": "object"
+  },
+  "play": {
+    "words": [
+      "播放",
+      "观看",
+      "play"
+    ],
+    "industries": [
+      "短视频"
+    ],
+    "label": "播放",
+    "kind": "action"
+  },
+  "next": {
+    "words": [
+      "下一步",
+      "前往",
+      "next"
+    ],
+    "industries": [],
+    "label": "下一步",
+    "kind": "action"
+  },
+  "check": {
+    "words": [
+      "完成",
+      "已通过",
+      "通过",
+      "complete"
+    ],
+    "industries": [],
+    "label": "完成",
+    "kind": "status"
+  },
+  "warning": {
+    "words": [
+      "风险",
+      "提醒",
+      "warn",
+      "warning"
+    ],
+    "industries": [],
+    "label": "提醒",
+    "kind": "status"
+  },
+  "info": {
+    "words": [
+      "说明",
+      "补充",
+      "info",
+      "information"
+    ],
+    "industries": [],
+    "label": "说明",
+    "kind": "status"
+  }
+}

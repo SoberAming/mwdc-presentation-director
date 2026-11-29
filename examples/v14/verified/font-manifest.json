@@ -1,0 +1,765 @@
+[
+  {
+    "slide": 1,
+    "shape": "PDText-1",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 1,
+    "shape": "PDText-2",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": true
+  },
+  {
+    "slide": 1,
+    "shape": "PDText-3",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 1,
+    "shape": "PDText-4",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 1,
+    "shape": "PDText-5",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 2,
+    "shape": "PDText-6",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 2,
+    "shape": "PDText-7",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": true
+  },
+  {
+    "slide": 2,
+    "shape": "PDText-8",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": true
+  },
+  {
+    "slide": 2,
+    "shape": "PDText-9",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 2,
+    "shape": "PDText-10",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 2,
+    "shape": "PDText-11",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 2,
+    "shape": "PDText-12",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 2,
+    "shape": "PDText-13",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": true
+  },
+  {
+    "slide": 2,
+    "shape": "PDText-14",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 2,
+    "shape": "PDText-15",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 2,
+    "shape": "PDText-16",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 2,
+    "shape": "PDText-17",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 2,
+    "shape": "PDText-18",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": true
+  },
+  {
+    "slide": 2,
+    "shape": "PDText-19",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 2,
+    "shape": "PDText-20",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 2,
+    "shape": "PDText-21",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 2,
+    "shape": "PDText-22",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 2,
+    "shape": "PDText-23",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": true
+  },
+  {
+    "slide": 2,
+    "shape": "PDText-24",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 2,
+    "shape": "PDText-25",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 2,
+    "shape": "PDText-26",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 2,
+    "shape": "PDText-27",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 2,
+    "shape": "PDText-28",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": true
+  },
+  {
+    "slide": 2,
+    "shape": "PDText-29",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 2,
+    "shape": "PDText-30",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 2,
+    "shape": "PDText-31",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 2,
+    "shape": "PDText-32",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 2,
+    "shape": "PDText-33",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": true
+  },
+  {
+    "slide": 2,
+    "shape": "PDText-34",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 2,
+    "shape": "PDText-35",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 2,
+    "shape": "PDText-36",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 2,
+    "shape": "PDText-37",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 2,
+    "shape": "PDText-38",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 2,
+    "shape": "PDText-39",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 3,
+    "shape": "PDText-40",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 3,
+    "shape": "PDText-41",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": true
+  },
+  {
+    "slide": 3,
+    "shape": "PDText-42",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": true
+  },
+  {
+    "slide": 3,
+    "shape": "PDText-43",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 3,
+    "shape": "PDText-44",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 3,
+    "shape": "PDText-45",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 3,
+    "shape": "PDText-46",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 3,
+    "shape": "PDText-47",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": true
+  },
+  {
+    "slide": 3,
+    "shape": "PDText-48",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 3,
+    "shape": "PDText-49",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 3,
+    "shape": "PDText-50",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 3,
+    "shape": "PDText-51",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 3,
+    "shape": "PDText-52",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": true
+  },
+  {
+    "slide": 3,
+    "shape": "PDText-53",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 3,
+    "shape": "PDText-54",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 3,
+    "shape": "PDText-55",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 3,
+    "shape": "PDText-56",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 3,
+    "shape": "PDText-57",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": true
+  },
+  {
+    "slide": 3,
+    "shape": "PDText-58",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 3,
+    "shape": "PDText-59",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 3,
+    "shape": "PDText-60",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 3,
+    "shape": "PDText-61",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 3,
+    "shape": "PDText-62",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": true
+  },
+  {
+    "slide": 3,
+    "shape": "PDText-63",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 3,
+    "shape": "PDText-64",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 3,
+    "shape": "PDText-65",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 3,
+    "shape": "PDText-66",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 3,
+    "shape": "PDText-67",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": true
+  },
+  {
+    "slide": 3,
+    "shape": "PDText-68",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 3,
+    "shape": "PDText-69",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 3,
+    "shape": "PDText-70",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 3,
+    "shape": "PDText-71",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 3,
+    "shape": "PDText-72",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 3,
+    "shape": "PDText-73",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 4,
+    "shape": "PDText-74",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 4,
+    "shape": "PDText-75",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": true
+  },
+  {
+    "slide": 4,
+    "shape": "PDText-76",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": true
+  },
+  {
+    "slide": 4,
+    "shape": "PDText-77",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": true
+  },
+  {
+    "slide": 4,
+    "shape": "PDText-78",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 4,
+    "shape": "PDText-79",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 4,
+    "shape": "PDText-80",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 4,
+    "shape": "PDText-81",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 4,
+    "shape": "PDText-82",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": true
+  },
+  {
+    "slide": 4,
+    "shape": "PDText-83",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 4,
+    "shape": "PDText-84",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 4,
+    "shape": "PDText-85",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 5,
+    "shape": "PDText-86",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 5,
+    "shape": "PDText-87",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": true
+  },
+  {
+    "slide": 5,
+    "shape": "PDText-88",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 5,
+    "shape": "PDText-89",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": true
+  },
+  {
+    "slide": 5,
+    "shape": "PDText-90",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": true
+  },
+  {
+    "slide": 5,
+    "shape": "PDText-91",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": true
+  },
+  {
+    "slide": 5,
+    "shape": "PDText-92",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": true
+  },
+  {
+    "slide": 5,
+    "shape": "PDText-93",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": true
+  },
+  {
+    "slide": 5,
+    "shape": "PDText-94",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": true
+  },
+  {
+    "slide": 5,
+    "shape": "PDText-95",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 5,
+    "shape": "PDText-96",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 5,
+    "shape": "PDText-97",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 6,
+    "shape": "PDText-98",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 6,
+    "shape": "PDText-99",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": true
+  },
+  {
+    "slide": 6,
+    "shape": "PDText-100",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 6,
+    "shape": "PDText-101",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": true
+  },
+  {
+    "slide": 6,
+    "shape": "PDText-102",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": true
+  },
+  {
+    "slide": 6,
+    "shape": "PDText-103",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": true
+  },
+  {
+    "slide": 6,
+    "shape": "PDText-104",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": true
+  },
+  {
+    "slide": 6,
+    "shape": "PDText-105",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": true
+  },
+  {
+    "slide": 6,
+    "shape": "PDText-106",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": true
+  },
+  {
+    "slide": 6,
+    "shape": "PDText-107",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 6,
+    "shape": "PDText-108",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  },
+  {
+    "slide": 6,
+    "shape": "PDText-109",
+    "cjk": "Noto Sans CJK SC",
+    "latin": "Inter",
+    "bold": false
+  }
+]

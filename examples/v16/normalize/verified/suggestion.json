@@ -1,0 +1,64 @@
+{
+  "proposal": {
+    "protect_first": true,
+    "font_policy_acknowledged": true,
+    "groups": {
+      "2": "standard",
+      "3": "standard",
+      "4": "standard"
+    },
+    "roles": {
+      "standard": {
+        "title": {
+          "rect_in": [
+            0.95,
+            0.45,
+            10.0,
+            0.85
+          ],
+          "size_pt": 27
+        },
+        "body": {
+          "rect_in": [
+            0.85,
+            2.15,
+            5.25,
+            3.45
+          ],
+          "size_pt": 18
+        }
+      }
+    }
+  },
+  "statistics": [
+    {
+      "group": "standard",
+      "role": "title",
+      "count": 3,
+      "min_max_size_pt": [
+        24.0,
+        36.0
+      ],
+      "source_faces": [
+        "Noto Sans CJK SC",
+        "Noto Serif CJK SC"
+      ],
+      "max_origin_drift_in": 0.565
+    },
+    {
+      "group": "standard",
+      "role": "body",
+      "count": 3,
+      "min_max_size_pt": [
+        16.0,
+        25.0
+      ],
+      "source_faces": [
+        "Noto Sans CJK SC",
+        "Noto Serif CJK SC"
+      ],
+      "max_origin_drift_in": 0.483
+    }
+  ],
+  "note": "Review grouping and the median against brand tokens/reference and actual render. Explicitly select verified fonts before adding cjk/latin. No automatic font substitution."
+}

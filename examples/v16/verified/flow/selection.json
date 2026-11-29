@@ -1,0 +1,26 @@
+{
+  "status": "SELECTED_FOR_ASSEMBLY",
+  "selected": "flow-A",
+  "leading_candidates": [
+    "flow-A",
+    "flow-B"
+  ],
+  "gap": 3.44,
+  "results": [
+    {
+      "id": "flow-A",
+      "score": 89.44,
+      "status": "ELIGIBLE_REVIEW_DECLARED",
+      "errors": [],
+      "note": "Checks exact native text, declared topology, artifact hashes, and review completeness; not autonomous aesthetic/rights verification."
+    },
+    {
+      "id": "flow-B",
+      "score": 86.0,
+      "status": "ELIGIBLE_REVIEW_DECLARED",
+      "errors": [],
+      "note": "Checks exact native text, declared topology, artifact hashes, and review completeness; not autonomous aesthetic/rights verification."
+    }
+  ],
+  "note": "Per-slide seven observed dimensions, existing weights renormalized; deck rhythm excluded until assembled. Final G0–G4 review still required."
+}

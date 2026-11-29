@@ -1,0 +1,226 @@
+{
+  "brief": {
+    "canvas_emu": [
+      12191999,
+      6858000
+    ],
+    "locked_texts": [
+      "DESIGN REVIEW / 01",
+      "重要页面，先比较再交付。",
+      "确定简报",
+      "生成候选",
+      "渲染评审",
+      "局部返工",
+      "锁定结论与品牌",
+      "比较不同构图",
+      "先查事实与方向",
+      "复审后择优",
+      "候选合格不等于成品通过。"
+    ],
+    "locked_edges": [
+      [
+        "n1",
+        "n2",
+        "阶段推进"
+      ],
+      [
+        "n2",
+        "n3",
+        "阶段推进"
+      ],
+      [
+        "n3",
+        "n4",
+        "阶段推进"
+      ]
+    ],
+    "role": "diagram",
+    "brief": "合成演示，固定文字、品牌及业务关系；候选只改变视觉。"
+  },
+  "candidates": [
+    {
+      "id": "flow-A",
+      "pptx": "flow-A.pptx",
+      "render": "flow-A/slide-1.png",
+      "brief_sha256": "b83a016eed4d169f4b639b26336055c3b49fb1a6336e6a5d658f6531b94354a4",
+      "edges": [
+        {
+          "slide": 1,
+          "edge": "edge-n1-n2",
+          "from": "n1",
+          "to": "n2",
+          "meaning": "阶段推进",
+          "tolerance_in": 0.28
+        },
+        {
+          "slide": 1,
+          "edge": "edge-n2-n3",
+          "from": "n2",
+          "to": "n3",
+          "meaning": "阶段推进",
+          "tolerance_in": 0.28
+        },
+        {
+          "slide": 1,
+          "edge": "edge-n3-n4",
+          "from": "n3",
+          "to": "n4",
+          "meaning": "阶段推进",
+          "tolerance_in": 0.28
+        }
+      ],
+      "review": {
+        "pptx_sha256": "8aaf1966c7a4ca37988c8c33c58466e7dcc02f7bc885c5f8c24df66a75a1e5da",
+        "render_sha256": "475496a9c21e365f2353f9028b125b1574c9c12fa7f15dee6d98ef3ea0ed5d17",
+        "reviewer_type": "fresh_eye_same_agent",
+        "renderer": "Microsoft PowerPoint, 1920 × 1080 (master refresh)",
+        "inspected_full_size": true,
+        "hard_vetoes": [],
+        "gates": {
+          "facts": {
+            "status": "pass",
+            "reason": "原创合成演示，无实际客户主张；固定文字和语义边。"
+          },
+          "rights": {
+            "status": "pass",
+            "reason": "原创几何图、原生文字及本地 SVG，未使用第三方商业素材；演示非字体再分发。"
+          },
+          "brand": {
+            "status": "pass",
+            "reason": "同一合成设计契约与主题，不涉及客户品牌。"
+          },
+          "editability": {
+            "status": "pass",
+            "reason": "所有核心文字、节点与连线原生；仅 cover-A 的氛围图为独立图片。"
+          },
+          "visual_integrity": {
+            "status": "pass",
+            "reason": "已逐张查看实际 PNG，未观察到文字截断或语义箭头反向；精修建议见评分。"
+          }
+        },
+        "dimensions": {
+          "composition": {
+            "score": 4.5,
+            "reason": "四个节点水平同轴，阅读路径与标签对应清楚。"
+          },
+          "brand": {
+            "score": 4.5,
+            "reason": "色彩、页眉、字体一致。"
+          },
+          "color": {
+            "score": 4.5,
+            "reason": "审稿节点蓝底白字对比明显。"
+          },
+          "semantics": {
+            "score": 4.9,
+            "reason": "等高节点保持过程顺序，无虚假量化暗示；三箭头向右。"
+          },
+          "typography": {
+            "score": 4.4,
+            "reason": "节点标签和说明对齐可读。"
+          },
+          "finish": {
+            "score": 4.0,
+            "reason": "默认阴影较重，图形简洁但尚可精修。"
+          },
+          "distinctiveness": {
+            "score": 4.0,
+            "reason": "清晰但较常规。"
+          }
+        }
+      }
+    },
+    {
+      "id": "flow-B",
+      "pptx": "flow-B.pptx",
+      "render": "flow-B/slide-1.png",
+      "brief_sha256": "b83a016eed4d169f4b639b26336055c3b49fb1a6336e6a5d658f6531b94354a4",
+      "edges": [
+        {
+          "slide": 1,
+          "edge": "edge-n1-n2",
+          "from": "n1",
+          "to": "n2",
+          "meaning": "阶段推进",
+          "tolerance_in": 0.28
+        },
+        {
+          "slide": 1,
+          "edge": "edge-n2-n3",
+          "from": "n2",
+          "to": "n3",
+          "meaning": "阶段推进",
+          "tolerance_in": 0.28
+        },
+        {
+          "slide": 1,
+          "edge": "edge-n3-n4",
+          "from": "n3",
+          "to": "n4",
+          "meaning": "阶段推进",
+          "tolerance_in": 0.28
+        }
+      ],
+      "review": {
+        "pptx_sha256": "0f92361572c40edd1f965a96873c3ede6c985058cda2dd27c433ccfbacd22935",
+        "render_sha256": "52023da2bd2b3e18a0ee6d0dc218e016962fb5a4f5b47d9ffe4c78afc13ced62",
+        "reviewer_type": "fresh_eye_same_agent",
+        "renderer": "Microsoft PowerPoint, 1920 × 1080 (master refresh)",
+        "inspected_full_size": true,
+        "hard_vetoes": [],
+        "gates": {
+          "facts": {
+            "status": "pass",
+            "reason": "原创合成演示，无实际客户主张；固定文字和语义边。"
+          },
+          "rights": {
+            "status": "pass",
+            "reason": "原创几何图、原生文字及本地 SVG，未使用第三方商业素材；演示非字体再分发。"
+          },
+          "brand": {
+            "status": "pass",
+            "reason": "同一合成设计契约与主题，不涉及客户品牌。"
+          },
+          "editability": {
+            "status": "pass",
+            "reason": "所有核心文字、节点与连线原生；仅 cover-A 的氛围图为独立图片。"
+          },
+          "visual_integrity": {
+            "status": "pass",
+            "reason": "已逐张查看实际 PNG，未观察到文字截断或语义箭头反向；精修建议见评分。"
+          }
+        },
+        "dimensions": {
+          "composition": {
+            "score": 4.3,
+            "reason": "递升布局有变化，但跨页对齐与说明定位不如 A 稳定。"
+          },
+          "brand": {
+            "score": 4.5,
+            "reason": "一致的颜色与字体。"
+          },
+          "color": {
+            "score": 4.5,
+            "reason": "强调与文字对比明确。"
+          },
+          "semantics": {
+            "score": 4.0,
+            "reason": "阶段递进可成立，但斜升造型可能暗示未经定义的增长。"
+          },
+          "typography": {
+            "score": 4.4,
+            "reason": "节点文字清楚。"
+          },
+          "finish": {
+            "score": 4.0,
+            "reason": "默认阴影较重；各说明可读。"
+          },
+          "distinctiveness": {
+            "score": 4.4,
+            "reason": "递进形式更生动。"
+          }
+        }
+      }
+    }
+  ]
+}

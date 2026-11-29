@@ -1,0 +1,11 @@
+{
+  "title":"从问题到行动：可核验的闭环（虚构演示）",
+  "audience":"企业决策者",
+  "mode":"formal",
+  "brand":{"primary":"0B79BA","ink":"102D46","background":"FFFFFF","accent":"11B5D0","font":"Noto Sans CJK SC","motif":"one data flow"},
+  "slides":[
+    {"id":1,"role":"cover","takeaway":"用证据指导下一轮行动","evidence":"示例，非真实品牌/客户数据"},
+    {"id":2,"role":"feedback-loop","takeaway":"从观察到计划、执行、复核，再反馈到观察","nodes":["observe","plan","act","review"],"edges":[["observe","plan"],["plan","act"],["act","review"],["review","observe"]]},
+    {"id":3,"role":"comparison","takeaway":"同一口径比较两个阶段（示例数值）","data":{"baseline":30,"followup":52,"unit":"%","status":"synthetic"}}
+  ]
+}

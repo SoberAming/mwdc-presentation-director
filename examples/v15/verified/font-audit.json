@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "runs_checked": 97,
+  "errors": [],
+  "limits": "Manifest-named top-level native text boxes only. Theme/master/table/chart/group text and actual target rendering require additional review."
+}

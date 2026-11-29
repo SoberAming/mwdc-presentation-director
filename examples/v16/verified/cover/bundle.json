@@ -1,0 +1,153 @@
+{
+  "brief": {
+    "canvas_emu": [
+      12191999,
+      6858000
+    ],
+    "locked_texts": [
+      "PRESENTATION DIRECTOR / 1.6",
+      "让专业设计\n成为稳定能力。",
+      "多方案竞争 · 视觉评审 · 局部返工",
+      "VISUAL DESIGN SYSTEM"
+    ],
+    "locked_edges": [],
+    "role": "cover",
+    "brief": "合成演示，固定文字、品牌及业务关系；候选只改变视觉。"
+  },
+  "candidates": [
+    {
+      "id": "cover-A",
+      "pptx": "cover-A.pptx",
+      "render": "cover-A/slide-1.png",
+      "brief_sha256": "7ebdef43362b961d7c472f490d698d215f3169a0369f55c864fc43ff55c7bb8d",
+      "edges": [],
+      "review": {
+        "pptx_sha256": "252b47cefc225b6aa343e972665863a2452348772cc196c029d9dc19d69db84c",
+        "render_sha256": "bf34d50d2f1db68c63019ee206b715c9f070da660a8307b372bca7e86733b595",
+        "reviewer_type": "fresh_eye_same_agent",
+        "renderer": "Microsoft PowerPoint, 1920 × 1080 (master refresh)",
+        "inspected_full_size": true,
+        "hard_vetoes": [],
+        "gates": {
+          "facts": {
+            "status": "pass",
+            "reason": "原创合成演示，无实际客户主张；固定文字和语义边。"
+          },
+          "rights": {
+            "status": "pass",
+            "reason": "原创几何图、原生文字及本地 SVG，未使用第三方商业素材；演示非字体再分发。"
+          },
+          "brand": {
+            "status": "pass",
+            "reason": "同一合成设计契约与主题，不涉及客户品牌。"
+          },
+          "editability": {
+            "status": "pass",
+            "reason": "所有核心文字、节点与连线原生；仅 cover-A 的氛围图为独立图片。"
+          },
+          "visual_integrity": {
+            "status": "pass",
+            "reason": "已逐张查看实际 PNG，未观察到文字截断或语义箭头反向；精修建议见评分。"
+          }
+        },
+        "dimensions": {
+          "composition": {
+            "score": 4.8,
+            "reason": "左右主次分离，标题有稳定基线与安全空间。"
+          },
+          "brand": {
+            "score": 4.5,
+            "reason": "共同深蓝、橙色强调；右侧插图边界略可见。"
+          },
+          "color": {
+            "score": 4.5,
+            "reason": "标题及说明可读，局部橙色强化。"
+          },
+          "semantics": {
+            "score": 4.5,
+            "reason": "层叠主体呼应多层设计系统，非数据。"
+          },
+          "typography": {
+            "score": 4.5,
+            "reason": "标题两行有张力，页脚较小但为辅助信息。"
+          },
+          "finish": {
+            "score": 4.2,
+            "reason": "独立主视觉有细节，边界与背景仍可进一步融合。"
+          },
+          "distinctiveness": {
+            "score": 4.5,
+            "reason": "主题明确，空间化视觉比纯装饰更有辨识度。"
+          }
+        }
+      }
+    },
+    {
+      "id": "cover-B",
+      "pptx": "cover-B.pptx",
+      "render": "cover-B/slide-1.png",
+      "brief_sha256": "7ebdef43362b961d7c472f490d698d215f3169a0369f55c864fc43ff55c7bb8d",
+      "edges": [],
+      "review": {
+        "pptx_sha256": "4bf91cb0379d569dc45c0f7019b31ab595c9834a54ac7d46a9fb9b48e7b8fd16",
+        "render_sha256": "e44a46fca632df93157afecb9486a63a3f33aa2414a1efb336e35347dc7312f6",
+        "reviewer_type": "fresh_eye_same_agent",
+        "renderer": "Microsoft PowerPoint, 1920 × 1080 (master refresh)",
+        "inspected_full_size": true,
+        "hard_vetoes": [],
+        "gates": {
+          "facts": {
+            "status": "pass",
+            "reason": "原创合成演示，无实际客户主张；固定文字和语义边。"
+          },
+          "rights": {
+            "status": "pass",
+            "reason": "原创几何图、原生文字及本地 SVG，未使用第三方商业素材；演示非字体再分发。"
+          },
+          "brand": {
+            "status": "pass",
+            "reason": "同一合成设计契约与主题，不涉及客户品牌。"
+          },
+          "editability": {
+            "status": "pass",
+            "reason": "所有核心文字、节点与连线原生；仅 cover-A 的氛围图为独立图片。"
+          },
+          "visual_integrity": {
+            "status": "pass",
+            "reason": "已逐张查看实际 PNG，未观察到文字截断或语义箭头反向；精修建议见评分。"
+          }
+        },
+        "dimensions": {
+          "composition": {
+            "score": 4.2,
+            "reason": "中心聚焦明确，但圆环穿过主标题和说明，削弱留白。"
+          },
+          "brand": {
+            "score": 4.5,
+            "reason": "同一品牌主题与信息层级。"
+          },
+          "color": {
+            "score": 4.5,
+            "reason": "明暗对比稳定。"
+          },
+          "semantics": {
+            "score": 4.2,
+            "reason": "同心圆作为抽象装饰，对设计系统表达较弱。"
+          },
+          "typography": {
+            "score": 4.4,
+            "reason": "中心标题可读，副标题与环线相交。"
+          },
+          "finish": {
+            "score": 4.0,
+            "reason": "简洁，但圆环与文字交叠且缺少更精确的视觉主体。"
+          },
+          "distinctiveness": {
+            "score": 4.0,
+            "reason": "形式较通用。"
+          }
+        }
+      }
+    }
+  ]
+}

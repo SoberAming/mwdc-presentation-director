@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.3",
+  "assets": [
+    {
+      "id": "enterprise-tech",
+      "path": "enterprise-tech.png",
+      "sha256": "6788941c18e6dd54858213269831c56d1c11918e4f3dd02bfa151626c2392848",
+      "backend": "svg",
+      "role": "abstract_hero",
+      "slides": [
+        1
+      ],
+      "status": "approved",
+      "rights": {
+        "license_id": "original-local-artwork",
+        "license_url": "",
+        "source_url": "enterprise-tech.svg",
+        "author": "Presentation Director original recipe",
+        "checked_at": "2026-11-25",
+        "reviewer": "PD local generation inspection",
+        "commercial_ok": true,
+        "third_party_cleared": true,
+        "redistribution_ok": true,
+        "attribution_required": false,
+        "attribution": "",
+        "modifications": [
+          "SVG to PNG, no external images"
+        ],
+        "basis": "Original generated geometry; no third-party photography, logo or font embedded in asset"
+      }
+    },
+    {
+      "id": "industrial",
+      "path": "industrial.png",
+      "sha256": "2d9661cedefa9df3b7b381ddf50b04f2ff6f07dec7dee6cb61cf7e8db4aef0ef",
+      "backend": "svg",
+      "role": "abstract_hero",
+      "slides": [
+        2
+      ],
+      "status": "approved",
+      "rights": {
+        "license_id": "original-local-artwork",
+        "license_url": "",
+        "source_url": "industrial.svg",
+        "author": "Presentation Director original recipe",
+        "checked_at": "2026-11-25",
+        "reviewer": "PD local generation inspection",
+        "commercial_ok": true,
+        "third_party_cleared": true,
+        "redistribution_ok": true,
+        "attribution_required": false,
+        "attribution": "",
+        "modifications": [
+          "SVG to PNG, no external images"
+        ],
+        "basis": "Original generated geometry; no third-party photography, logo or font embedded in asset"
+      }
+    },
+    {
+      "id": "premium-brand",
+      "path": "premium-brand.png",
+      "sha256": "65307416f6b2688c59317ef8ef620e49f37eab028c59aed112e73b40fc9f76ba",
+      "backend": "svg",
+      "role": "abstract_hero",
+      "slides": [
+        3
+      ],
+      "status": "approved",
+      "rights": {
+        "license_id": "original-local-artwork",
+        "license_url": "",
+        "source_url": "premium-brand.svg",
+        "author": "Presentation Director original recipe",
+        "checked_at": "2026-11-25",
+        "reviewer": "PD local generation inspection",
+        "commercial_ok": true,
+        "third_party_cleared": true,
+        "redistribution_ok": true,
+        "attribution_required": false,
+        "attribution": "",
+        "modifications": [
+          "SVG to PNG, no external images"
+        ],
+        "basis": "Original generated geometry; no third-party photography, logo or font embedded in asset"
+      }
+    },
+    {
+      "id": "editorial",
+      "path": "editorial.png",
+      "sha256": "8d5f4979974dbd92365c5074b74e4939951d815027b2f8b092d5bc08fe196f12",
+      "backend": "svg",
+      "role": "abstract_hero",
+      "slides": [
+        4
+      ],
+      "status": "approved",
+      "rights": {
+        "license_id": "original-local-artwork",
+        "license_url": "",
+        "source_url": "editorial.svg",
+        "author": "Presentation Director original recipe",
+        "checked_at": "2026-11-25",
+        "reviewer": "PD local generation inspection",
+        "commercial_ok": true,
+        "third_party_cleared": true,
+        "redistribution_ok": true,
+        "attribution_required": false,
+        "attribution": "",
+        "modifications": [
+          "SVG to PNG, no external images"
+        ],
+        "basis": "Original generated geometry; no third-party photography, logo or font embedded in asset"
+      }
+    }
+  ]
+}

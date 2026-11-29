@@ -1,0 +1,9 @@
+{
+  "file": "examples/v14/verified/brand-expression-demo.pptx",
+  "sha256": "de989ec42056246a7055e3e2b37cb4b9ee626b7977d666d2ff381acf1c573ee7",
+  "errors": [],
+  "warnings": [],
+  "slides": 6,
+  "edges_checked": 0,
+  "status": "PASS_STRUCTURAL_ONLY"
+}

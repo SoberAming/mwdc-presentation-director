@@ -1,0 +1,375 @@
+{
+  "status": "PASS_RENDER_ALIGNMENT_ONLY",
+  "pptx_sha256": "e769f4db6f5dff6ea8017ec936cdcc5ac6081db02675b653a5db277ef8120008",
+  "pdf_sha256": "6f023f4999e300aa283651a122d498283d5770276657cb76761e36ca4e61be52",
+  "rules": [
+    {
+      "label": "title跨页首行基线",
+      "metric": "baseline_y",
+      "status": "PASS",
+      "drift_pt": 0.0,
+      "tolerance_pt": 0.5,
+      "measurements": [
+        {
+          "ref": {
+            "page": 2,
+            "name": "title"
+          },
+          "value_pt": 66.22,
+          "fonts": [
+            "MicrosoftYaHei-Bold"
+          ]
+        },
+        {
+          "ref": {
+            "page": 3,
+            "name": "title"
+          },
+          "value_pt": 66.22,
+          "fonts": [
+            "MicrosoftYaHei-Bold"
+          ]
+        },
+        {
+          "ref": {
+            "page": 4,
+            "name": "title"
+          },
+          "value_pt": 66.22,
+          "fonts": [
+            "MicrosoftYaHei-Bold"
+          ]
+        }
+      ],
+      "unverified": []
+    },
+    {
+      "label": "subtitle跨页首行基线",
+      "metric": "baseline_y",
+      "status": "PASS",
+      "drift_pt": 0.0,
+      "tolerance_pt": 0.5,
+      "measurements": [
+        {
+          "ref": {
+            "page": 2,
+            "name": "subtitle"
+          },
+          "value_pt": 123.98,
+          "fonts": [
+            "MicrosoftYaHei"
+          ]
+        },
+        {
+          "ref": {
+            "page": 3,
+            "name": "subtitle"
+          },
+          "value_pt": 123.98,
+          "fonts": [
+            "MicrosoftYaHei"
+          ]
+        },
+        {
+          "ref": {
+            "page": 4,
+            "name": "subtitle"
+          },
+          "value_pt": 123.98,
+          "fonts": [
+            "MicrosoftYaHei"
+          ]
+        }
+      ],
+      "unverified": []
+    },
+    {
+      "label": "footer跨页首行基线",
+      "metric": "baseline_y",
+      "status": "PASS",
+      "drift_pt": 0.0,
+      "tolerance_pt": 0.5,
+      "measurements": [
+        {
+          "ref": {
+            "page": 2,
+            "name": "footer"
+          },
+          "value_pt": 509.472,
+          "fonts": [
+            "Calibri",
+            "MicrosoftYaHei"
+          ]
+        },
+        {
+          "ref": {
+            "page": 3,
+            "name": "footer"
+          },
+          "value_pt": 509.472,
+          "fonts": [
+            "Calibri",
+            "MicrosoftYaHei"
+          ]
+        },
+        {
+          "ref": {
+            "page": 4,
+            "name": "footer"
+          },
+          "value_pt": 509.472,
+          "fonts": [
+            "Calibri",
+            "MicrosoftYaHei"
+          ]
+        }
+      ],
+      "unverified": []
+    },
+    {
+      "label": "P2 三栏标题基线",
+      "metric": "baseline_y",
+      "status": "PASS",
+      "drift_pt": 0.0,
+      "tolerance_pt": 0.5,
+      "measurements": [
+        {
+          "ref": {
+            "page": 2,
+            "name": "panel-1"
+          },
+          "value_pt": 242.81,
+          "fonts": [
+            "MicrosoftYaHei-Bold"
+          ]
+        },
+        {
+          "ref": {
+            "page": 2,
+            "name": "panel-2"
+          },
+          "value_pt": 242.81,
+          "fonts": [
+            "MicrosoftYaHei-Bold"
+          ]
+        },
+        {
+          "ref": {
+            "page": 2,
+            "name": "panel-3"
+          },
+          "value_pt": 242.81,
+          "fonts": [
+            "MicrosoftYaHei-Bold"
+          ]
+        }
+      ],
+      "unverified": []
+    },
+    {
+      "label": "P2 标题副标题页脚左线",
+      "metric": "origin_x",
+      "status": "PASS",
+      "drift_pt": 0.0,
+      "tolerance_pt": 0.5,
+      "measurements": [
+        {
+          "ref": {
+            "page": 2,
+            "name": "title"
+          },
+          "value_pt": 55.008,
+          "fonts": [
+            "MicrosoftYaHei-Bold"
+          ]
+        },
+        {
+          "ref": {
+            "page": 2,
+            "name": "subtitle"
+          },
+          "value_pt": 55.008,
+          "fonts": [
+            "MicrosoftYaHei"
+          ]
+        },
+        {
+          "ref": {
+            "page": 2,
+            "name": "footer"
+          },
+          "value_pt": 55.008,
+          "fonts": [
+            "Calibri",
+            "MicrosoftYaHei"
+          ]
+        }
+      ],
+      "unverified": []
+    },
+    {
+      "label": "P3 三栏标题基线",
+      "metric": "baseline_y",
+      "status": "PASS",
+      "drift_pt": 0.0,
+      "tolerance_pt": 0.5,
+      "measurements": [
+        {
+          "ref": {
+            "page": 3,
+            "name": "panel-1"
+          },
+          "value_pt": 242.81,
+          "fonts": [
+            "MicrosoftYaHei-Bold"
+          ]
+        },
+        {
+          "ref": {
+            "page": 3,
+            "name": "panel-2"
+          },
+          "value_pt": 242.81,
+          "fonts": [
+            "MicrosoftYaHei-Bold"
+          ]
+        },
+        {
+          "ref": {
+            "page": 3,
+            "name": "panel-3"
+          },
+          "value_pt": 242.81,
+          "fonts": [
+            "MicrosoftYaHei-Bold"
+          ]
+        }
+      ],
+      "unverified": []
+    },
+    {
+      "label": "P3 标题副标题页脚左线",
+      "metric": "origin_x",
+      "status": "PASS",
+      "drift_pt": 0.0,
+      "tolerance_pt": 0.5,
+      "measurements": [
+        {
+          "ref": {
+            "page": 3,
+            "name": "title"
+          },
+          "value_pt": 55.008,
+          "fonts": [
+            "MicrosoftYaHei-Bold"
+          ]
+        },
+        {
+          "ref": {
+            "page": 3,
+            "name": "subtitle"
+          },
+          "value_pt": 55.008,
+          "fonts": [
+            "MicrosoftYaHei"
+          ]
+        },
+        {
+          "ref": {
+            "page": 3,
+            "name": "footer"
+          },
+          "value_pt": 55.008,
+          "fonts": [
+            "Calibri",
+            "MicrosoftYaHei"
+          ]
+        }
+      ],
+      "unverified": []
+    },
+    {
+      "label": "P4 三栏标题基线",
+      "metric": "baseline_y",
+      "status": "PASS",
+      "drift_pt": 0.0,
+      "tolerance_pt": 0.5,
+      "measurements": [
+        {
+          "ref": {
+            "page": 4,
+            "name": "panel-1"
+          },
+          "value_pt": 242.81,
+          "fonts": [
+            "MicrosoftYaHei-Bold"
+          ]
+        },
+        {
+          "ref": {
+            "page": 4,
+            "name": "panel-2"
+          },
+          "value_pt": 242.81,
+          "fonts": [
+            "MicrosoftYaHei-Bold"
+          ]
+        },
+        {
+          "ref": {
+            "page": 4,
+            "name": "panel-3"
+          },
+          "value_pt": 242.81,
+          "fonts": [
+            "MicrosoftYaHei-Bold"
+          ]
+        }
+      ],
+      "unverified": []
+    },
+    {
+      "label": "P4 标题副标题页脚左线",
+      "metric": "origin_x",
+      "status": "PASS",
+      "drift_pt": 0.0,
+      "tolerance_pt": 0.5,
+      "measurements": [
+        {
+          "ref": {
+            "page": 4,
+            "name": "title"
+          },
+          "value_pt": 55.008,
+          "fonts": [
+            "MicrosoftYaHei-Bold"
+          ]
+        },
+        {
+          "ref": {
+            "page": 4,
+            "name": "subtitle"
+          },
+          "value_pt": 55.008,
+          "fonts": [
+            "MicrosoftYaHei"
+          ]
+        },
+        {
+          "ref": {
+            "page": 4,
+            "name": "footer"
+          },
+          "value_pt": 55.008,
+          "fonts": [
+            "Calibri",
+            "MicrosoftYaHei"
+          ]
+        }
+      ],
+      "unverified": []
+    }
+  ],
+  "limits": "Actual PDF text origins, not visual ink or full overflow detection. Exact unique first paragraph only. Font fallback, clipping, complex slides and PowerPoint renderer parity still require visual review.",
+  "renderer": "Microsoft PowerPoint"
+}

@@ -1,0 +1,225 @@
+{
+  "schema_version": "1.3",
+  "style_id": "enterprise-tech",
+  "style_name": "高端科技",
+  "brand_seed": "#244DFF",
+  "accent_seed": "#FF6A1A",
+  "palette_origin": "proposed expressive recipe; not verified brand",
+  "ramp": [
+    "#F5F8FF",
+    "#E2EBFF",
+    "#C6D7FF",
+    "#9FBDFF",
+    "#7099FF",
+    "#4272FF",
+    "#1F43F6",
+    "#121ED9",
+    "#0C00AC",
+    "#050077",
+    "#020046",
+    "#00001F"
+  ],
+  "themes": {
+    "light": {
+      "background": "#F3F8FB",
+      "surface": "#E7EFFF",
+      "text": "#17242F",
+      "muted": "#596C79",
+      "text_on_surface": "#17242F",
+      "primary": "#244DFF",
+      "primary_text": "#244DFF",
+      "on_primary": "#FFFFFF",
+      "accent": "#FF6A1A",
+      "accent_text": "#C04A00",
+      "on_accent": "#303030",
+      "border": "#B6C4E2",
+      "motif_highlight": "#5880E6"
+    },
+    "dark": {
+      "background": "#081C2E",
+      "surface": "#1E283F",
+      "text": "#EAF3F8",
+      "muted": "#A1B4C3",
+      "text_on_surface": "#EAF3F8",
+      "primary": "#244DFF",
+      "primary_text": "#4B7AFF",
+      "on_primary": "#FFFFFF",
+      "accent": "#FF6A1A",
+      "accent_text": "#FF6A1A",
+      "on_accent": "#303030",
+      "border": "#3C4760",
+      "motif_highlight": "#B2CAFF"
+    }
+  },
+  "typography": {
+    "font_candidates": [
+      "Microsoft YaHei",
+      "Noto Sans CJK SC",
+      "Arial"
+    ],
+    "hero_pt": 46,
+    "title_pt": 32,
+    "body_pt": 20,
+    "label_pt": 15,
+    "footnote_pt": 11,
+    "status": "verify installed fonts"
+  },
+  "layout": {
+    "ratio": "16:9",
+    "margin_in": 0.68,
+    "columns": 12,
+    "safe_left_fraction": 0.46
+  },
+  "motif": "orbital",
+  "contrast_pairs": [
+    {
+      "mode": "light",
+      "fg": "text",
+      "bg": "background",
+      "minimum": 4.5,
+      "ratio": 14.762
+    },
+    {
+      "mode": "light",
+      "fg": "muted",
+      "bg": "background",
+      "minimum": 4.5,
+      "ratio": 5.1044
+    },
+    {
+      "mode": "light",
+      "fg": "text_on_surface",
+      "bg": "surface",
+      "minimum": 4.5,
+      "ratio": 13.6772
+    },
+    {
+      "mode": "light",
+      "fg": "primary_text",
+      "bg": "background",
+      "minimum": 4.5,
+      "ratio": 5.4826
+    },
+    {
+      "mode": "light",
+      "fg": "on_primary",
+      "bg": "primary",
+      "minimum": 4.5,
+      "ratio": 5.865
+    },
+    {
+      "mode": "light",
+      "fg": "accent_text",
+      "bg": "background",
+      "minimum": 4.5,
+      "ratio": 4.651
+    },
+    {
+      "mode": "light",
+      "fg": "on_accent",
+      "bg": "accent",
+      "minimum": 4.5,
+      "ratio": 4.6058
+    },
+    {
+      "mode": "dark",
+      "fg": "text",
+      "bg": "background",
+      "minimum": 4.5,
+      "ratio": 15.3586
+    },
+    {
+      "mode": "dark",
+      "fg": "muted",
+      "bg": "background",
+      "minimum": 4.5,
+      "ratio": 8.0863
+    },
+    {
+      "mode": "dark",
+      "fg": "text_on_surface",
+      "bg": "surface",
+      "minimum": 4.5,
+      "ratio": 13.0543
+    },
+    {
+      "mode": "dark",
+      "fg": "primary_text",
+      "bg": "background",
+      "minimum": 4.5,
+      "ratio": 4.5457
+    },
+    {
+      "mode": "dark",
+      "fg": "on_primary",
+      "bg": "primary",
+      "minimum": 4.5,
+      "ratio": 5.865
+    },
+    {
+      "mode": "dark",
+      "fg": "accent_text",
+      "bg": "background",
+      "minimum": 4.5,
+      "ratio": 6.0274
+    },
+    {
+      "mode": "dark",
+      "fg": "on_accent",
+      "bg": "accent",
+      "minimum": 4.5,
+      "ratio": 4.6058
+    }
+  ],
+  "limits": [
+    "Solid sRGB pair checks only; inspect actual text on images, transparency and projection.",
+    "The generated ramp uses an OKLCH tone heuristic.",
+    "Preserve approved brand background/typography/masters manually; regenerate checks after overrides."
+  ],
+  "expression": {
+    "version": "1.4",
+    "recipe_id": "cobalt-orange",
+    "mode": "vivid_contrast",
+    "name": "钴蓝 × 电橙",
+    "brand_locked": false,
+    "roles": {
+      "light": {
+        "primary": {
+          "fill": "#244DFF",
+          "on_fill": "#FFFFFF",
+          "text_on_background": "#244DFF"
+        },
+        "accent": {
+          "fill": "#FF6A1A",
+          "on_fill": "#303030",
+          "text_on_background": "#C04A00"
+        },
+        "support": {
+          "fill": "#00B7D4",
+          "on_fill": "#3D3D3D",
+          "text_on_background": "#007C91"
+        }
+      },
+      "dark": {
+        "primary": {
+          "fill": "#244DFF",
+          "on_fill": "#FFFFFF",
+          "text_on_background": "#4B7AFF"
+        },
+        "accent": {
+          "fill": "#FF6A1A",
+          "on_fill": "#303030",
+          "text_on_background": "#FF6A1A"
+        },
+        "support": {
+          "fill": "#00B7D4",
+          "on_fill": "#3D3D3D",
+          "text_on_background": "#00B7D4"
+        }
+      }
+    },
+    "guidance": "对比强调，正文保持中性；避免等面积高饱和",
+    "warnings": [],
+    "usage": "Background/neutral area usually dominates; saturated accents local by default. Cover exceptions require deliberate visual review. Categorical series must have direct labels/legend/markers. No colorblind-safety guarantee."
+  }
+}

@@ -1,0 +1,7 @@
+# Integration decisions V1.7
+
+- The main SKILL.md remains the authority. The precision engine is a downstream geometry/typography-spacing constraint layer, not a new brand, font or aesthetic policy. V1.4 font/color/logo rules remain authoritative; V1.5 page role determines slot; V1.6 identifies source roles and normalizes approved fonts; V1.7 specifies shared rails and verifies actual placement; V1.6 compares candidates only after hard gates pass.
+- A measured geometric defect cannot be hidden by scoring. A rendering receipt refers only to the file hash and actual local PDF output; it is not independent visual approval. No self-certified aesthetic score is produced by the new code.
+- Read typographic coordinates from the local PDF export where the host supports it. Use target PowerPoint or manual measurement for the same checks when coordinate extraction is unavailable.
+- Geometry changes on connector-bearing pages are deliberately refused: rebuild related semantic nodes and connectors together using the existing native helpers and edges manifest. Groups, inherited/locked objects, complex diagrams, charts and actual overflow are not automatically repaired. No arbitrary global snapping or automatic changes to data-bearing dimensions.
+- V1.7 fixture results apply to the synthetic sample decks, not a full client deck or general benchmark. The previous V1.6 sample is reused as a regression. No user-private brand or font binary included.

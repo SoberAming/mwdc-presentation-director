@@ -1,0 +1,4 @@
+interface:
+  display_name: "PPT视觉总监"
+  short_description: "可编辑 PPT 的阅读焦点、品牌视觉、逻辑图、原生表格与跨页复核"
+  default_prompt: "使用 $mwdc-presentation-director 制作或优化 PPT。先确定每页要观众看到什么，再安排字体、图文占比、背景与色彩。按内容关系选择结构和图标，校准图注与两侧留白，按内容设置表格单元格对齐，连看相邻页检查节奏。现场讲解按需编排原生动画，检查实际成稿和放映效果。"

@@ -1,0 +1,176 @@
+{
+  "protected_pages": [
+    1
+  ],
+  "tolerance_pt": 0.5,
+  "operations": [
+    {
+      "kind": "align",
+      "label": "标题正文页脚共同左线",
+      "metric": "left",
+      "target_pt": 50.4,
+      "items": [
+        {
+          "page": 2,
+          "name": "title"
+        },
+        {
+          "page": 2,
+          "name": "body"
+        },
+        {
+          "page": 2,
+          "name": "footer"
+        },
+        {
+          "page": 3,
+          "name": "title"
+        },
+        {
+          "page": 3,
+          "name": "body"
+        },
+        {
+          "page": 3,
+          "name": "footer"
+        },
+        {
+          "page": 4,
+          "name": "title"
+        },
+        {
+          "page": 4,
+          "name": "body"
+        },
+        {
+          "page": 4,
+          "name": "footer"
+        }
+      ]
+    },
+    {
+      "kind": "align",
+      "label": "正文首行与右侧第一标签基线（基于渲染标定）",
+      "metric": "top",
+      "target_pt": 150.24,
+      "items": [
+        {
+          "page": 2,
+          "name": "body"
+        },
+        {
+          "page": 3,
+          "name": "body"
+        },
+        {
+          "page": 4,
+          "name": "body"
+        }
+      ]
+    }
+  ],
+  "render_alignment": [
+    {
+      "label": "同页标题、正文、页脚真实文字起点",
+      "metric": "origin_x",
+      "items": [
+        {
+          "page": 2,
+          "name": "title"
+        },
+        {
+          "page": 2,
+          "name": "body"
+        },
+        {
+          "page": 2,
+          "name": "footer"
+        }
+      ],
+      "tolerance_pt": 0.5
+    },
+    {
+      "label": "同页标题、正文、页脚真实文字起点",
+      "metric": "origin_x",
+      "items": [
+        {
+          "page": 3,
+          "name": "title"
+        },
+        {
+          "page": 3,
+          "name": "body"
+        },
+        {
+          "page": 3,
+          "name": "footer"
+        }
+      ],
+      "tolerance_pt": 0.5
+    },
+    {
+      "label": "同页标题、正文、页脚真实文字起点",
+      "metric": "origin_x",
+      "items": [
+        {
+          "page": 4,
+          "name": "title"
+        },
+        {
+          "page": 4,
+          "name": "body"
+        },
+        {
+          "page": 4,
+          "name": "footer"
+        }
+      ],
+      "tolerance_pt": 0.5
+    },
+    {
+      "label": "P2 首行基线",
+      "metric": "baseline_y",
+      "items": [
+        {
+          "page": 2,
+          "name": "body"
+        },
+        {
+          "page": 2,
+          "name": "diagram-label-0"
+        }
+      ],
+      "tolerance_pt": 0.5
+    },
+    {
+      "label": "P3 首行基线",
+      "metric": "baseline_y",
+      "items": [
+        {
+          "page": 3,
+          "name": "body"
+        },
+        {
+          "page": 3,
+          "name": "diagram-label-0"
+        }
+      ],
+      "tolerance_pt": 0.5
+    },
+    {
+      "label": "P4 首行基线",
+      "metric": "baseline_y",
+      "items": [
+        {
+          "page": 4,
+          "name": "body"
+        },
+        {
+          "page": 4,
+          "name": "diagram-label-0"
+        }
+      ],
+      "tolerance_pt": 0.5
+    }
+  ]
+}

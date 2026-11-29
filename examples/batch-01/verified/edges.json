@@ -1,0 +1,124 @@
+{
+  "edges": [
+    {
+      "edge": "s2-architecture-edge-17",
+      "from": "s2-architecture-node-3",
+      "to": "s2-architecture-node-7",
+      "meaning": "下层支撑上层",
+      "tolerance_in": 0.22,
+      "slide": 2
+    },
+    {
+      "edge": "s2-architecture-edge-18",
+      "from": "s2-architecture-node-7",
+      "to": "s2-architecture-node-11",
+      "meaning": "下层支撑上层",
+      "tolerance_in": 0.22,
+      "slide": 2
+    },
+    {
+      "edge": "s2-architecture-edge-19",
+      "from": "s2-architecture-node-11",
+      "to": "s2-architecture-node-15",
+      "meaning": "下层支撑上层",
+      "tolerance_in": 0.22,
+      "slide": 2
+    },
+    {
+      "edge": "s6-dual_journey-edge-17",
+      "from": "s6-dual_journey-node-11",
+      "to": "s6-dual_journey-node-13",
+      "meaning": "销售旅程至成交",
+      "tolerance_in": 0.22,
+      "slide": 6
+    },
+    {
+      "edge": "s6-dual_journey-edge-18",
+      "from": "s6-dual_journey-node-13",
+      "to": "s6-dual_journey-node-15",
+      "meaning": "成交至客户成功",
+      "tolerance_in": 0.22,
+      "slide": 6
+    },
+    {
+      "edge": "s7-dual_loop-edge-10",
+      "from": "s7-dual_loop-node-4",
+      "to": "s7-dual_loop-node-6",
+      "meaning": "循环下一阶段",
+      "tolerance_in": 0.22,
+      "slide": 7
+    },
+    {
+      "edge": "s7-dual_loop-edge-11",
+      "from": "s7-dual_loop-node-6",
+      "to": "s7-dual_loop-node-8",
+      "meaning": "循环下一阶段",
+      "tolerance_in": 0.22,
+      "slide": 7
+    },
+    {
+      "edge": "s7-dual_loop-edge-12",
+      "from": "s7-dual_loop-node-8",
+      "to": "s7-dual_loop-node-4",
+      "meaning": "循环下一阶段",
+      "tolerance_in": 0.22,
+      "slide": 7
+    },
+    {
+      "edge": "s7-dual_loop-edge-22",
+      "from": "s7-dual_loop-node-16",
+      "to": "s7-dual_loop-node-18",
+      "meaning": "循环下一阶段",
+      "tolerance_in": 0.22,
+      "slide": 7
+    },
+    {
+      "edge": "s7-dual_loop-edge-23",
+      "from": "s7-dual_loop-node-18",
+      "to": "s7-dual_loop-node-20",
+      "meaning": "循环下一阶段",
+      "tolerance_in": 0.22,
+      "slide": 7
+    },
+    {
+      "edge": "s7-dual_loop-edge-24",
+      "from": "s7-dual_loop-node-20",
+      "to": "s7-dual_loop-node-16",
+      "meaning": "循环下一阶段",
+      "tolerance_in": 0.22,
+      "slide": 7
+    },
+    {
+      "edge": "s8-target_path-edge-17",
+      "from": "s8-target_path-node-3",
+      "to": "s8-target_path-node-7",
+      "meaning": "阶段推进",
+      "tolerance_in": 0.22,
+      "slide": 8
+    },
+    {
+      "edge": "s8-target_path-edge-18",
+      "from": "s8-target_path-node-7",
+      "to": "s8-target_path-node-11",
+      "meaning": "阶段推进",
+      "tolerance_in": 0.22,
+      "slide": 8
+    },
+    {
+      "edge": "s8-target_path-edge-19",
+      "from": "s8-target_path-node-11",
+      "to": "s8-target_path-node-15",
+      "meaning": "阶段推进",
+      "tolerance_in": 0.22,
+      "slide": 8
+    },
+    {
+      "edge": "s8-target_path-edge-22",
+      "from": "s8-target_path-node-15",
+      "to": "s8-target_path-node-20",
+      "meaning": "阶段结果指向目标",
+      "tolerance_in": 0.22,
+      "slide": 8
+    }
+  ]
+}

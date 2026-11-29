@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.3",
+  "assets": [
+    {
+      "id": "pd15-hero",
+      "path": "hero.png",
+      "sha256": "c8fd2d32c3567b750b3f1950322e03c678118c26fb9f3e91ad8d02e5cd4581bd",
+      "backend": "svg",
+      "role": "abstract_hero",
+      "slides": [
+        1
+      ],
+      "status": "approved",
+      "rights": {
+        "license_id": "original-local-artwork",
+        "license_url": "",
+        "source_url": "hero.svg",
+        "author": "Presentation Director original local recipe",
+        "checked_at": "2026-11-25",
+        "reviewer": "PD local source inspection",
+        "commercial_ok": true,
+        "third_party_cleared": true,
+        "redistribution_ok": true,
+        "attribution_required": false,
+        "attribution": "",
+        "modifications": [
+          "Raster from the original local illustration"
+        ],
+        "basis": "Original programmatic geometry, no third-party artwork or claims."
+      }
+    }
+  ]
+}

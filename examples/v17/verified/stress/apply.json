@@ -1,0 +1,443 @@
+{
+  "status": "REPAIRED_PENDING_RENDER_REVIEW",
+  "output_sha256": "e769f4db6f5dff6ea8017ec936cdcc5ac6081db02675b653a5db277ef8120008",
+  "objects_changed": 18,
+  "changed_slide_parts": 3,
+  "unchanged_parts": 41,
+  "audit": {
+    "status": "PASS_CONSTRAINTS_ONLY",
+    "file_sha256": "e769f4db6f5dff6ea8017ec936cdcc5ac6081db02675b653a5db277ef8120008",
+    "tolerance_pt": 0.5,
+    "checks": 18,
+    "failures": [],
+    "results": [
+      {
+        "label": "title跨页固定槽位",
+        "kind": "rect",
+        "error_pt": 0.0,
+        "pass": true,
+        "detail": {
+          "actual": [
+            [
+              55.0,
+              38.0,
+              850.0,
+              58.0
+            ],
+            [
+              55.0,
+              38.0,
+              850.0,
+              58.0
+            ],
+            [
+              55.0,
+              38.0,
+              850.0,
+              58.0
+            ]
+          ],
+          "target": [
+            55.0,
+            38.0,
+            850.0,
+            58.0
+          ]
+        }
+      },
+      {
+        "label": "title统一段落/内边距",
+        "kind": "style",
+        "error_pt": 0.0,
+        "pass": true,
+        "detail": {
+          "target": {
+            "margins_pt": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "anchor": "t",
+            "align": "l",
+            "para_before_pt": 0,
+            "para_after_pt": 0,
+            "line_spacing_percent": 100
+          }
+        }
+      },
+      {
+        "label": "subtitle跨页固定槽位",
+        "kind": "rect",
+        "error_pt": 0.0,
+        "pass": true,
+        "detail": {
+          "actual": [
+            [
+              55.0,
+              108.0,
+              850.0,
+              43.0
+            ],
+            [
+              55.0,
+              108.0,
+              850.0,
+              43.0
+            ],
+            [
+              55.0,
+              108.0,
+              850.0,
+              43.0
+            ]
+          ],
+          "target": [
+            55.0,
+            108.0,
+            850.0,
+            43.0
+          ]
+        }
+      },
+      {
+        "label": "subtitle统一段落/内边距",
+        "kind": "style",
+        "error_pt": 0.0,
+        "pass": true,
+        "detail": {
+          "target": {
+            "margins_pt": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "anchor": "t",
+            "align": "l",
+            "para_before_pt": 0,
+            "para_after_pt": 0,
+            "line_spacing_percent": 100
+          }
+        }
+      },
+      {
+        "label": "footer跨页固定槽位",
+        "kind": "rect",
+        "error_pt": 0.0,
+        "pass": true,
+        "detail": {
+          "actual": [
+            [
+              55.0,
+              500.0,
+              300.0,
+              24.0
+            ],
+            [
+              55.0,
+              500.0,
+              300.0,
+              24.0
+            ],
+            [
+              55.0,
+              500.0,
+              300.0,
+              24.0
+            ]
+          ],
+          "target": [
+            55.0,
+            500.0,
+            300.0,
+            24.0
+          ]
+        }
+      },
+      {
+        "label": "footer统一段落/内边距",
+        "kind": "style",
+        "error_pt": 0.0,
+        "pass": true,
+        "detail": {
+          "target": {
+            "margins_pt": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "anchor": "t",
+            "align": "l",
+            "para_before_pt": 0,
+            "para_after_pt": 0,
+            "line_spacing_percent": 100
+          }
+        }
+      },
+      {
+        "label": "P2 等宽等高等距",
+        "kind": "rect",
+        "error_pt": 0.0,
+        "pass": true,
+        "detail": {
+          "actual": [
+            [
+              55.0,
+              194.0,
+              270.6666929133858,
+              223.0
+            ]
+          ],
+          "target": [
+            55.0,
+            194.0,
+            270.6666666666667,
+            223.0
+          ]
+        }
+      },
+      {
+        "label": "P2 等宽等高等距",
+        "kind": "rect",
+        "error_pt": 0.0,
+        "pass": true,
+        "detail": {
+          "actual": [
+            [
+              344.6666929133859,
+              194.0,
+              270.6666929133858,
+              223.0
+            ]
+          ],
+          "target": [
+            344.6666666666667,
+            194.0,
+            270.6666666666667,
+            223.0
+          ]
+        }
+      },
+      {
+        "label": "P2 等宽等高等距",
+        "kind": "rect",
+        "error_pt": 0.0,
+        "pass": true,
+        "detail": {
+          "actual": [
+            [
+              634.3333070866142,
+              194.0,
+              270.6666929133858,
+              223.0
+            ]
+          ],
+          "target": [
+            634.3333333333334,
+            194.0,
+            270.6666666666667,
+            223.0
+          ]
+        }
+      },
+      {
+        "label": "P2 面板内边距与段落",
+        "kind": "style",
+        "error_pt": 0.0,
+        "pass": true,
+        "detail": {
+          "target": {
+            "margins_pt": [
+              20,
+              25,
+              20,
+              18
+            ],
+            "anchor": "t",
+            "align": "l",
+            "para_before_pt": 0,
+            "para_after_pt": 12,
+            "line_spacing_percent": 110
+          }
+        }
+      },
+      {
+        "label": "P3 等宽等高等距",
+        "kind": "rect",
+        "error_pt": 0.0,
+        "pass": true,
+        "detail": {
+          "actual": [
+            [
+              55.0,
+              194.0,
+              270.6666929133858,
+              223.0
+            ]
+          ],
+          "target": [
+            55.0,
+            194.0,
+            270.6666666666667,
+            223.0
+          ]
+        }
+      },
+      {
+        "label": "P3 等宽等高等距",
+        "kind": "rect",
+        "error_pt": 0.0,
+        "pass": true,
+        "detail": {
+          "actual": [
+            [
+              344.6666929133859,
+              194.0,
+              270.6666929133858,
+              223.0
+            ]
+          ],
+          "target": [
+            344.6666666666667,
+            194.0,
+            270.6666666666667,
+            223.0
+          ]
+        }
+      },
+      {
+        "label": "P3 等宽等高等距",
+        "kind": "rect",
+        "error_pt": 0.0,
+        "pass": true,
+        "detail": {
+          "actual": [
+            [
+              634.3333070866142,
+              194.0,
+              270.6666929133858,
+              223.0
+            ]
+          ],
+          "target": [
+            634.3333333333334,
+            194.0,
+            270.6666666666667,
+            223.0
+          ]
+        }
+      },
+      {
+        "label": "P3 面板内边距与段落",
+        "kind": "style",
+        "error_pt": 0.0,
+        "pass": true,
+        "detail": {
+          "target": {
+            "margins_pt": [
+              20,
+              25,
+              20,
+              18
+            ],
+            "anchor": "t",
+            "align": "l",
+            "para_before_pt": 0,
+            "para_after_pt": 12,
+            "line_spacing_percent": 110
+          }
+        }
+      },
+      {
+        "label": "P4 等宽等高等距",
+        "kind": "rect",
+        "error_pt": 0.0,
+        "pass": true,
+        "detail": {
+          "actual": [
+            [
+              55.0,
+              194.0,
+              270.6666929133858,
+              223.0
+            ]
+          ],
+          "target": [
+            55.0,
+            194.0,
+            270.6666666666667,
+            223.0
+          ]
+        }
+      },
+      {
+        "label": "P4 等宽等高等距",
+        "kind": "rect",
+        "error_pt": 0.0,
+        "pass": true,
+        "detail": {
+          "actual": [
+            [
+              344.6666929133859,
+              194.0,
+              270.6666929133858,
+              223.0
+            ]
+          ],
+          "target": [
+            344.6666666666667,
+            194.0,
+            270.6666666666667,
+            223.0
+          ]
+        }
+      },
+      {
+        "label": "P4 等宽等高等距",
+        "kind": "rect",
+        "error_pt": 0.0,
+        "pass": true,
+        "detail": {
+          "actual": [
+            [
+              634.3333070866142,
+              194.0,
+              270.6666929133858,
+              223.0
+            ]
+          ],
+          "target": [
+            634.3333333333334,
+            194.0,
+            270.6666666666667,
+            223.0
+          ]
+        }
+      },
+      {
+        "label": "P4 面板内边距与段落",
+        "kind": "style",
+        "error_pt": 0.0,
+        "pass": true,
+        "detail": {
+          "target": {
+            "margins_pt": [
+              20,
+              25,
+              20,
+              18
+            ],
+            "anchor": "t",
+            "align": "l",
+            "para_before_pt": 0,
+            "para_after_pt": 12,
+            "line_spacing_percent": 110
+          }
+        }
+      }
+    ],
+    "limits": "Only explicit layout constraints; no inferred semantic edges, actual text fitting, optical alignment, group/master/chart-internal geometry, or aesthetic approval."
+  }
+}

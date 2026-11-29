@@ -1,0 +1,40 @@
+{
+  "protect_first": true,
+  "font_policy_acknowledged": true,
+  "groups": {
+    "2": "standard",
+    "3": "standard",
+    "4": "standard"
+  },
+  "roles": {
+    "standard": {
+      "title": {
+        "rect_in": [
+          0.7,
+          0.53,
+          11.9,
+          0.9
+        ],
+        "size_pt": 32,
+        "cjk": "Noto Sans CJK SC",
+        "latin": "Inter",
+        "align": "l",
+        "anchor": "ctr",
+        "bold": true
+      },
+      "body": {
+        "rect_in": [
+          0.72,
+          2.05,
+          5.85,
+          3.5
+        ],
+        "size_pt": 21,
+        "cjk": "Noto Sans CJK SC",
+        "latin": "Inter",
+        "align": "l",
+        "anchor": "t"
+      }
+    }
+  }
+}

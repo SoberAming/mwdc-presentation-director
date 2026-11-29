@@ -1,0 +1,9 @@
+{
+  "status": "NORMALIZED_PENDING_RENDER_REVIEW",
+  "changes": 6,
+  "skipped": 1,
+  "changed_slide_parts": 3,
+  "byte_identical_other_parts": 41,
+  "source_sha256": "1afa52b7116ddeeef21b8d7e1da14d94bff335fe620add3443eda6a18923c703",
+  "output_sha256": "94107ef956ed823c4d35f70cd8c4afa9e5972db8a3dd6b02d9518d1f122b8388"
+}

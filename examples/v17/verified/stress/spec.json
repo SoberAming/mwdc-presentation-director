@@ -1,0 +1,520 @@
+{
+  "protected_pages": [
+    1
+  ],
+  "tolerance_pt": 0.5,
+  "operations": [
+    {
+      "kind": "place",
+      "label": "title跨页固定槽位",
+      "items": [
+        {
+          "page": 2,
+          "name": "title"
+        },
+        {
+          "page": 3,
+          "name": "title"
+        },
+        {
+          "page": 4,
+          "name": "title"
+        }
+      ],
+      "rect_pt": [
+        55,
+        38,
+        850,
+        58
+      ]
+    },
+    {
+      "kind": "text_layout",
+      "label": "title统一段落/内边距",
+      "items": [
+        {
+          "page": 2,
+          "name": "title"
+        },
+        {
+          "page": 3,
+          "name": "title"
+        },
+        {
+          "page": 4,
+          "name": "title"
+        }
+      ],
+      "style": {
+        "margins_pt": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "anchor": "t",
+        "align": "l",
+        "para_before_pt": 0,
+        "para_after_pt": 0,
+        "line_spacing_percent": 100
+      }
+    },
+    {
+      "kind": "place",
+      "label": "subtitle跨页固定槽位",
+      "items": [
+        {
+          "page": 2,
+          "name": "subtitle"
+        },
+        {
+          "page": 3,
+          "name": "subtitle"
+        },
+        {
+          "page": 4,
+          "name": "subtitle"
+        }
+      ],
+      "rect_pt": [
+        55,
+        108,
+        850,
+        43
+      ]
+    },
+    {
+      "kind": "text_layout",
+      "label": "subtitle统一段落/内边距",
+      "items": [
+        {
+          "page": 2,
+          "name": "subtitle"
+        },
+        {
+          "page": 3,
+          "name": "subtitle"
+        },
+        {
+          "page": 4,
+          "name": "subtitle"
+        }
+      ],
+      "style": {
+        "margins_pt": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "anchor": "t",
+        "align": "l",
+        "para_before_pt": 0,
+        "para_after_pt": 0,
+        "line_spacing_percent": 100
+      }
+    },
+    {
+      "kind": "place",
+      "label": "footer跨页固定槽位",
+      "items": [
+        {
+          "page": 2,
+          "name": "footer"
+        },
+        {
+          "page": 3,
+          "name": "footer"
+        },
+        {
+          "page": 4,
+          "name": "footer"
+        }
+      ],
+      "rect_pt": [
+        55,
+        500,
+        300,
+        24
+      ]
+    },
+    {
+      "kind": "text_layout",
+      "label": "footer统一段落/内边距",
+      "items": [
+        {
+          "page": 2,
+          "name": "footer"
+        },
+        {
+          "page": 3,
+          "name": "footer"
+        },
+        {
+          "page": 4,
+          "name": "footer"
+        }
+      ],
+      "style": {
+        "margins_pt": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "anchor": "t",
+        "align": "l",
+        "para_before_pt": 0,
+        "para_after_pt": 0,
+        "line_spacing_percent": 100
+      }
+    },
+    {
+      "kind": "grid",
+      "label": "P2 等宽等高等距",
+      "items": [
+        {
+          "page": 2,
+          "name": "panel-1"
+        },
+        {
+          "page": 2,
+          "name": "panel-2"
+        },
+        {
+          "page": 2,
+          "name": "panel-3"
+        }
+      ],
+      "frame_pt": [
+        55,
+        194,
+        850,
+        223
+      ],
+      "rows": 1,
+      "cols": 3,
+      "gap_x_pt": 19
+    },
+    {
+      "kind": "text_layout",
+      "label": "P2 面板内边距与段落",
+      "items": [
+        {
+          "page": 2,
+          "name": "panel-1"
+        },
+        {
+          "page": 2,
+          "name": "panel-2"
+        },
+        {
+          "page": 2,
+          "name": "panel-3"
+        }
+      ],
+      "style": {
+        "margins_pt": [
+          20,
+          25,
+          20,
+          18
+        ],
+        "anchor": "t",
+        "align": "l",
+        "para_before_pt": 0,
+        "para_after_pt": 12,
+        "line_spacing_percent": 110
+      }
+    },
+    {
+      "kind": "grid",
+      "label": "P3 等宽等高等距",
+      "items": [
+        {
+          "page": 3,
+          "name": "panel-1"
+        },
+        {
+          "page": 3,
+          "name": "panel-2"
+        },
+        {
+          "page": 3,
+          "name": "panel-3"
+        }
+      ],
+      "frame_pt": [
+        55,
+        194,
+        850,
+        223
+      ],
+      "rows": 1,
+      "cols": 3,
+      "gap_x_pt": 19
+    },
+    {
+      "kind": "text_layout",
+      "label": "P3 面板内边距与段落",
+      "items": [
+        {
+          "page": 3,
+          "name": "panel-1"
+        },
+        {
+          "page": 3,
+          "name": "panel-2"
+        },
+        {
+          "page": 3,
+          "name": "panel-3"
+        }
+      ],
+      "style": {
+        "margins_pt": [
+          20,
+          25,
+          20,
+          18
+        ],
+        "anchor": "t",
+        "align": "l",
+        "para_before_pt": 0,
+        "para_after_pt": 12,
+        "line_spacing_percent": 110
+      }
+    },
+    {
+      "kind": "grid",
+      "label": "P4 等宽等高等距",
+      "items": [
+        {
+          "page": 4,
+          "name": "panel-1"
+        },
+        {
+          "page": 4,
+          "name": "panel-2"
+        },
+        {
+          "page": 4,
+          "name": "panel-3"
+        }
+      ],
+      "frame_pt": [
+        55,
+        194,
+        850,
+        223
+      ],
+      "rows": 1,
+      "cols": 3,
+      "gap_x_pt": 19
+    },
+    {
+      "kind": "text_layout",
+      "label": "P4 面板内边距与段落",
+      "items": [
+        {
+          "page": 4,
+          "name": "panel-1"
+        },
+        {
+          "page": 4,
+          "name": "panel-2"
+        },
+        {
+          "page": 4,
+          "name": "panel-3"
+        }
+      ],
+      "style": {
+        "margins_pt": [
+          20,
+          25,
+          20,
+          18
+        ],
+        "anchor": "t",
+        "align": "l",
+        "para_before_pt": 0,
+        "para_after_pt": 12,
+        "line_spacing_percent": 110
+      }
+    }
+  ],
+  "render_alignment": [
+    {
+      "label": "title跨页首行基线",
+      "metric": "baseline_y",
+      "items": [
+        {
+          "page": 2,
+          "name": "title"
+        },
+        {
+          "page": 3,
+          "name": "title"
+        },
+        {
+          "page": 4,
+          "name": "title"
+        }
+      ],
+      "tolerance_pt": 0.5
+    },
+    {
+      "label": "subtitle跨页首行基线",
+      "metric": "baseline_y",
+      "items": [
+        {
+          "page": 2,
+          "name": "subtitle"
+        },
+        {
+          "page": 3,
+          "name": "subtitle"
+        },
+        {
+          "page": 4,
+          "name": "subtitle"
+        }
+      ],
+      "tolerance_pt": 0.5
+    },
+    {
+      "label": "footer跨页首行基线",
+      "metric": "baseline_y",
+      "items": [
+        {
+          "page": 2,
+          "name": "footer"
+        },
+        {
+          "page": 3,
+          "name": "footer"
+        },
+        {
+          "page": 4,
+          "name": "footer"
+        }
+      ],
+      "tolerance_pt": 0.5
+    },
+    {
+      "label": "P2 三栏标题基线",
+      "metric": "baseline_y",
+      "items": [
+        {
+          "page": 2,
+          "name": "panel-1"
+        },
+        {
+          "page": 2,
+          "name": "panel-2"
+        },
+        {
+          "page": 2,
+          "name": "panel-3"
+        }
+      ],
+      "tolerance_pt": 0.5
+    },
+    {
+      "label": "P2 标题副标题页脚左线",
+      "metric": "origin_x",
+      "items": [
+        {
+          "page": 2,
+          "name": "title"
+        },
+        {
+          "page": 2,
+          "name": "subtitle"
+        },
+        {
+          "page": 2,
+          "name": "footer"
+        }
+      ],
+      "tolerance_pt": 0.5
+    },
+    {
+      "label": "P3 三栏标题基线",
+      "metric": "baseline_y",
+      "items": [
+        {
+          "page": 3,
+          "name": "panel-1"
+        },
+        {
+          "page": 3,
+          "name": "panel-2"
+        },
+        {
+          "page": 3,
+          "name": "panel-3"
+        }
+      ],
+      "tolerance_pt": 0.5
+    },
+    {
+      "label": "P3 标题副标题页脚左线",
+      "metric": "origin_x",
+      "items": [
+        {
+          "page": 3,
+          "name": "title"
+        },
+        {
+          "page": 3,
+          "name": "subtitle"
+        },
+        {
+          "page": 3,
+          "name": "footer"
+        }
+      ],
+      "tolerance_pt": 0.5
+    },
+    {
+      "label": "P4 三栏标题基线",
+      "metric": "baseline_y",
+      "items": [
+        {
+          "page": 4,
+          "name": "panel-1"
+        },
+        {
+          "page": 4,
+          "name": "panel-2"
+        },
+        {
+          "page": 4,
+          "name": "panel-3"
+        }
+      ],
+      "tolerance_pt": 0.5
+    },
+    {
+      "label": "P4 标题副标题页脚左线",
+      "metric": "origin_x",
+      "items": [
+        {
+          "page": 4,
+          "name": "title"
+        },
+        {
+          "page": 4,
+          "name": "subtitle"
+        },
+        {
+          "page": 4,
+          "name": "footer"
+        }
+      ],
+      "tolerance_pt": 0.5
+    }
+  ]
+}

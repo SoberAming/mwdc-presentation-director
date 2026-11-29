@@ -1,0 +1,19 @@
+{
+  "version":"1.5",
+  "coordinate_system":"normalized slide fractions; x,y,w,h; all content zones exclude footer unless stated",
+  "layouts":[
+    {"id":"hero-asymmetric","roles":["cover"],"min_aspect":1.5,"density":"low","focus":"hero","intent":"独立品牌主视觉与文本安全区，主体偏右或镜像","slots":{"identity":[0.055,0.06,0.40,0.09],"title":[0.055,0.27,0.45,0.31],"subtitle":[0.055,0.62,0.43,0.17],"hero":[0.53,0.07,0.42,0.82],"footer":[0.055,0.94,0.89,0.035]}},
+    {"id":"hero-centered","roles":["cover","closing"],"min_aspect":1.0,"density":"low","focus":"title","intent":"对称、安静的品牌收束或无图封面","slots":{"identity":[0.10,0.08,0.80,0.10],"title":[0.10,0.31,0.80,0.23],"subtitle":[0.15,0.58,0.70,0.19],"footer":[0.055,0.94,0.89,0.035]}},
+    {"id":"typographic-statement","roles":["statement","closing"],"min_aspect":1.0,"density":"low","focus":"title","intent":"一句核心观点，少量文字与充足留白；无需强行配图","slots":{"identity":[0.055,0.06,0.89,0.07],"title":[0.055,0.24,0.89,0.36],"subtitle":[0.055,0.66,0.82,0.17],"footer":[0.055,0.94,0.89,0.035]}},
+    {"id":"section-number","roles":["section"],"min_aspect":1.0,"density":"low","focus":"title","intent":"以章节编号、短标题与品牌母题形成呼吸页","slots":{"identity":[0.055,0.06,0.89,0.08],"number":[0.055,0.22,0.22,0.32],"title":[0.30,0.27,0.65,0.25],"subtitle":[0.30,0.60,0.65,0.18],"footer":[0.055,0.94,0.89,0.035]}},
+    {"id":"editorial-split","roles":["editorial","evidence","data"],"min_aspect":1.5,"density":"medium","focus":"visual","intent":"图为主体，文字只解释视觉结论；可镜像，不压图","slots":{"header":[0.055,0.05,0.89,0.14],"text":[0.055,0.25,0.35,0.61],"visual":[0.44,0.23,0.505,0.65],"footer":[0.055,0.94,0.89,0.035]}},
+    {"id":"editorial-stack","roles":["editorial","evidence","data"],"min_aspect":1.0,"density":"medium","focus":"visual","intent":"窄画幅或高密度内容，视觉在上、解释在下","slots":{"header":[0.055,0.05,0.89,0.14],"visual":[0.055,0.23,0.89,0.40],"text":[0.055,0.67,0.89,0.22],"footer":[0.055,0.94,0.89,0.035]}},
+    {"id":"diagram-stage","roles":["diagram","architecture","roadmap"],"min_aspect":1.0,"density":"medium","focus":"visual","intent":"核心关系图占主舞台，留足标签和方向可读空间","slots":{"header":[0.055,0.05,0.89,0.14],"visual":[0.055,0.23,0.89,0.55],"takeaway":[0.055,0.82,0.89,0.075],"footer":[0.055,0.94,0.89,0.035]}},
+    {"id":"diagram-full","roles":["diagram","architecture","roadmap"],"min_aspect":1.0,"density":"high","focus":"visual","intent":"复杂结构全宽，删减装饰，把主干和横切治理分开","slots":{"header":[0.055,0.05,0.89,0.14],"visual":[0.055,0.22,0.89,0.68],"footer":[0.055,0.94,0.89,0.035]}},
+    {"id":"balanced-compare","roles":["compare"],"min_aspect":1.5,"density":"medium","focus":"right","intent":"两个方案共享对齐轴、同口径比较；右侧高亮不代表虚构优势","slots":{"header":[0.055,0.05,0.89,0.14],"left":[0.055,0.25,0.425,0.60],"right":[0.52,0.25,0.425,0.60],"footer":[0.055,0.94,0.89,0.035]}},
+    {"id":"stacked-compare","roles":["compare"],"min_aspect":1.0,"density":"medium","focus":"right","intent":"窄画幅双方案上下对照，保留一致比较口径","slots":{"header":[0.055,0.05,0.89,0.14],"left":[0.055,0.23,0.89,0.31],"right":[0.055,0.58,0.89,0.31],"footer":[0.055,0.94,0.89,0.035]}},
+    {"id":"metric-led","roles":["data","summary"],"min_aspect":1.5,"density":"medium","focus":"metric","intent":"一个真实关键数字作为焦点，其余证据保持次级；无数据不使用","requires":["verified_metric"],"slots":{"header":[0.055,0.05,0.89,0.14],"metric":[0.055,0.25,0.43,0.60],"support":[0.53,0.25,0.415,0.60],"footer":[0.055,0.94,0.89,0.035]}},
+    {"id":"timeline-spine","roles":["roadmap"],"min_aspect":1.5,"density":"medium","focus":"visual","intent":"阶段沿一条明确的时间或执行轴组织，里程碑与动作分层","slots":{"header":[0.055,0.05,0.89,0.14],"visual":[0.055,0.27,0.89,0.51],"takeaway":[0.055,0.82,0.89,0.075],"footer":[0.055,0.94,0.89,0.035]}},
+    {"id":"editorial-summary","roles":["summary"],"min_aspect":1.0,"density":"medium","focus":"title","intent":"大结论与三项以下行动收束，不新增未经证实的事实","slots":{"header":[0.055,0.05,0.89,0.14],"title":[0.055,0.25,0.89,0.28],"actions":[0.055,0.59,0.89,0.28],"footer":[0.055,0.94,0.89,0.035]}}
+  ]
+}

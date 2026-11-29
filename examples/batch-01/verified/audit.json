@@ -1,0 +1,9 @@
+{
+  "file": "examples/batch-01/verified/B01-editable-diagrams.pptx",
+  "sha256": "1a09f6d84d0032565eebf654589d0b231ee2d198bef7d8cbcdf545027ec2f958",
+  "errors": [],
+  "warnings": [],
+  "slides": 9,
+  "edges_checked": 15,
+  "status": "PASS_STRUCTURAL_ONLY"
+}

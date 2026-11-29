@@ -1,0 +1,146 @@
+{
+  "families": [
+    {
+      "id": "F01",
+      "name": "轴向分层与底座赋能",
+      "rule": "按依赖从基础层向使用层读取。面积只在有度量依据时编码数量。",
+      "group": "foundations"
+    },
+    {
+      "id": "F02",
+      "name": "生态平台与多方连接",
+      "rule": "画清各方如何使用同一服务。共同归属使用无向线，明确传递时标出载荷。",
+      "group": "foundations"
+    },
+    {
+      "id": "F03",
+      "name": "双目标与中枢协同",
+      "rule": "把两项目标平行安排，并在机制和每项目标之间写明对应关系。",
+      "group": "foundations"
+    },
+    {
+      "id": "F04",
+      "name": "多维能力与角色边界",
+      "rule": "统一同级项目的视觉权重，角色和相邻边界按当前材料填写。",
+      "group": "foundations"
+    },
+    {
+      "id": "F05",
+      "name": "指标舞台与证据归类",
+      "rule": "结论清晰可见，各组材料与其支持的主张有明确对应。",
+      "group": "foundations"
+    },
+    {
+      "id": "F06",
+      "name": "治理标准与执行反馈",
+      "rule": "将横切规则与一线动作区分开。确有报告或回查时画出指定入口。",
+      "group": "foundations"
+    },
+    {
+      "id": "F07",
+      "name": "双循环与经营反馈",
+      "rule": "以回边的起点、终点、条件和内容确认循环。存在两条独立环路时可分别画。",
+      "group": "foundations"
+    },
+    {
+      "id": "F08",
+      "name": "收窄转化与价值漏斗",
+      "rule": "用可核实的群体与总量计算转化。示意阶段标清概念用途。",
+      "group": "foundations"
+    },
+    {
+      "id": "F09",
+      "name": "收敛发散与双旅程",
+      "rule": "指明共用枢纽产物，再区分进入枢纽与离开枢纽的关系。",
+      "group": "foundations"
+    },
+    {
+      "id": "F10",
+      "name": "跨框架映射与重分类",
+      "rule": "共享一条映射轴。欠缺来源的匹配保留未知，逐项明确对应依据。",
+      "group": "foundations"
+    },
+    {
+      "id": "F11",
+      "name": "分层工程架构与横切约束",
+      "rule": "依赖层优先表达稳定的供给关系，实际调用另作有向路线。",
+      "group": "foundations"
+    },
+    {
+      "id": "F12",
+      "name": "目标牵引与向上攻坚",
+      "rule": "把具体目标与前置门槛放在同一视图。阶段间隔由时间证据决定。",
+      "group": "foundations"
+    },
+    {
+      "id": "F13",
+      "name": "线性推进与时间路线",
+      "rule": "先锁定顺序或日期。折返时保持编号、连接方向和转折留白一致。",
+      "group": "workflows",
+      "component": "roadmap"
+    },
+    {
+      "id": "F14",
+      "name": "树状分解与层级分类",
+      "rule": "使用归属线。可比的同级分支对齐并保持同一字号。",
+      "group": "workflows",
+      "component": "tree"
+    },
+    {
+      "id": "F15",
+      "name": "矩阵比较与多维交叉",
+      "rule": "两个轴各有独立定义，格内值沿同一维度对齐，缺项需要可辨识。",
+      "group": "workflows",
+      "component": "matrix"
+    },
+    {
+      "id": "F16",
+      "name": "多轨协作与角色泳道",
+      "rule": "选好统一阶段轴与角色轴后标注已确认的跨轨交接。",
+      "group": "workflows",
+      "component": "swimlane"
+    },
+    {
+      "id": "F17",
+      "name": "条件分流与例外回路",
+      "rule": "让每个分支拥有可核实的条件和落点，区分结束和返回。",
+      "group": "workflows",
+      "component": "decision"
+    },
+    {
+      "id": "F18",
+      "name": "客户旅程与服务蓝图",
+      "rule": "把同阶段行为与触点对齐。情绪等测量轴有可靠来源时才能量化。",
+      "group": "workflows",
+      "component": "journey"
+    },
+    {
+      "id": "F19",
+      "name": "诊断策略与成果映射",
+      "rule": "用同一行串连证据、处理与验收。显示计划状态与已核实结果。",
+      "group": "workflows",
+      "component": "mapping"
+    },
+    {
+      "id": "F20",
+      "name": "多方交易与对象流转",
+      "rule": "按每条边登记方向和载荷。双向的两类传递分别画清。",
+      "group": "workflows",
+      "component": "exchange"
+    },
+    {
+      "id": "F21",
+      "name": "交集与多要素共同作用",
+      "rule": "明确定义条件与共同作用。集合成员已知时可以画真实交集。",
+      "group": "workflows",
+      "component": "triad"
+    },
+    {
+      "id": "F22",
+      "name": "数据证据与指标对照",
+      "rule": "核对单位、分母和时间范围。长度和面积编码与数值保持一致。",
+      "group": "workflows",
+      "component": "native_chart"
+    }
+  ]
+}

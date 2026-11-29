@@ -1,0 +1,179 @@
+{
+  "schema_version": "1.3",
+  "style_id": "enterprise-tech",
+  "style_name": "高端科技",
+  "brand_seed": "#087CBC",
+  "accent_seed": "#79D9F7",
+  "palette_origin": "preset seed; not a verified brand color",
+  "ramp": [
+    "#F3F9FF",
+    "#DAEEFF",
+    "#B3DDFF",
+    "#7EC6FD",
+    "#47A7EA",
+    "#2087C8",
+    "#0069A1",
+    "#00527F",
+    "#003C5E",
+    "#00273F",
+    "#001323",
+    "#00050C"
+  ],
+  "themes": {
+    "light": {
+      "background": "#F3F8FB",
+      "surface": "#E0F1FF",
+      "text": "#17242F",
+      "muted": "#596C79",
+      "text_on_surface": "#17242F",
+      "primary": "#087CBC",
+      "primary_text": "#0075B3",
+      "on_primary": "#FFFFFF",
+      "accent": "#79D9F7",
+      "accent_text": "#007B96",
+      "on_accent": "#555555",
+      "border": "#ACC8DF",
+      "motif_highlight": "#298ECF"
+    },
+    "dark": {
+      "background": "#081C2E",
+      "surface": "#132B3D",
+      "text": "#EAF3F8",
+      "muted": "#A1B4C3",
+      "text_on_surface": "#EAF3F8",
+      "primary": "#087CBC",
+      "primary_text": "#258BCC",
+      "on_primary": "#FFFFFF",
+      "accent": "#79D9F7",
+      "accent_text": "#79D9F7",
+      "on_accent": "#555555",
+      "border": "#324B5E",
+      "motif_highlight": "#98D2FF"
+    }
+  },
+  "typography": {
+    "font_candidates": [
+      "Microsoft YaHei",
+      "Noto Sans CJK SC",
+      "Arial"
+    ],
+    "hero_pt": 46,
+    "title_pt": 32,
+    "body_pt": 20,
+    "label_pt": 15,
+    "footnote_pt": 11,
+    "status": "verify installed fonts"
+  },
+  "layout": {
+    "ratio": "16:9",
+    "margin_in": 0.68,
+    "columns": 12,
+    "safe_left_fraction": 0.46
+  },
+  "motif": "orbital",
+  "contrast_pairs": [
+    {
+      "mode": "light",
+      "fg": "text",
+      "bg": "background",
+      "minimum": 4.5,
+      "ratio": 14.762
+    },
+    {
+      "mode": "light",
+      "fg": "muted",
+      "bg": "background",
+      "minimum": 4.5,
+      "ratio": 5.1044
+    },
+    {
+      "mode": "light",
+      "fg": "text_on_surface",
+      "bg": "surface",
+      "minimum": 4.5,
+      "ratio": 13.6826
+    },
+    {
+      "mode": "light",
+      "fg": "primary_text",
+      "bg": "background",
+      "minimum": 4.5,
+      "ratio": 4.6791
+    },
+    {
+      "mode": "light",
+      "fg": "on_primary",
+      "bg": "primary",
+      "minimum": 4.5,
+      "ratio": 4.5459
+    },
+    {
+      "mode": "light",
+      "fg": "accent_text",
+      "bg": "background",
+      "minimum": 4.5,
+      "ratio": 4.5935
+    },
+    {
+      "mode": "light",
+      "fg": "on_accent",
+      "bg": "accent",
+      "minimum": 4.5,
+      "ratio": 4.6439
+    },
+    {
+      "mode": "dark",
+      "fg": "text",
+      "bg": "background",
+      "minimum": 4.5,
+      "ratio": 15.3586
+    },
+    {
+      "mode": "dark",
+      "fg": "muted",
+      "bg": "background",
+      "minimum": 4.5,
+      "ratio": 8.0863
+    },
+    {
+      "mode": "dark",
+      "fg": "text_on_surface",
+      "bg": "surface",
+      "minimum": 4.5,
+      "ratio": 12.9626
+    },
+    {
+      "mode": "dark",
+      "fg": "primary_text",
+      "bg": "background",
+      "minimum": 4.5,
+      "ratio": 4.6416
+    },
+    {
+      "mode": "dark",
+      "fg": "on_primary",
+      "bg": "primary",
+      "minimum": 4.5,
+      "ratio": 4.5459
+    },
+    {
+      "mode": "dark",
+      "fg": "accent_text",
+      "bg": "background",
+      "minimum": 4.5,
+      "ratio": 10.7587
+    },
+    {
+      "mode": "dark",
+      "fg": "on_accent",
+      "bg": "accent",
+      "minimum": 4.5,
+      "ratio": 4.6439
+    }
+  ],
+  "limits": [
+    "Solid sRGB pair checks only; inspect actual text on images, transparency and projection.",
+    "The generated ramp uses an OKLCH tone heuristic.",
+    "Preserve approved brand background/typography/masters manually; regenerate checks after overrides."
+  ]
+}

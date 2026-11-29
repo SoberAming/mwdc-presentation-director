@@ -1,0 +1,65 @@
+# PPT视觉总监
+
+简体中文 · [English](README.en.md)
+
+一套用于制作、改版和审阅可编辑 PowerPoint 的 Agent Skill。它从观众需要理解、比较或决定的事出发，把原始材料转成逐页分镜、版式和成稿验收。适用于企业介绍、商务提案、教学课件、发布会及现有演示稿。
+
+## 能做什么
+
+- 从文档、提纲或原有 PPTX 整理内容，把阅读焦点与视觉层级落实到每一页。
+- 根据关系选择流程、对照、矩阵或网络等图解。需要后续修改的文字、节点、连线和表格优先使用原生对象。
+- 结合场景安排配色、背景、图片、图注和留白。正式品牌项目可沿用已批准的字体、母版与颜色。
+- 对新稿和旧稿做结构与成稿复核。检查放映中的文字、裁切、表格、箭头、图片边界及跨页节奏。
+
+## V2.1.7 自有母版与原创示例
+
+新建演示稿可从项目自建的 PowerPoint 母版开始。关系图谱以自拟场景覆盖 22 类关系，示例提供可编辑的节点、连线和图表。用项目自己的内容替换示例时，按信息关系和阅读焦点重新确定布局。
+
+构建器分别读取已核准内容与项目视觉规格，支持本地生成材质与柔光底图、按焦点裁切项目原图，以及写入原生几何元素。用中心分支表示多方关联，用二维矩阵表示两个条件的交叉。构建结果可逐页回读实际图片、原生形状、节点绑定和矩阵轴。
+
+在宿主探测可用的构建环境后，先用普通内页验证已声明的视觉对象，再批量生成。材质底图可在本地生成。摄影和叙事图片由项目素材或宿主实际可用的生图工具提供。WorkBuddy 新会话的自动选路需要在相应环境复验。[构建、回读与实机复验](references/visual-spec-build.md)
+
+## V2.1.4 视觉试排与普通内页复验
+
+确定整套视觉方向时，用同一份文案、数据和配图试排封面、核心讲解页和证据页。把选定的版心、字体、背景、强调色用途及各类页面可变的布局写入项目设计规格，再按这些规则独立做一张未试排的普通内页。在目标 PowerPoint 重开，查看第一眼读到什么、两侧留白和对象能否编辑，连看相邻页与整套缩览。
+
+在一套七页试点稿中，首轮普通内页的强调色让视线先落到例外项。复验把重点移到要先执行的动作，三个并列事项回到同一层级。V2.1.3 基线的高对比首尾在快速扫读时仍更醒目。项目可根据演示场景选择自己的配色、字形和节奏。[查看试排和复验流程](references/project-delivery.md#同内容试排与独立内页复验)
+
+## V2.1.3 原生表格对齐
+
+短状态或行标签可在行高内垂直居中，供逐项阅读的多行说明可在同列首行顶对齐。制作时设置原生单元格的对齐、行高和内边距。验收时在 PowerPoint 重开并导出成稿，再量字面的实际留白。
+
+原创样例《新品陈列开班检查》用一张 5 × 3 的原生表格混排短状态和两至三行说明。首轮 1920 × 1080 实机导出中，核验的 15 格均符合预设容差。四格短状态的上下留白各差 1 像素，四格多行说明的首笔均距格顶 20 像素。
+
+[下载可编辑的单页示例](examples/v213/native-table.pptx) · [查看 PowerPoint 实机页图](examples/v213/native-table-preview.png)
+
+## 安装与使用
+
+[下载 V2.1.7 完整版](https://github.com/SoberAming/mwdc-presentation-director/releases/download/v2.1.7/mwdc-presentation-director-v2.1.7-full.zip)
+
+**Codex 本地使用。** 解压完整版，将整个 `mwdc-presentation-director` 文件夹放入项目的 `.agents/skills/`，或用户目录下的 `~/.agents/skills/`。确认文件夹内直接包含 `SKILL.md`。之后在 Codex CLI 或 IDE 扩展中用 `/skills` 选择技能，或在请求中输入 `$mwdc-presentation-director`。安装后若没有出现在列表中，可重启 Codex。[Codex 技能安装与发现](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
+
+### 示例提示词
+
+> 使用 $mwdc-presentation-director，把现有 PPTX 优化成 12 页可编辑讲稿。保留品牌、讲稿备注和源数据，重点检查短状态与多行表格说明的垂直对齐。
+
+## 审阅成稿
+
+结构核验可在本地执行。将命令中的文件名替换为实际成稿。
+
+```sh
+python scripts/pptx_audit.py final.pptx --out structural.json
+```
+
+对表格做字面测量时，从 PowerPoint 导出对应页图，先记录需要检查的单元格、文字取样区和容差。核验报告覆盖已登记区域，交付前仍应在目标放映环境检查可读性、裁切和动画。
+
+```sh
+python precision-engine/table_alignment.py page.png table-cells.json --out table-check.json
+```
+
+从 [Skill 主入口](SKILL.md)、[表格对齐指南](references/table-alignment.md) 与 [成稿验收规则](references/quality-gates.md) 继续阅读。
+
+
+## 许可证
+
+本项目以 [MIT 许可证](LICENSE)发布。

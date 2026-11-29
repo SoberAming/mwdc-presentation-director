@@ -1,0 +1,15 @@
+{
+  "font": {
+    "status": "PASS",
+    "runs_checked": 109,
+    "errors": [],
+    "limits": "Manifest-named top-level native text boxes only. Theme/master/table/chart/group text and actual target rendering require additional review."
+  },
+  "logo": {
+    "status": "PASS",
+    "checked": 3,
+    "issues": [],
+    "limits": "Named top-level images only; original masters, groups, additional marks, visual clearspace and all slide content must be reviewed separately."
+  },
+  "note": "Synthetic sample only. Exact installed font provenance and target host compatibility require user/operator confirmation."
+}

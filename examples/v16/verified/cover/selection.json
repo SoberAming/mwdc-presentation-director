@@ -1,0 +1,26 @@
+{
+  "status": "SELECTED_FOR_ASSEMBLY",
+  "selected": "cover-A",
+  "leading_candidates": [
+    "cover-A",
+    "cover-B"
+  ],
+  "gap": 4.89,
+  "results": [
+    {
+      "id": "cover-A",
+      "score": 90.67,
+      "status": "ELIGIBLE_REVIEW_DECLARED",
+      "errors": [],
+      "note": "Checks exact native text, declared topology, artifact hashes, and review completeness; not autonomous aesthetic/rights verification."
+    },
+    {
+      "id": "cover-B",
+      "score": 85.78,
+      "status": "ELIGIBLE_REVIEW_DECLARED",
+      "errors": [],
+      "note": "Checks exact native text, declared topology, artifact hashes, and review completeness; not autonomous aesthetic/rights verification."
+    }
+  ],
+  "note": "Per-slide seven observed dimensions, existing weights renormalized; deck rhythm excluded until assembled. Final G0–G4 review still required."
+}

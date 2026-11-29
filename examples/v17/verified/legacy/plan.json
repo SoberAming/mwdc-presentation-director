@@ -1,0 +1,317 @@
+{
+  "status": "READY",
+  "source_sha256": "94107ef956ed823c4d35f70cd8c4afa9e5972db8a3dd6b02d9518d1f122b8388",
+  "canvas_pt": [
+    959.9999212598425,
+    540.0
+  ],
+  "spec": {
+    "protected_pages": [
+      1
+    ],
+    "tolerance_pt": 0.5,
+    "operations": [
+      {
+        "kind": "align",
+        "label": "标题正文页脚共同左线",
+        "metric": "left",
+        "target_pt": 50.4,
+        "items": [
+          {
+            "page": 2,
+            "name": "title"
+          },
+          {
+            "page": 2,
+            "name": "body"
+          },
+          {
+            "page": 2,
+            "name": "footer"
+          },
+          {
+            "page": 3,
+            "name": "title"
+          },
+          {
+            "page": 3,
+            "name": "body"
+          },
+          {
+            "page": 3,
+            "name": "footer"
+          },
+          {
+            "page": 4,
+            "name": "title"
+          },
+          {
+            "page": 4,
+            "name": "body"
+          },
+          {
+            "page": 4,
+            "name": "footer"
+          }
+        ]
+      },
+      {
+        "kind": "align",
+        "label": "正文首行与右侧第一标签基线（基于渲染标定）",
+        "metric": "top",
+        "target_pt": 150.24,
+        "items": [
+          {
+            "page": 2,
+            "name": "body"
+          },
+          {
+            "page": 3,
+            "name": "body"
+          },
+          {
+            "page": 4,
+            "name": "body"
+          }
+        ]
+      }
+    ],
+    "render_alignment": [
+      {
+        "label": "同页标题、正文、页脚真实文字起点",
+        "metric": "origin_x",
+        "items": [
+          {
+            "page": 2,
+            "name": "title"
+          },
+          {
+            "page": 2,
+            "name": "body"
+          },
+          {
+            "page": 2,
+            "name": "footer"
+          }
+        ],
+        "tolerance_pt": 0.5
+      },
+      {
+        "label": "同页标题、正文、页脚真实文字起点",
+        "metric": "origin_x",
+        "items": [
+          {
+            "page": 3,
+            "name": "title"
+          },
+          {
+            "page": 3,
+            "name": "body"
+          },
+          {
+            "page": 3,
+            "name": "footer"
+          }
+        ],
+        "tolerance_pt": 0.5
+      },
+      {
+        "label": "同页标题、正文、页脚真实文字起点",
+        "metric": "origin_x",
+        "items": [
+          {
+            "page": 4,
+            "name": "title"
+          },
+          {
+            "page": 4,
+            "name": "body"
+          },
+          {
+            "page": 4,
+            "name": "footer"
+          }
+        ],
+        "tolerance_pt": 0.5
+      },
+      {
+        "label": "P2 首行基线",
+        "metric": "baseline_y",
+        "items": [
+          {
+            "page": 2,
+            "name": "body"
+          },
+          {
+            "page": 2,
+            "name": "diagram-label-0"
+          }
+        ],
+        "tolerance_pt": 0.5
+      },
+      {
+        "label": "P3 首行基线",
+        "metric": "baseline_y",
+        "items": [
+          {
+            "page": 3,
+            "name": "body"
+          },
+          {
+            "page": 3,
+            "name": "diagram-label-0"
+          }
+        ],
+        "tolerance_pt": 0.5
+      },
+      {
+        "label": "P4 首行基线",
+        "metric": "baseline_y",
+        "items": [
+          {
+            "page": 4,
+            "name": "body"
+          },
+          {
+            "page": 4,
+            "name": "diagram-label-0"
+          }
+        ],
+        "tolerance_pt": 0.5
+      }
+    ]
+  },
+  "changes": [
+    {
+      "page": 2,
+      "part": "ppt/slides/slide2.xml",
+      "id": "3",
+      "name": "body",
+      "before_pt": [
+        51.839999999999996,
+        147.6,
+        421.2,
+        252.0
+      ],
+      "after_pt": [
+        50.4,
+        150.24,
+        421.2,
+        252.0
+      ],
+      "geometry_changed": true,
+      "text_layout": {}
+    },
+    {
+      "page": 3,
+      "part": "ppt/slides/slide3.xml",
+      "id": "3",
+      "name": "body",
+      "before_pt": [
+        51.839999999999996,
+        147.6,
+        421.2,
+        252.0
+      ],
+      "after_pt": [
+        50.4,
+        150.24,
+        421.2,
+        252.0
+      ],
+      "geometry_changed": true,
+      "text_layout": {}
+    },
+    {
+      "page": 4,
+      "part": "ppt/slides/slide4.xml",
+      "id": "3",
+      "name": "body",
+      "before_pt": [
+        51.839999999999996,
+        147.6,
+        421.2,
+        252.0
+      ],
+      "after_pt": [
+        50.4,
+        150.24,
+        421.2,
+        252.0
+      ],
+      "geometry_changed": true,
+      "text_layout": {}
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "kind": "align",
+      "label": "标题正文页脚共同左线",
+      "items": [
+        {
+          "page": 2,
+          "id": "2"
+        },
+        {
+          "page": 2,
+          "id": "3"
+        },
+        {
+          "page": 2,
+          "id": "10"
+        },
+        {
+          "page": 3,
+          "id": "2"
+        },
+        {
+          "page": 3,
+          "id": "3"
+        },
+        {
+          "page": 3,
+          "id": "10"
+        },
+        {
+          "page": 4,
+          "id": "2"
+        },
+        {
+          "page": 4,
+          "id": "3"
+        },
+        {
+          "page": 4,
+          "id": "10"
+        }
+      ],
+      "target": [
+        "left",
+        50.4
+      ]
+    },
+    {
+      "kind": "align",
+      "label": "正文首行与右侧第一标签基线（基于渲染标定）",
+      "items": [
+        {
+          "page": 2,
+          "id": "3"
+        },
+        {
+          "page": 3,
+          "id": "3"
+        },
+        {
+          "page": 4,
+          "id": "3"
+        }
+      ],
+      "target": [
+        "top",
+        150.24
+      ]
+    }
+  ]
+}

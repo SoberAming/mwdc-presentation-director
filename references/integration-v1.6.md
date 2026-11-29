@@ -1,0 +1,5 @@
+# V1.6 integration and conflict policy
+
+`normalize-engine` uses the local XML parser for scoped OOXML attribute edits. `review-engine` applies the composition planner, visual rubric, native edge audit and current renderer against the project design contract. Review and normalization can run locally.
+
+Precedence: explicit task scope, source facts and rights > protected brand/master/design contract > content and semantic relationships, editability > same-family normalization > composition and optional candidate competition > stylistic detail. Normalize-only excludes competition and unnecessary visual redesign. V1.6 bounded competition supersedes older broad "compare at least two" recommendations; actual separate visual judgment supersedes any heuristic aesthetic scores. Selection cannot bypass original G0–G4 and final deck eight-dimension review. No claim of universal repair for inherited fonts, grouped or table/chart labels or raster/PDF sources; treat uncertain roles as pending inspection.
