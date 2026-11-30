@@ -11,6 +11,7 @@ from pathlib import Path
 from artboard_model import axis_step, formatted, port, style
 from artboard_cases import focus_for
 from artboard_appearance import web_surface
+from artboard_scrim import fit as fit_scrim
 from PIL import Image
 
 
@@ -127,6 +128,7 @@ def content(b, s, w, h):
 def html(doc, p, name):
     w, h = doc["canvas"]
     areas = p["layouts"][name]
+    scrim = fit_scrim(doc, p, areas)
     items = []
     for b in p["blocks"]:
         x, y, bw, bh = areas[b["id"]]
@@ -147,6 +149,13 @@ def html(doc, p, name):
         items.append(
             f'<div class="box" data-id="{b["id"]}" style="{esc(css)}">{content(b,s,bw,bh)}</div>'
         )
+        if scrim and b["id"] == scrim["photo"]:
+            direction = {"left":"right", "right":"left", "top":"bottom", "bottom":"top"}[scrim["direction"]]
+            color = "#" + scrim["color"]
+            rgba = color + f'{round(255 * scrim["strength"]):02x}'
+            fade = f'linear-gradient(to {direction},{rgba} {scrim["hold"]/1000}%,{color}00 {scrim["fade_end"]/1000}%)'
+            pos = f"left:{x}px;top:{y}px;width:{bw}px;height:{bh}px"
+            items.append(f'<div class="box" aria-hidden="true" style="{pos};pointer-events:none;background:{fade}"></div>')
     edge_parts = []
     for e in p.get("edges", []):
         x, y = port(areas[e["from"]], e["start"])

@@ -158,6 +158,9 @@ def load(path, planning=False, enable_appearance=True):
                     f"Out of bounds on {p['id']}/{key}",
                 )
         demand(planning or p.get("layouts"), "Page needs a layout")
+        if "scrim" in p:
+            from artboard_scrim import validate
+            validate(p)
     return d
 
 

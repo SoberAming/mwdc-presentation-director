@@ -22,3 +22,22 @@ python scripts/run_visual_spec.py check-delivery --pptx delivery/final.pptx --re
 `deliver` 在新目录中保存 PowerPoint、试排记录、所选构图、背景和字体信息、对象清单与文件摘要。再次提交整套改动使用新目录。交付时可将文件改名，再对实际交出的文件运行 `check-delivery`。对必须使用外部构建器的局部改稿，用 `accept-external --pptx 修改稿.pptx --generator 构建器名称 --checks checks.json --out external-review`。收据会标明实际生成方式和检查范围。
 
 可给 `deliver` 附加 `--checks checks.json`。独立检查可用 `python scripts/slide_reading_audit.py --pptx 成稿.pptx --checks checks.json --out review.json`。合约根节点为 `checks` 数组，可按指定页检查文字、表格、图例、刻度、线条及相邻页必须出现的判断依据。计数轴可设 `integer_ticks: true` 或指定 `major_unit`。实机仍需核对每页字面、行间距、图注、图片重裁和图表编辑后的可读性。
+
+## 照片叠字的渐变遮罩
+
+先按[照片与文字在同一画面](photo-and-type-composition.md)确定标题、实际图框与须保留的主体。将照片放在目标文字前面；文字框应完整落在照片框内。主体保护区使用对应构图的画板坐标 `[左,上,宽,高]`，和 `layouts` 的单位一致。必要时在试排前修改图框或标题位置。
+
+```json
+{
+  "scrim": {
+    "photo": "hero-photo",
+    "targets": ["headline", "subhead"],
+    "direction": "left",
+    "protect": [[860, 105, 350, 460]]
+  }
+}
+```
+
+`direction` 表示遮罩较实的一边。可用 left、right、top、bottom，省略时从能在主体前消退的方向中选择覆盖较窄的一边。可另指定 `color`（六位 RGB）及 `strength`（0–1）。省略色和强度时，构建器根据裁切图像和实际文字颜色比较浅、深罩色，选择有足够对比的低强度。保护区逼近文字时，重新构图以给渐变留出空间。
+
+HTML 试排与 PPTX 使用同一色值、方向、强度及停止点。PPTX 中的渐变为名为 `Photo text scrim` 的独立原生形状，照片和文字各自可编辑。收据的 `photo_scrims` 记录实际选择与估算对比度。该估计基于缩小后的照片和预计字面范围。用目标 PowerPoint 导出页图检查真实笔画、右侧亮部及主体；换图、改色或改长标题后重新校核。

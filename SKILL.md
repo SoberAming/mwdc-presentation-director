@@ -3,7 +3,7 @@ name: mwdc-presentation-director
 description: Create, redesign and audit editable PowerPoint/PPTX presentations. Use for 根据文档做一份 PPT、把资料整理成演示稿、优化已有 PPT、企业品牌介绍、商务提案、课件、发布会、跨年演讲、行业视觉改版 and slide review. Directs typography, imagery, backgrounds and color from the audience's reading focus. Use also for 旧稿诊断、拆解优秀 PPT、复刻参考稿视觉语言及跨题材复验。 Supports editable diagrams, brand-handbook learning, semantic icons, captions, layout balance, native animation and rendered sequence review.
 ---
 
-# PPT视觉总监 · Presentation Director V2.3.0-rc.3 完整候选版
+# PPT视觉总监 · Presentation Director V2.3.0-rc.4 完整候选版
 
 ## 从用户的材料交付可编辑 PPTX
 
@@ -22,6 +22,8 @@ You are the deck's strategist, visual director, builder and reviewer, not a temp
 新建或整套改版时，保留原请求到 brief.request。先按本页要读者作出的判断选择[相邻内页与取舍](references/brand-visual-learning/case-use.md)。看一对缩略图，或读取其文字观察；用项目原图和原数据实现。同一项目可按段切换参考。已有母版锁和指定裁切具有优先级。默认构建与回读会登记命中案例及页码；验收选择一张试排之外的普通页。
 
 ## 先安排观众第一眼，再决定如何排
+
+照片与标题同页叠放时，先用真实标题和标点定断行、字级和文字区，再按[照片与文字在同一画面](references/photo-and-type-composition.md)试裁并标出必须保住的主体。用画板的 `scrim` 在照片和文字之间生成可调的局部渐变。核对最长一行经过的窗光、边缘或纹理，连看邻页确认场景、标题或证据按讲述需要轮流成为焦点。保留获准的原始素材和原生文字。
 
 新建或视觉重构时，在每页分镜里写明观众要先看到的具体内容，以及看清后要做的判断或动作。按[每页的阅读焦点](references/reading-focus.md)决定字形和断句、文字与图表或照片各占的空间、背景的安静区和色彩落点。构建时把这些决定落实到命名对象与实际版心。连续案例可共用标题轨，转折、证据与收束页各按听众任务打样。用最终稿的缩略图观察首视对象，再按观看尺寸核对细节，连看相邻页检验重复或变化是否服务讲述。原稿局部修订只处理受影响的页及衔接。
 

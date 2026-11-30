@@ -3,6 +3,7 @@
 from PIL import Image
 from artboard_cases import focus_for
 from artboard_appearance import background
+from artboard_scrim import ANGLES, LABEL, fit as fit_scrim
 from pptx.oxml.ns import qn
 from math import isclose
 from io import BytesIO
@@ -231,6 +232,35 @@ def draw(slide, b, s, coords):
     return sh
 
 
+def gradient_stops(scrim):
+    top = round(scrim["strength"] * 255) / 255
+    positions = {0:round(top * 100000), scrim["hold"]:round(top * 100000),
+                 scrim["fade_end"]:0, 100000:0}
+    return [(str(pos), str(alpha)) for pos, alpha in sorted(positions.items())]
+
+
+def add_scrim(slide, box, scrim):
+    shape = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, *(u(v) for v in box))
+    shape.name = LABEL
+    shape.line.fill.background()
+    shape.fill.gradient()
+    shape.fill.gradient_angle = ANGLES[scrim["direction"]]
+    gradient = shape._element.spPr.xpath("./a:gradFill")[0]
+    color_stops = gradient.xpath("./a:gsLst")[0]
+    for stop in list(color_stops):
+        color_stops.remove(stop)
+    for pos, alpha in gradient_stops(scrim):
+        stop = OxmlElement("a:gs")
+        stop.set("pos", pos)
+        tint = OxmlElement("a:srgbClr")
+        tint.set("val", scrim["color"])
+        opacity = OxmlElement("a:alpha")
+        opacity.set("val", alpha)
+        tint.append(opacity)
+        stop.append(tint)
+        color_stops.append(stop)
+
+
 def build(doc, layouts, path):
     deck = new_presentation()
     deck.slide_width, deck.slide_height = map(u, doc["canvas"])
@@ -260,11 +290,14 @@ def build(doc, layouts, path):
         else:
             solid(fill, p.get("background", "FFFFFF"))
         areas = layouts[p["id"]]
+        scrim = fit_scrim(doc, p, areas)
         shapes = {}
         for b in p["blocks"]:
             obj = draw(slide, b, style(doc, b), areas[b["id"]])
             obj.name = b["id"]
             shapes[obj.name] = obj
+            if scrim and b["id"] == scrim["photo"]:
+                add_scrim(slide, areas[b["id"]], scrim)
         tree = slide.shapes._spTree
         objects = native_links.shape_map(tree)
         for e in p.get("edges", []):
@@ -309,8 +342,22 @@ def audit(doc, layouts, path):
                 demand(str(slide.background.fill.fore_color.rgb) == p["background"], p["id"] + ": base color")
         shapes = {s.name: s for s in slide.shapes}
         areas = layouts[p["id"]]
+        scrim = fit_scrim(doc, p, areas)
+        names = {i["id"] for i in p["blocks"] + p.get("edges", [])}
+        if scrim:
+            names.add(LABEL)
+            shape, photo = shapes[LABEL], shapes[scrim["photo"]]
+            order = list(shapes)
+            stops = shape._element.spPr.xpath("./a:gradFill/a:gsLst/a:gs")
+            demand(order.index(LABEL) == order.index(photo.name)+1 and
+                   all(order.index(LABEL) < order.index(target) for target in scrim["targets"]) and
+                   all(getattr(shape, attr) == getattr(photo, attr) for attr in ("left","top","width","height")) and
+                   shape.fill.gradient_angle == ANGLES[scrim["direction"]] and
+                   [(s.get("pos"), s.xpath("./a:srgbClr/a:alpha/@val")[0]) for s in stops] == gradient_stops(scrim)
+                   and all(s.xpath("./a:srgbClr/@val") == [scrim["color"]] for s in stops),
+                   p["id"] + ": native photo scrim differs")
         demand(
-            set(shapes) == {i["id"] for i in p["blocks"] + p.get("edges", [])},
+            set(shapes) == names,
             f"{p['id']}: shape identities",
         )
         from artboard_model import layout_name

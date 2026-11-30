@@ -11,6 +11,7 @@ from artboard_web import BrowserUnavailable, browser_session, html, measure
 from artboard_native import audit, build
 from artboard_cases import plan
 from artboard_appearance import appearance_receipt
+from artboard_scrim import fit as fit_scrim
 
 
 def write(path, value):
@@ -98,6 +99,9 @@ def run(args, folder):
         for p in doc["pages"]:
             name = layout_name(p)
             actual = receipt["bounds"][p["id"]]
+            if "scrim" in p:
+                demand(receipt.get("photo_scrims", {}).get(p["id"]) == fit_scrim(doc, p, actual),
+                       f'{p["id"]}: photo scrim receipt differs')
             demand(set(actual) == set(p["layouts"][name]), "Receipt does not match selected objects")
             for b in p["blocks"]:
                 box = actual[b["id"]]
@@ -177,6 +181,8 @@ def run(args, folder):
         {
             "artboard_revision": 3,
             "appearance": appearance,
+            "photo_scrims": {p["id"]: fit_scrim(doc, p, layouts[p["id"]])
+                            for p in doc["pages"] if "scrim" in p},
             "source_sha256": sha(args.artboards),
             "assets": asset_hashes(doc),
             "pptx_sha256": sha(path),
