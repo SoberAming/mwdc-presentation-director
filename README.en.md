@@ -4,6 +4,19 @@
 
 An agent skill for creating, redesigning, and reviewing editable PowerPoint presentations. It starts with what the audience needs to understand, compare, or decide, then turns the source material into slide plans, layouts, and checks on the finished deck. Use it for company introductions, business proposals, training, launch presentations, and existing decks.
 
+## V2.3.0-rc.5 full release candidate
+
+- **Prevent ordinary prompts from locking new slides by default.** The builder releases locks with no documented source, so body slides remain eligible for layout and reference-case selection. User-specified layouts, existing masters, and brand constraints can still lock a slide, with the source and reason recorded.
+- **Choose backgrounds by slide.** `background` supplies the base color. If every open body slide is given a flat fill without a reason, the builder restores automatic selection. Open slides can use soft lighting placed around the text. Dense tables, photographic evidence, and slides with an explicit reason can retain a flat fill. Automatically assigned text colors are checked against both ends of the lighting range. [New-deck design and verification](references/candidate-delivery.md#背景配色和字形)
+
+### Pottery Repair Night · PowerPoint before and after
+
+![Four pages from two six-slide Pottery Repair Night decks. Microsoft PowerPoint exports show the photo title, intake rules, seam detail, and decision criteria.](docs/media/pottery-powerpoint-key-pages.jpg)
+
+Two fresh Codex sessions used the same fictional brief, original photo, and ordinary prompt. RC4 set all six slides to locked and flat. RC5 kept all five body slides open and used soft lighting for slide 2, intake, and slide 6, the decision to add sessions. Slides 3–5 used flat fills for photographic evidence and two tables. We exported both decks in Microsoft PowerPoint 16.0 and verified independent edits to text, gradient stops, and native table cells after saving and reopening.
+
+[Release notes](https://github.com/SoberAming/presentation-director/releases/tag/v2.3.0-rc.5) · [Download the full edition](https://github.com/SoberAming/presentation-director/releases/download/v2.3.0-rc.5/mwdc-presentation-director-v2.3.0-rc.5-full.zip) · [Six-slide PowerPoint comparison](https://github.com/SoberAming/presentation-director/releases/download/v2.3.0-rc.5/pottery-powerpoint-before-after.jpg) · [Editable RC4 PPTX](https://github.com/SoberAming/presentation-director/releases/download/v2.3.0-rc.5/pottery-before.pptx) · [Editable RC5 PPTX](https://github.com/SoberAming/presentation-director/releases/download/v2.3.0-rc.5/pottery-after.pptx)
+
 ## V2.3.0-rc.4 full release candidate
 
 1. **Set the title before cropping the photo.** Use the real headline to work out line breaks and available space. Mark the subject to preserve in the final picture frame.
@@ -97,7 +110,7 @@ An original store-opening checklist used a 5 × 3 native table to combine short 
 
 ## Install and use
 
-[Download the full V2.3.0-rc.4 release candidate](https://github.com/SoberAming/presentation-director/releases/download/v2.3.0-rc.4/mwdc-presentation-director-v2.3.0-rc.4-full.zip)
+[Download the full V2.3.0-rc.5 release candidate](https://github.com/SoberAming/presentation-director/releases/download/v2.3.0-rc.5/mwdc-presentation-director-v2.3.0-rc.5-full.zip)
 
 **Codex.** Extract the full ZIP and place the entire `mwdc-presentation-director` folder in your project’s `.agents/skills/` directory or your user-level `~/.agents/skills/` directory. The folder should contain `SKILL.md` directly. In the Codex CLI or IDE extension, select it in the skill picker or mention `$mwdc-presentation-director` in a prompt. Restart Codex if the skill does not appear after installation. [Codex skill discovery](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
 

@@ -4,6 +4,19 @@
 
 一套用于制作、改版和审阅可编辑 PowerPoint 的 Agent Skill。它从观众需要理解、比较或决定的事出发，把原始材料转成逐页分镜、版式和成稿验收。适用于企业介绍、商务提案、教学课件、发布会及现有演示稿。
 
+## V2.3.0-rc.5 完整候选版
+
+- **修复普通提示词下的自动锁版。** 新稿遇到无来源的版面锁定时会释放它，让普通内页继续参与构图和参考案例选型。用户指定的布局、现有母版或品牌规范仍可锁定，构建记录保存约束来源及原因。
+- **恢复按页选择背景。** `background` 用来提供基色。开放内页整批使用无理由的纯底时，构建器恢复自动选择，可按主题和文字位置生成局部柔光。密表、照片证据和有明确理由的页面可以保留纯底。自动分配的字色会同时检查基色与柔光端点。[新稿设计与成稿验证](references/candidate-delivery.md#背景配色和字形)
+
+### 陶器修补夜场 · PowerPoint 实机前后对照
+
+![陶器修补夜场的两个六页稿。图中比较照片叠字、收件条件、接缝细节和加场门槛。](docs/media/pottery-powerpoint-key-pages.jpg)
+
+用同一份虚构简报、原图和普通提示词，在两次 Codex 新会话中分别生成 RC4 与 RC5。RC4 给六页都写了锁定和纯底。RC5 的五张内页保持开放，第 2 页收件条件和第 6 页加场门槛用柔光，第 3–5 页的照片证据和两张表格用纯底。两套稿均由 Microsoft PowerPoint 16.0 导出，并复核了修改标题、渐变和原生表格后保存重开的结果。
+
+[发布说明](https://github.com/SoberAming/presentation-director/releases/tag/v2.3.0-rc.5) · [下载完整版](https://github.com/SoberAming/presentation-director/releases/download/v2.3.0-rc.5/mwdc-presentation-director-v2.3.0-rc.5-full.zip) · [六页实机对照](https://github.com/SoberAming/presentation-director/releases/download/v2.3.0-rc.5/pottery-powerpoint-before-after.jpg) · [RC4 可编辑 PPTX](https://github.com/SoberAming/presentation-director/releases/download/v2.3.0-rc.5/pottery-before.pptx) · [RC5 可编辑 PPTX](https://github.com/SoberAming/presentation-director/releases/download/v2.3.0-rc.5/pottery-after.pptx)
+
 ## V2.3.0-rc.4 完整候选版
 
 1. **先排字，再裁图。** 用真实标题确定断行和文字区，再按实际图框定位并保护照片主体。
@@ -97,7 +110,7 @@ V2.1.4 开始用相同材料试两种方向，并留一张普通内页检验整�
 
 ## 安装与使用
 
-[下载 V2.3.0-rc.4 完整候选版](https://github.com/SoberAming/presentation-director/releases/download/v2.3.0-rc.4/mwdc-presentation-director-v2.3.0-rc.4-full.zip)
+[下载 V2.3.0-rc.5 完整候选版](https://github.com/SoberAming/presentation-director/releases/download/v2.3.0-rc.5/mwdc-presentation-director-v2.3.0-rc.5-full.zip)
 
 **Codex 本地使用。** 解压完整版，将整个 `mwdc-presentation-director` 文件夹放入项目的 `.agents/skills/`，或用户目录下的 `~/.agents/skills/`。确认文件夹内直接包含 `SKILL.md`。之后在 Codex CLI 或 IDE 扩展中用 `/skills` 选择技能，或在请求中输入 `$mwdc-presentation-director`。安装后若没有出现在列表中，可重启 Codex。[Codex 技能安装与发现](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
 

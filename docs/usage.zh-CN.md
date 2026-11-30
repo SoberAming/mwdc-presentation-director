@@ -1,12 +1,12 @@
 # PPT视觉总监版本与使用指南
 
-完整候选版 V2.3.0-rc.4 支持先用真实标题试裁照片，再在字后加入可编辑的局部渐变。可以直接说“用这张照片做封面，把标题排在左侧，保留右边的主体和亮部。给我同文同图的 PowerPoint 实机对照”。[照片叠字与验收](../references/photo-and-type-composition.md)说明了判断顺序和构建方法。
+完整候选版 V2.3.0-rc.5 修复普通提示词制作新稿时自动锁版和内页全用纯底。可先描述资料、受众和想要的可编辑文件。需要沿用指定母版或保持个别证据页静底时，将约束写在同一句请求中。[新稿背景、配色与字形](../references/candidate-delivery.md#背景配色和字形)
 
 适用于新建、改版和审查可编辑的 PowerPoint 演示文稿。
 
 - **Codex 日常用 GPT-6.2 Sol。** 涉及品牌手册、大量素材、复杂结构图或正式对外交付，优先 GPT-6.2 Astra。
 - **WorkBuddy 优先用已实测过的模型。** Hy4 的普通提示词成稿记录来自 V2.1.7。V2.2.0 新会话在登录环节停止，自动调用仍待复验。
-- **当前公开候选版为 V2.3.0-rc.4。** [发布说明](https://github.com/SoberAming/presentation-director/releases/tag/v2.3.0-rc.4) · [完整版 ZIP](https://github.com/SoberAming/presentation-director/releases/download/v2.3.0-rc.4/mwdc-presentation-director-v2.3.0-rc.4-full.zip) · [湿地步道 PowerPoint 实机对照](media/wetland-powerpoint-before-after.jpg)
+- **当前公开候选版为 V2.3.0-rc.5。** [发布说明](https://github.com/SoberAming/presentation-director/releases/tag/v2.3.0-rc.5) · [完整版 ZIP](https://github.com/SoberAming/presentation-director/releases/download/v2.3.0-rc.5/mwdc-presentation-director-v2.3.0-rc.5-full.zip) · [六页 PowerPoint 实机对照](https://github.com/SoberAming/presentation-director/releases/download/v2.3.0-rc.5/pottery-powerpoint-before-after.jpg)
 
 ## 各版本主要更新
 
@@ -30,6 +30,7 @@
 | V2.3.0-rc.1 / rc.2 | 浏览器试排进入可编辑 PPTX。参考案例按实际素材和阅读任务筛选，补加前景叠字检查 | 同文同图对照两种构图，可回查采纳的规则和调整对象 |
 | V2.3.0-rc.3 | 合并网页与 PPTX 的外观参数，并将最终文件绑定到构建收据 | 可核查主题背景、角色色、字体及成稿文件 |
 | V2.3.0-rc.4 | 用裁切后的照片与真实字色安排渐变遮罩，保留照片、遮罩和标题各自的编辑能力 | 标题区域更易读，主体与光向有独立保护区，两种效果可用 PowerPoint 对照 |
+| V2.3.0-rc.5 | 释放无来源的新稿锁版。在开放内页全用无理由纯底时恢复按页选择，将自动字色与柔光一起检查 | 普通页可随主题生成局部柔光。有明确约束的母版、照片证据和表格保留适合阅读的底色 |
 
 V2.1.8 的两个 Codex 样例经过 Microsoft PowerPoint 导出检查。两套稿分别选了华文中宋和等线粗体作标题，正文用等线，工业样例的部分数字用 Consolas，体现按主题和字位选字体。WorkBuddy 已实测的 V2.1.7 普通提示词产生了 7 页 PPTX，包含 6 个原生连接线。V2.1.8 在 WorkBuddy 中用其他模型自动调用的效果仍待验证。
 
