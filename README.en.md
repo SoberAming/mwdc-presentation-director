@@ -6,6 +6,8 @@ An agent skill for creating, redesigning, and reviewing editable PowerPoint pres
 
 ## V2.3.0-rc.1 full candidate
 
+[GitHub pre-release and validation notes](https://github.com/SoberAming/presentation-director/releases/tag/v2.3.0-rc.1)
+
 Choose browser proofs or native construction per slide. Compare two reading orders with identical content, then build editable text, photos with crops, shapes, tables, charts with embedded data and attached connectors. Preview one ordinary slide first and use a held-out slide to test consistency. Run the bundled [example](examples/editable-artboards.json) using the trial, build and verify commands in the [artboard guide](references/editable-artboards.md).
 
 ## Published V2.2.0 baseline
@@ -59,7 +61,7 @@ An original store-opening checklist used a 5 × 3 native table to combine short 
 
 ## Install and use
 
-[Download the V2.2.0 full edition](https://github.com/SoberAming/presentation-director/releases/download/v2.2.0/mwdc-presentation-director-v2.2.0-full.zip)
+[Download the full V2.3.0-rc.1 release candidate](https://github.com/SoberAming/presentation-director/releases/download/v2.3.0-rc.1/mwdc-presentation-director-v2.3.0-rc.1-full.zip)
 
 **Codex.** Extract the full ZIP and place the entire `mwdc-presentation-director` folder in your project’s `.agents/skills/` directory or your user-level `~/.agents/skills/` directory. The folder should contain `SKILL.md` directly. In the Codex CLI or IDE extension, select it in the skill picker or mention `$mwdc-presentation-director` in a prompt. Restart Codex if the skill does not appear after installation. [Codex skill discovery](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
 

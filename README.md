@@ -6,6 +6,8 @@
 
 ## V2.3.0-rc.1 完整候选版
 
+[GitHub 预发布与实测说明](https://github.com/SoberAming/presentation-director/releases/tag/v2.3.0-rc.1)
+
 在同一份稿里按页选择浏览器试排或原生构建。用相同文案和图片比较两种阅读顺序，选中的文本、裁切、图形、表格、图表和连接线进入可编辑的 PowerPoint。新增运行入口、可直接复现的小样和验收方法见[普通内页试排指南](references/editable-artboards.md)。
 
 ## V2.2.0 已发布基线
@@ -59,7 +61,7 @@
 
 ## 安装与使用
 
-[下载 V2.2.0 完整版](https://github.com/SoberAming/presentation-director/releases/download/v2.2.0/mwdc-presentation-director-v2.2.0-full.zip)
+[下载 V2.3.0-rc.1 完整候选版](https://github.com/SoberAming/presentation-director/releases/download/v2.3.0-rc.1/mwdc-presentation-director-v2.3.0-rc.1-full.zip)
 
 **Codex 本地使用。** 解压完整版，将整个 `mwdc-presentation-director` 文件夹放入项目的 `.agents/skills/`，或用户目录下的 `~/.agents/skills/`。确认文件夹内直接包含 `SKILL.md`。之后在 Codex CLI 或 IDE 扩展中用 `/skills` 选择技能，或在请求中输入 `$mwdc-presentation-director`。安装后若没有出现在列表中，可重启 Codex。[Codex 技能安装与发现](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
 

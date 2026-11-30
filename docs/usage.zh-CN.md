@@ -1,12 +1,12 @@
 # PPT视觉总监版本与使用指南
 
-本地完整候选版 V2.3.0-rc.1 支持按页选路。要优化摄影、图注或长文普通内页，可直接说“用这份材料做一套可编辑 PPT，给我看一张普通内页的两种构图”。[运行与实图验收](../references/editable-artboards.md)中有完整命令与可复现小样。下列 V2.2.0 链接指向已公开的历史版本。
+完整候选版 V2.3.0-rc.1 支持按页选路。要优化摄影、图注或长文普通内页，可直接说“用这份材料做一套可编辑 PPT，给我看一张普通内页的两种构图”。[运行与实图验收](../references/editable-artboards.md)中有完整命令与可复现小样。
 
 适用于新建、改版和审查可编辑的 PowerPoint 演示文稿。
 
 - **Codex 日常用 GPT-6.2 Sol。** 涉及品牌手册、大量素材、复杂结构图或正式对外交付，优先 GPT-6.2 Astra。
 - **WorkBuddy 优先用已实测过的模型。** Hy4 的普通提示词成稿记录来自 V2.1.7。V2.2.0 新会话在登录环节停止，自动调用仍待复验。
-- **公开完整版为 V2.2.0。** [发布说明](https://github.com/SoberAming/presentation-director/releases/tag/v2.2.0) · [完整版 ZIP](https://github.com/SoberAming/presentation-director/releases/download/v2.2.0/mwdc-presentation-director-v2.2.0-full.zip)
+- **当前公开候选版为 V2.3.0-rc.1。** [发布说明](https://github.com/SoberAming/presentation-director/releases/tag/v2.3.0-rc.1) · [完整版 ZIP](https://github.com/SoberAming/presentation-director/releases/download/v2.3.0-rc.1/mwdc-presentation-director-v2.3.0-rc.1-full.zip)
 
 ## 各版本主要更新
 
