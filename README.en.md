@@ -4,32 +4,27 @@
 
 An agent skill for creating, redesigning, and reviewing editable PowerPoint presentations. It starts with what the audience needs to understand, compare, or decide, then turns the source material into slide plans, layouts, and checks on the finished deck. Use it for company introductions, business proposals, training, launch presentations, and existing decks.
 
-## How a reading task shapes a slide
+## V2.3.0-rc.4 full release candidate
 
-When a title sits over a photo, an editable gradient can improve contrast where the words sit while preserving the subject and light elsewhere. The browser proof and PowerPoint use the same gradient settings. [Photo and type composition](references/photo-and-type-composition.md)
+1. **Set the title before cropping the photo.** Use the real headline to work out line breaks and available space. Mark the subject to preserve in the final picture frame.
+2. **Fade the gradient before it reaches the subject.** The builder uses the cropped image and text color to set the direction, tint, and opacity. The browser proof and the editable deck share these settings. In PowerPoint, the photo, gradient, and text remain independently editable.
+3. **Give typography and color a reading role.** Pick type for headlines, short labels, body copy, figures, and captions. The sample uses Source Han Serif for the main line, sans-serif for labels and supporting copy, warm white for readable copy, and a restrained warm brown for the kicker and rule. [Photo and type composition](references/photo-and-type-composition.md)
+
+### Wetland boardwalk · PowerPoint before and after
+
+![Microsoft PowerPoint exports of the same wetland boardwalk photo and headline. The gradient darkens the sky behind the title and preserves the path and lighting on the right.](docs/media/wetland-powerpoint-before-after.jpg)
+
+Both versions use the same photo, copy, fonts, and positions. Slide 1 gains the gradient. Slides 2 and 3 produced identical PowerPoint exports. We edited the title and gradient opacity in Microsoft PowerPoint 16.0, saved the file, and reopened it to confirm both edits.
+
+[Release notes](https://github.com/SoberAming/presentation-director/releases/tag/v2.3.0-rc.4) · [Download the full edition](https://github.com/SoberAming/presentation-director/releases/download/v2.3.0-rc.4/mwdc-presentation-director-v2.3.0-rc.4-full.zip) · [Before PPTX](https://github.com/SoberAming/presentation-director/releases/download/v2.3.0-rc.4/wetland-before.pptx) · [After PPTX](https://github.com/SoberAming/presentation-director/releases/download/v2.3.0-rc.4/wetland-after.pptx)
+
+## How a reading task shapes a slide
 
 RC3 carries the selected layout, background, palette and font roles from the browser proof into the editable deck. Its delivery receipt identifies the exported file after copying or renaming. Optional checks cover native tables, charts, connectors and required evidence across slides. [Delivery workflow](references/candidate-delivery.md)
 
 In one warehouse review, an inspector needs to spot damage, a manager needs to check a rate, and a team lead needs to know when to repack a box. Each question calls for a different visual and a different kind of edit in PowerPoint.
 
-```mermaid
-flowchart LR
-    accTitle: Choose editable objects around the reader's question
-    accDescr: Compare damage in two photos that can be recropped, read a trend from a chart with an editable workbook, or trace a return path using connectors that stay attached when nodes move.
-    task{"What is the question?"}
-    task --> photo["Where is the damage?"]
-    task --> data["How did the rate change?"]
-    task --> logic["What if the first recheck fails?"]
-    photo --> pair["Compare damage side by side<br/>Replace or recrop the photos"]
-    data --> chart["Compare quarterly rates<br/>Edit the chart workbook"]
-    logic --> edges["Show the repacking loop<br/>Connectors follow moved nodes"]
-    classDef focus fill:#20564f,stroke:#44786e,color:#fff
-    classDef question fill:#f6f5ef,stroke:#8e9b93,color:#203531
-    classDef object fill:#e5f0ea,stroke:#799a88,color:#193d31
-    class task focus
-    class photo,data,logic question
-    class pair,chart,edges object
-```
+![Choose editable objects for the audience's question. Use comparable photos for damage location, an editable chart for the damage rate, and attached connectors for the rework loop.](docs/media/reading-task-en.png)
 
 One photo layout enlarged the tear in the carton wall. It also drew attention away from the crushed corner, which the inspector had to check just as carefully. The selected layout placed both photos side by side at equal width, with the damage visible at the same eye level. [Guide to photo trials and editable objects](references/editable-artboards.md)
 
@@ -37,22 +32,7 @@ One photo layout enlarged the tear in the carton wall. It also drew attention aw
 
 V2.1.4 compared two directions using identical material and carried the chosen design into a slide held out of the trial. V2.2.0 used 13 pairs of adjacent slides to show when to enlarge a detail and when to align examples for comparison. V2.3.0-rc.1 can build the selected browser composition as editable PowerPoint objects. [Version history](docs/usage.zh-CN.md) · [Paired slide comparisons](references/brand-visual-learning/tradeoffs.md)
 
-```mermaid
-flowchart TD
-    accTitle: Test a design rule on a held-out slide and after a real edit
-    accDescr: Compare two reading orders with identical material. Apply the selected rules to a fresh slide, edit it in PowerPoint and reopen it. If the edit exposes a problem, revise the rule and repeat. Keep successful examples for future checks.
-    trial["Same copy and assets<br/>Try two reading orders"] --> page["Choose a direction<br/>Apply its rules to a fresh slide"]
-    page -->|Edit and reopen in PowerPoint| check{"Still clear?"}
-    check -->|Problem found| revise["Find the affected object<br/>Adjust widths, spacing or connectors"]
-    revise --> page
-    check -->|Pass| keep["Keep the rule and example<br/>Retest on the next revision"]
-    classDef focus fill:#20564f,stroke:#44786e,color:#fff
-    classDef step fill:#f6f5ef,stroke:#8e9b93,color:#203531
-    classDef repair fill:#f8e7d8,stroke:#b4825d,color:#633e27
-    class check,keep focus
-    class trial,page step
-    class revise repair
-```
+![Compare two reading orders with the same materials, apply the selected rules to a fresh slide, then edit and reopen it in PowerPoint. Keep the rules and sample if they work. Fix the affected objects and retry if needed.](docs/media/design-check-en.png)
 
 The seven-column operations table went through this loop. Adding one row made it overlap the totals underneath. After adjusting the column widths and reserving space below the table, we added the row again, saved and reopened the deck. About 36 points remained between the table and the totals. The same edit makes a practical test for the next table expected to grow. [Release validation notes](https://github.com/SoberAming/presentation-director/releases/tag/v2.3.0-rc.1)
 
@@ -117,7 +97,7 @@ An original store-opening checklist used a 5 × 3 native table to combine short 
 
 ## Install and use
 
-[Download the full V2.3.0-rc.1 release candidate](https://github.com/SoberAming/presentation-director/releases/download/v2.3.0-rc.1/mwdc-presentation-director-v2.3.0-rc.1-full.zip)
+[Download the full V2.3.0-rc.4 release candidate](https://github.com/SoberAming/presentation-director/releases/download/v2.3.0-rc.4/mwdc-presentation-director-v2.3.0-rc.4-full.zip)
 
 **Codex.** Extract the full ZIP and place the entire `mwdc-presentation-director` folder in your project’s `.agents/skills/` directory or your user-level `~/.agents/skills/` directory. The folder should contain `SKILL.md` directly. In the Codex CLI or IDE extension, select it in the skill picker or mention `$mwdc-presentation-director` in a prompt. Restart Codex if the skill does not appear after installation. [Codex skill discovery](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
 

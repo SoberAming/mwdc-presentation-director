@@ -1,12 +1,12 @@
 # PPT视觉总监版本与使用指南
 
-完整候选版 V2.3.0-rc.1 支持按页选路。要优化摄影、图注或长文普通内页，可直接说“用这份材料做一套可编辑 PPT，给我看一张普通内页的两种构图”。[运行与实图验收](../references/editable-artboards.md)中有完整命令与可复现小样。
+完整候选版 V2.3.0-rc.4 支持先用真实标题试裁照片，再在字后加入可编辑的局部渐变。可以直接说“用这张照片做封面，把标题排在左侧，保留右边的主体和亮部。给我同文同图的 PowerPoint 实机对照”。[照片叠字与验收](../references/photo-and-type-composition.md)说明了判断顺序和构建方法。
 
 适用于新建、改版和审查可编辑的 PowerPoint 演示文稿。
 
 - **Codex 日常用 GPT-6.2 Sol。** 涉及品牌手册、大量素材、复杂结构图或正式对外交付，优先 GPT-6.2 Astra。
 - **WorkBuddy 优先用已实测过的模型。** Hy4 的普通提示词成稿记录来自 V2.1.7。V2.2.0 新会话在登录环节停止，自动调用仍待复验。
-- **当前公开候选版为 V2.3.0-rc.1。** [发布说明](https://github.com/SoberAming/presentation-director/releases/tag/v2.3.0-rc.1) · [完整版 ZIP](https://github.com/SoberAming/presentation-director/releases/download/v2.3.0-rc.1/mwdc-presentation-director-v2.3.0-rc.1-full.zip)
+- **当前公开候选版为 V2.3.0-rc.4。** [发布说明](https://github.com/SoberAming/presentation-director/releases/tag/v2.3.0-rc.4) · [完整版 ZIP](https://github.com/SoberAming/presentation-director/releases/download/v2.3.0-rc.4/mwdc-presentation-director-v2.3.0-rc.4-full.zip) · [湿地步道 PowerPoint 实机对照](media/wetland-powerpoint-before-after.jpg)
 
 ## 各版本主要更新
 
@@ -27,6 +27,9 @@
 | V2.1.8 | 自动触发本地背景构建，按主题、页面用途和阅读区选择背景。材质生成失败时回退到原生渐变。按标题、正文、数字等字位选字体，检查实际可用字体与 PPTX 写入结果 | 有执行工具时，即使模型没有生图能力，普通页也能使用主题相关的光场、渐变或低干扰材质。内容密集时可选择更干净的底。字体跟内容和场合走。[V2.1.8 发布页](https://github.com/SoberAming/presentation-director/releases/tag/v2.1.8) |
 | V2.1.9 RC1 / RC2 | 按页诊断旧稿，为影响决策或容易误读的页面分配试排，区分现场讲述和会后阅读 | 标题、图位、行高和证据顺序可以随用途变化 |
 | V2.2.0 | 把 13 组原创相邻内页接入默认构建，支持局部放大、同尺度比较、就近标注和重点记录 | 在[三个前后对照](../references/brand-visual-learning/tradeoffs.md)中查看相同材料怎样回应不同阅读任务 |
+| V2.3.0-rc.1 / rc.2 | 浏览器试排进入可编辑 PPTX。参考案例按实际素材和阅读任务筛选，补加前景叠字检查 | 同文同图对照两种构图，可回查采纳的规则和调整对象 |
+| V2.3.0-rc.3 | 合并网页与 PPTX 的外观参数，并将最终文件绑定到构建收据 | 可核查主题背景、角色色、字体及成稿文件 |
+| V2.3.0-rc.4 | 用裁切后的照片与真实字色安排渐变遮罩，保留照片、遮罩和标题各自的编辑能力 | 标题区域更易读，主体与光向有独立保护区，两种效果可用 PowerPoint 对照 |
 
 V2.1.8 的两个 Codex 样例经过 Microsoft PowerPoint 导出检查。两套稿分别选了华文中宋和等线粗体作标题，正文用等线，工业样例的部分数字用 Consolas，体现按主题和字位选字体。WorkBuddy 已实测的 V2.1.7 普通提示词产生了 7 页 PPTX，包含 6 个原生连接线。V2.1.8 在 WorkBuddy 中用其他模型自动调用的效果仍待验证。
 

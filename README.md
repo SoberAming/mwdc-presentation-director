@@ -4,32 +4,27 @@
 
 一套用于制作、改版和审阅可编辑 PowerPoint 的 Agent Skill。它从观众需要理解、比较或决定的事出发，把原始材料转成逐页分镜、版式和成稿验收。适用于企业介绍、商务提案、教学课件、发布会及现有演示稿。
 
-## 一张内页怎样决定画什么
+## V2.3.0-rc.4 完整候选版
 
-需要在照片上排标题时，可以按裁切后的照片和实际字色生成局部渐变。遮罩在 PowerPoint 里是独立形状，字和图都能接着改。[照片与文字在同一画面](references/photo-and-type-composition.md)
+1. **先排字，再裁图。** 用真实标题确定断行和文字区，再按实际图框定位并保护照片主体。
+2. **让渐变在主体前消退。** 构建器根据裁切画面和文字颜色选择遮罩方向、颜色和强度。网页试排与可编辑 PPTX 使用同一设置。照片、渐变和文字在 PowerPoint 里各自可调。
+3. **让字形和颜色服务阅读顺序。** 标题、抬头、说明、数字和图注按各自用途选字。样稿用思源宋体承载主句、无衬线体承载短标签和说明，以暖白保持文字清晰，用少量暖棕标示抬头与引导线。[照片与文字在同一画面](references/photo-and-type-composition.md)
+
+### 湿地步道 · PowerPoint 实机对照
+
+![同一张湿地步道照片与同一组标题的 PowerPoint 实机前后对照。渐变版压暗文字背后的天空，右侧栈道和灯光保留。](docs/media/wetland-powerpoint-before-after.jpg)
+
+两版使用相同的照片、文案、字体和位置。第 1 页加入渐变，第 2、3 页的实机页图一致。在 Microsoft PowerPoint 16.0 中修改标题和渐变透明度后，已保存并重新打开核对。对比图来自 PowerPoint 实机导出。
+
+[发布说明](https://github.com/SoberAming/presentation-director/releases/tag/v2.3.0-rc.4) · [下载完整版](https://github.com/SoberAming/presentation-director/releases/download/v2.3.0-rc.4/mwdc-presentation-director-v2.3.0-rc.4-full.zip) · [无遮罩版 PPTX](https://github.com/SoberAming/presentation-director/releases/download/v2.3.0-rc.4/wetland-before.pptx) · [渐变版 PPTX](https://github.com/SoberAming/presentation-director/releases/download/v2.3.0-rc.4/wetland-after.pptx)
+
+## 一张内页怎样决定画什么
 
 RC3 将网页试排、PowerPoint 背景、角色色、字体和实际交付文件连在同一条生成路径上。可用最终 PPTX 的收据复核拷贝或改名后的文件，并按真实业务要求检查整套稿。[可编辑成稿与视觉规格](references/candidate-delivery.md)
 
 同一份仓储复盘里，验收员要认出破损，主管要核对数字，班组长要判断哪一步返工。三种任务各有合适的画法，也决定了接手者在 PowerPoint 里可以改什么。
 
-```mermaid
-flowchart LR
-    accTitle: 从观众的任务选择可编辑的页面对象
-    accDescr: 辨认损伤时并排展示可重裁的照片，核对趋势时用可改数的图表，追踪返工时用拖动后仍相连的节点。
-    task{"观众要判断什么？"}
-    task --> photo["哪里受损？"]
-    task --> data["损伤率怎么变了？"]
-    task --> logic["首次复验不合格呢？"]
-    photo --> pair["并排对照两处损伤<br/>保留原图，可换图重裁"]
-    data --> chart["用柱高比较季度差异<br/>改工作簿即可更新图表"]
-    logic --> edges["用回线指向重包节点<br/>移动节点时连接线跟随"]
-    classDef focus fill:#20564f,stroke:#44786e,color:#fff
-    classDef question fill:#f6f5ef,stroke:#8e9b93,color:#203531
-    classDef object fill:#e5f0ea,stroke:#799a88,color:#193d31
-    class task focus
-    class photo,data,logic question
-    class pair,chart,edges object
-```
+![根据观众要判断的事选择可编辑对象。损伤位置用原图对照，损伤率用可改数的图表，返工责任用绑定节点的回线。](docs/media/reading-task-zh.png)
 
 这套稿的照片页试过把箱壁破口放大，但那样容易忽略同样要检查的箱角压折。最后两图等宽并排，让两处损伤落在同一视线上。[照片试排与可编辑对象指南](references/editable-artboards.md)
 
@@ -37,22 +32,7 @@ flowchart LR
 
 V2.1.4 开始用相同材料试两种方向，并留一张普通内页检验整套风格。V2.2.0 用 13 组相邻内页解释何时放大、何时并排。到 V2.3.0-rc.1，选中的浏览器构图可以直接生成可编辑的 PowerPoint 对象。[版本记录](docs/usage.zh-CN.md) · [相邻内页对照](references/brand-visual-learning/tradeoffs.md)
 
-```mermaid
-flowchart TD
-    accTitle: 通过留出页和真实编辑检验设计规则
-    accDescr: 用同一份材料试两种构图，在没参与试排的普通内页沿用选定的规则。在 PowerPoint 编辑并重开，有问题便修正规则，再做这张内页；通过的做法留作下次复验。
-    trial["同一份内容和素材<br/>试两种阅读顺序"] --> page["选定方向<br/>用同一套规则做另一张内页"]
-    page -->|在 PowerPoint 修改并重开| check{"重点仍然清楚吗？"}
-    check -->|遇到问题| revise["定位到对象<br/>调整列宽、留白或走线"]
-    revise --> page
-    check -->|通过| keep["留下规则和样例<br/>下次改版时复验"]
-    classDef focus fill:#20564f,stroke:#44786e,color:#fff
-    classDef step fill:#f6f5ef,stroke:#8e9b93,color:#203531
-    classDef repair fill:#f8e7d8,stroke:#b4825d,color:#633e27
-    class check,keep focus
-    class trial,page step
-    class revise repair
-```
+![用同一材料试排两种阅读顺序，选定规则后应用到另一张内页。在 PowerPoint 改稿并重开，清楚就保留规则和样例，发现问题就定位对象并修订。](docs/media/design-check-zh.png)
 
 七列经营表就走过这条回路。初稿加一行后，新增记录与表下合计叠在一起。修正列宽并留出增行空间后，再次加行、保存、重开，表底与合计文字之间仍有约 36 磅。这个结果给下一份需要追加记录的表提供了验收办法。[本版实测记录](https://github.com/SoberAming/presentation-director/releases/tag/v2.3.0-rc.1)
 
@@ -117,7 +97,7 @@ flowchart TD
 
 ## 安装与使用
 
-[下载 V2.3.0-rc.1 完整候选版](https://github.com/SoberAming/presentation-director/releases/download/v2.3.0-rc.1/mwdc-presentation-director-v2.3.0-rc.1-full.zip)
+[下载 V2.3.0-rc.4 完整候选版](https://github.com/SoberAming/presentation-director/releases/download/v2.3.0-rc.4/mwdc-presentation-director-v2.3.0-rc.4-full.zip)
 
 **Codex 本地使用。** 解压完整版，将整个 `mwdc-presentation-director` 文件夹放入项目的 `.agents/skills/`，或用户目录下的 `~/.agents/skills/`。确认文件夹内直接包含 `SKILL.md`。之后在 Codex CLI 或 IDE 扩展中用 `/skills` 选择技能，或在请求中输入 `$mwdc-presentation-director`。安装后若没有出现在列表中，可重启 Codex。[Codex 技能安装与发现](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
 
