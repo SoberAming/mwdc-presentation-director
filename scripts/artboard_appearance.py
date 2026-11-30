@@ -91,7 +91,7 @@ def reading_field(page, canvas):
 
 def prepare(doc):
     design = doc.get("visual_design")
-    if design is None and not doc.get("request") and not any("surface" in p for p in doc["pages"]):
+    if design is None and not doc.get("request") and not any("surface" in p or "_design_decision" in p for p in doc["pages"]):
         return
     design = design or {}
     demand(isinstance(design, dict), "visual_design must be an object")
@@ -124,13 +124,16 @@ def prepare(doc):
             b["style"] = styles
             if b["kind"] in ("text", "node", "table", "chart"):
                 texts.append(b)
-        controls = {"quiet", "strength", "focal", "kind", "color", "light", "angle"}
+        controls = {"quiet", "strength", "focal", "kind", "color", "light", "angle", "reason"}
         demand(not set(surface) - controls, "Unknown surface property")
         busy = any(b["kind"] in ("table", "chart") for b in specs)
+        decision = p.get("_design_decision")
         kind = surface.get("kind", "auto")
         if kind == "auto":
             if "background_end" in p:
                 kind = "gradient"
+            elif decision and not p.get("frame_locked"):
+                kind = "soft-light" if decision["page_task"] == "open-layout" else "flat"
             elif busy or explicit or p.get("frame_locked"):
                 kind = "flat"
             else:
@@ -140,13 +143,17 @@ def prepare(doc):
         focal = surface.get("focal", [.85 if quiet[0] + quiet[2]/2 <= .5 else .15, .34])
         demand(isinstance(focal, list) and len(focal) == 2, "surface focal needs two coordinates")
         focal = [art.fraction(v, "surface focal") for v in focal]
-        strength = art.fraction(surface.get("strength", .70), "surface strength")
+        strength = art.fraction(surface.get("strength", .58 if decision else .70), "surface strength")
         angle = surface.get("angle", 0)
         demand(isinstance(angle, (int, float)) and math.isfinite(angle), "Invalid surface angle")
         light = token(surface.get("light", p.get("background_end", "$light")), colors)
         p["_surface"] = dict(kind=kind, color=ground, light=light, quiet=list(quiet), focal=focal,
                              strength=strength, angle=angle % 360)
         p["_palette"] = colors
+        if decision:
+            decision.setdefault("surface", "authored" if surface.get("kind", "auto") != "auto" else "automatic")
+            if surface.get("reason"):
+                decision["surface_reason"] = surface["reason"]
         p["background"] = ground
         if kind == "gradient":
             p["background_end"] = light
@@ -241,4 +248,6 @@ def appearance_receipt(doc):
                            "fonts": {b["id"]: {**{k:v for k,v in b["style"].items() if k in ("font","font_latin")},
                                                "selection": b.get("_font_selection", {})}
                                      for b in p["blocks"] if b["kind"] in ("text","table","node","chart")}}
+        if "_design_decision" in p:
+            result[p["id"]]["design_decision"] = p["_design_decision"]
     return result

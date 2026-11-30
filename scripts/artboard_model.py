@@ -57,7 +57,7 @@ def style(doc, b):
     return s
 
 
-def load(path, planning=False, enable_appearance=True):
+def load(path, planning=False, enable_appearance=True, enable_creation=True):
     path = Path(path).resolve()
     d = json.loads(path.read_text(encoding="utf-8-sig"))
     demand(d.get("format") == "editable-artboards/1", "Unknown artboard format")
@@ -74,6 +74,9 @@ def load(path, planning=False, enable_appearance=True):
                 src = (path.parent / b["src"]).resolve()
                 demand(src.is_file(), f"Missing image {src}")
                 b["_path"] = src
+    if enable_creation:
+        from artboard_creation import prepare_creation
+        prepare_creation(d)
     if enable_appearance:
         from artboard_appearance import prepare
         prepare(d)

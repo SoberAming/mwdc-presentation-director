@@ -52,7 +52,8 @@ def run(args, folder):
         else None
     )
     current = receipt is None or receipt.get("artboard_revision", 0) >= 3
-    doc = load(args.artboards, planning=args.action == "plan-cases", enable_appearance=current)
+    new = receipt is None or receipt.get("artboard_revision", 0) >= 4
+    doc = load(args.artboards, planning=args.action == "plan-cases", enable_appearance=current, enable_creation=new)
     appearance = appearance_receipt(doc)
     legacy = (
         receipt is not None and "artboard_revision" not in receipt and "reference_cases" not in receipt
@@ -84,7 +85,7 @@ def run(args, folder):
     if args.action == "verify":
         if not legacy:
             demand(
-                receipt.get("artboard_revision") in (2, 3)
+                receipt.get("artboard_revision") in (2, 3, 4)
                 and receipt.get("reference_cases") == json.loads(json.dumps(picks)),
                 "Referenced cases or object changes differ",
             )
@@ -179,7 +180,7 @@ def run(args, folder):
     write(
         folder / "receipt.json",
         {
-            "artboard_revision": 3,
+            "artboard_revision": 4,
             "appearance": appearance,
             "photo_scrims": {p["id"]: fit_scrim(doc, p, layouts[p["id"]])
                             for p in doc["pages"] if "scrim" in p},
