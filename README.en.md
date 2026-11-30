@@ -4,6 +4,54 @@
 
 An agent skill for creating, redesigning, and reviewing editable PowerPoint presentations. It starts with what the audience needs to understand, compare, or decide, then turns the source material into slide plans, layouts, and checks on the finished deck. Use it for company introductions, business proposals, training, launch presentations, and existing decks.
 
+## How a reading task shapes a slide
+
+In one warehouse review, an inspector needs to spot damage, a manager needs to check a rate, and a team lead needs to know when to repack a box. Each question calls for a different visual and a different kind of edit in PowerPoint.
+
+```mermaid
+flowchart LR
+    accTitle: Choose editable objects around the reader's question
+    accDescr: Compare damage in two photos that can be recropped, read a trend from a chart with an editable workbook, or trace a return path using connectors that stay attached when nodes move.
+    task{"What is the question?"}
+    task --> photo["Where is the damage?"]
+    task --> data["How did the rate change?"]
+    task --> logic["What if the first recheck fails?"]
+    photo --> pair["Compare damage side by side<br/>Replace or recrop the photos"]
+    data --> chart["Compare quarterly rates<br/>Edit the chart workbook"]
+    logic --> edges["Show the repacking loop<br/>Connectors follow moved nodes"]
+    classDef focus fill:#20564f,stroke:#44786e,color:#fff
+    classDef question fill:#f6f5ef,stroke:#8e9b93,color:#203531
+    classDef object fill:#e5f0ea,stroke:#799a88,color:#193d31
+    class task focus
+    class photo,data,logic question
+    class pair,chart,edges object
+```
+
+One photo layout enlarged the tear in the carton wall. It also drew attention away from the crushed corner, which the inspector had to check just as carefully. The selected layout placed both photos side by side at equal width, with the damage visible at the same eye level. [Guide to photo trials and editable objects](references/editable-artboards.md)
+
+## How a design rule earns its place
+
+V2.1.4 compared two directions using identical material and carried the chosen design into a slide held out of the trial. V2.2.0 used 13 pairs of adjacent slides to show when to enlarge a detail and when to align examples for comparison. V2.3.0-rc.1 can build the selected browser composition as editable PowerPoint objects. [Version history](docs/usage.zh-CN.md) · [Paired slide comparisons](references/brand-visual-learning/tradeoffs.md)
+
+```mermaid
+flowchart TD
+    accTitle: Test a design rule on a held-out slide and after a real edit
+    accDescr: Compare two reading orders with identical material. Apply the selected rules to a fresh slide, edit it in PowerPoint and reopen it. If the edit exposes a problem, revise the rule and repeat. Keep successful examples for future checks.
+    trial["Same copy and assets<br/>Try two reading orders"] --> page["Choose a direction<br/>Apply its rules to a fresh slide"]
+    page -->|Edit and reopen in PowerPoint| check{"Still clear?"}
+    check -->|Problem found| revise["Find the affected object<br/>Adjust widths, spacing or connectors"]
+    revise --> page
+    check -->|Pass| keep["Keep the rule and example<br/>Retest on the next revision"]
+    classDef focus fill:#20564f,stroke:#44786e,color:#fff
+    classDef step fill:#f6f5ef,stroke:#8e9b93,color:#203531
+    classDef repair fill:#f8e7d8,stroke:#b4825d,color:#633e27
+    class check,keep focus
+    class trial,page step
+    class revise repair
+```
+
+The seven-column operations table went through this loop. Adding one row made it overlap the totals underneath. After adjusting the column widths and reserving space below the table, we added the row again, saved and reopened the deck. About 36 points remained between the table and the totals. The same edit makes a practical test for the next table expected to grow. [Release validation notes](https://github.com/SoberAming/presentation-director/releases/tag/v2.3.0-rc.1)
+
 ## V2.3.0-rc.1 full candidate
 
 [GitHub pre-release and validation notes](https://github.com/SoberAming/presentation-director/releases/tag/v2.3.0-rc.1)

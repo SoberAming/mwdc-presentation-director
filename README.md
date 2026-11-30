@@ -4,6 +4,54 @@
 
 一套用于制作、改版和审阅可编辑 PowerPoint 的 Agent Skill。它从观众需要理解、比较或决定的事出发，把原始材料转成逐页分镜、版式和成稿验收。适用于企业介绍、商务提案、教学课件、发布会及现有演示稿。
 
+## 一张内页怎样决定画什么
+
+同一份仓储复盘里，验收员要认出破损，主管要核对数字，班组长要判断哪一步返工。三种任务各有合适的画法，也决定了接手者在 PowerPoint 里可以改什么。
+
+```mermaid
+flowchart LR
+    accTitle: 从观众的任务选择可编辑的页面对象
+    accDescr: 辨认损伤时并排展示可重裁的照片，核对趋势时用可改数的图表，追踪返工时用拖动后仍相连的节点。
+    task{"观众要判断什么？"}
+    task --> photo["哪里受损？"]
+    task --> data["损伤率怎么变了？"]
+    task --> logic["首次复验不合格呢？"]
+    photo --> pair["并排对照两处损伤<br/>保留原图，可换图重裁"]
+    data --> chart["用柱高比较季度差异<br/>改工作簿即可更新图表"]
+    logic --> edges["用回线指向重包节点<br/>移动节点时连接线跟随"]
+    classDef focus fill:#20564f,stroke:#44786e,color:#fff
+    classDef question fill:#f6f5ef,stroke:#8e9b93,color:#203531
+    classDef object fill:#e5f0ea,stroke:#799a88,color:#193d31
+    class task focus
+    class photo,data,logic question
+    class pair,chart,edges object
+```
+
+这套稿的照片页试过把箱壁破口放大，但那样容易忽略同样要检查的箱角压折。最后两图等宽并排，让两处损伤落在同一视线上。[照片试排与可编辑对象指南](references/editable-artboards.md)
+
+## 一条设计规则怎样留下来
+
+V2.1.4 开始用相同材料试两种方向，并留一张普通内页检验整套风格。V2.2.0 用 13 组相邻内页解释何时放大、何时并排。到 V2.3.0-rc.1，选中的浏览器构图可以直接生成可编辑的 PowerPoint 对象。[版本记录](docs/usage.zh-CN.md) · [相邻内页对照](references/brand-visual-learning/tradeoffs.md)
+
+```mermaid
+flowchart TD
+    accTitle: 通过留出页和真实编辑检验设计规则
+    accDescr: 用同一份材料试两种构图，在没参与试排的普通内页沿用选定的规则。在 PowerPoint 编辑并重开，有问题便修正规则，再做这张内页；通过的做法留作下次复验。
+    trial["同一份内容和素材<br/>试两种阅读顺序"] --> page["选定方向<br/>用同一套规则做另一张内页"]
+    page -->|在 PowerPoint 修改并重开| check{"重点仍然清楚吗？"}
+    check -->|遇到问题| revise["定位到对象<br/>调整列宽、留白或走线"]
+    revise --> page
+    check -->|通过| keep["留下规则和样例<br/>下次改版时复验"]
+    classDef focus fill:#20564f,stroke:#44786e,color:#fff
+    classDef step fill:#f6f5ef,stroke:#8e9b93,color:#203531
+    classDef repair fill:#f8e7d8,stroke:#b4825d,color:#633e27
+    class check,keep focus
+    class trial,page step
+    class revise repair
+```
+
+七列经营表就走过这条回路。初稿加一行后，新增记录与表下合计叠在一起。修正列宽并留出增行空间后，再次加行、保存、重开，表底与合计文字之间仍有约 36 磅。这个结果给下一份需要追加记录的表提供了验收办法。[本版实测记录](https://github.com/SoberAming/presentation-director/releases/tag/v2.3.0-rc.1)
+
 ## V2.3.0-rc.1 完整候选版
 
 [GitHub 预发布与实测说明](https://github.com/SoberAming/presentation-director/releases/tag/v2.3.0-rc.1)
