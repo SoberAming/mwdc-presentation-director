@@ -2,16 +2,20 @@
 
 from hashlib import sha256
 from io import BytesIO
-from math import exp, isfinite
+from math import ceil, exp, floor, hypot, isfinite, sin, tau
 from pathlib import Path, PureWindowsPath
 from random import Random
 
-from PIL import Image, ImageChops, ImageOps
+try:
+    from PIL import Image, ImageChops, ImageOps
+except ImportError:
+    Image = ImageChops = ImageOps = None
 from pptx.enum.shapes import MSO_AUTO_SHAPE_TYPE
 from pptx.util import Pt
 
 
 IMAGE_TYPES = {'material', 'image'}
+MATERIAL_RECIPES = {'soft-light', 'linen', 'paper', 'precision', 'contour'}
 KINDS = {'rect': MSO_AUTO_SHAPE_TYPE.RECTANGLE, 'ellipse': MSO_AUTO_SHAPE_TYPE.OVAL,
          'ring': MSO_AUTO_SHAPE_TYPE.OVAL}
 NS = {'p': 'http://schemas.openxmlformats.org/presentationml/2006/main',
@@ -20,6 +24,10 @@ BACKGROUND_NAME = 'visual-background'
 ELEMENT_PREFIX = 'visual-art-'
 FOCAL = [.82, .32]
 QUIET = [.04, .08, .61, .43]
+
+
+def material_available():
+    return Image is not None and hasattr(Image, 'Resampling')
 
 
 def fraction(value, label):
@@ -72,8 +80,8 @@ def validate(background, role, palette):
         for value in focal:
             fraction(value, 'focal point')
         if mode == 'material':
-            if background.get('recipe') not in {'soft-light', 'linen'}:
-                raise ValueError('material recipe must be soft-light or linen')
+            if background.get('recipe') not in MATERIAL_RECIPES:
+                raise ValueError('unsupported material recipe')
             require_color(background.get('light'), palette)
             fraction(background.get('strength', .55), 'material strength')
             unit_box(background.get('quiet', QUIET), 'material quiet area')
@@ -121,12 +129,56 @@ def image_size(canvas_pt):
     return size
 
 
+def paper_image(base, accent, focal, quiet_box, strength, size):
+    """Keep the reading field flat and reveal a restrained wash and fiber at its edges."""
+    if not strength:
+        return Image.new('RGB', size, base)
+    qx, qy, qw, qh = quiet_box
+    fx, fy = focal
+    # A saturated theme accent can guide the light without becoming a second page color.
+    delta = [light - ground for ground, light in zip(base, accent)]
+    peak = max(map(abs, delta))
+    cap = min(1, 20 / peak) if peak else 1
+    grid = tuple(max(24, round(extent / 12)) for extent in size)
+    colors, fiber_opacity = [], []
+    for row in range(grid[1]):
+        y = row / (grid[1] - 1)
+        dy = max(qy - y, 0, y - qy - qh)
+        for col in range(grid[0]):
+            x = col / (grid[0] - 1)
+            dx = max(qx - x, 0, x - qx - qw)
+            edge = min(1, hypot(dx, dy) / .17)
+            reveal = edge * edge * (3 - 2 * edge)
+            light = exp(-2.6 * ((x - fx) ** 2 + 1.7 * (y - fy) ** 2))
+            wash = strength * reveal * (.24 + .76 * light)
+            colors.extend(round(ground + change * cap * wash)
+                          for ground, change in zip(base, delta))
+            fiber_opacity.append(round(255 * strength * reveal * light))
+
+    field = Image.frombytes('RGB', grid, bytes(colors)).resize(size, Image.Resampling.BICUBIC)
+    mask = Image.frombytes('L', grid, bytes(fiber_opacity)).resize(size, Image.Resampling.BILINEAR)
+    # Sample fibers at the output pixel scale. Enlarged random tiles read as stains.
+    fiber = Image.frombytes('L', size, Random(197253).randbytes(size[0] * size[1]))
+    fiber = fiber.point([128 + round((value - 127.5) * .025) for value in range(256)])
+    flecks = Image.merge('RGB', (fiber, fiber, fiber))
+    field = Image.composite(ImageChops.add(field, flecks, offset=-128), field, mask)
+    width, height = size[0] - 1, size[1] - 1
+    reading_box = (ceil(qx * width), ceil(qy * height),
+                   floor((qx + qw) * width) + 1, floor((qy + qh) * height) + 1)
+    field.paste(base, reading_box)
+    return field
+
+
 def material_image(background, palette, size):
     base = rgb(background['color'], palette)
     accent = rgb(background['light'], palette)
     focal_x, focal_y = background.get('focal', FOCAL)
     quiet_x, quiet_y, quiet_w, quiet_h = background.get('quiet', QUIET)
     strength = background.get('strength', .55)
+    recipe = background['recipe']
+    if recipe == 'paper':
+        return paper_image(base, accent, (focal_x, focal_y),
+                           (quiet_x, quiet_y, quiet_w, quiet_h), strength, size)
     grid = tuple(max(24, round(extent / 8)) for extent in size)
     colors, noise_opacity = [], []
     for row in range(grid[1]):
@@ -138,11 +190,18 @@ def material_image(background, palette, size):
             quiet = exp(-36 * (dx * dx + dy * dy))
             glow = exp(-3.1 * ((x - focal_x) ** 2 + 1.75 * (y - focal_y) ** 2))
             mix = strength * (.17 + .83 * glow) * (1 - .66 * quiet)
+            if recipe == 'contour':
+                distance = hypot((x - focal_x) * 1.16, (y - focal_y) * .81)
+                trace = ((1 + sin(tau * distance * 17)) / 2) ** 7
+                mix += trace * .27 * strength * (1 - quiet) * glow
+            elif recipe == 'precision':
+                trace = ((1 + sin(tau * (x - .55 * y) * 25)) / 2) ** 9
+                mix += trace * .18 * strength * (1 - quiet) * glow
             colors.append(tuple(round(a + (b - a) * mix) for a, b in zip(base, accent)))
             noise_opacity.append(round(255 * strength * (1 - .84 * quiet)))
     samples = bytes(channel for color in colors for channel in color)
     field = Image.frombytes('RGB', grid, samples).resize(size, Image.Resampling.BICUBIC)
-    if background['recipe'] == 'soft-light' or not strength:
+    if recipe in {'soft-light', 'precision', 'contour'} or not strength:
         return field
     mask = Image.frombytes('L', grid, bytes(noise_opacity)).resize(size, Image.Resampling.BILINEAR)
     grain = Image.frombytes('L', size, Random(915721).randbytes(size[0] * size[1]))
@@ -188,6 +247,8 @@ def background_art(background, palette, canvas_pt, brief_path):
     mode = background['type']
     if mode not in IMAGE_TYPES:
         return None, None
+    if not material_available():
+        raise ValueError(f'{mode} background requires an available local raster renderer')
     size = image_size(canvas_pt)
     if mode == 'material':
         image = material_image(background, palette, size)

@@ -150,12 +150,12 @@ def choose(candidates,rows,points,weight,locked=None,preferred=()):
             return {'status':'installed_glyphs_checked','family':name,'requested_weight':weight,'actual_weight':meta['weight'],'file_sha256':hashlib.sha256(Path(row['file']).read_bytes()).hexdigest(),'face_index':row['index'],'font_license_candidate':family['license'] if family else None,'license_url':family['license_url'] if family else None,'rights_status':'needs_exact_file_provenance_review','metadata':meta}
     return {'status':'blocked_locked_font' if locked else 'no_verified_static_face','requested_weight':weight,'locked_family':locked,'missing_or_unverified':True,'candidates':[x for _,ns in options for x in ns]}
 
-def plan(style,texts,rows,locks=None,approved_hashes=(),preferences=None):
+def plan(style,texts,rows,locks=None,approved_hashes=(),preferences=None,weights=None):
     profile=CAT['profiles'][style];locks=locks or {};approved=set(approved_hashes);out={}
     preferences = check_preferences({} if preferences is None else preferences)
     for role,(kind,size,w) in ROLES.items():
         role_config=profile.get('roles',{}).get(role,{})
-        size=role_config.get('size_pt',size);w=role_config.get('weight',w)
+        size=role_config.get('size_pt',size);w=(weights or {}).get(role,role_config.get('weight',w))
         text=texts.get(role,'品牌表达 · 业务增长 0123456789 ABC % ¥')
         pair={}
         for script in ('cjk','latin'):

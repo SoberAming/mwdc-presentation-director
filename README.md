@@ -11,6 +11,12 @@
 - 结合场景安排配色、背景、图片、图注和留白。正式品牌项目可沿用已批准的字体、母版与颜色。
 - 对新稿和旧稿做结构与成稿复核。检查放映中的文字、裁切、表格、箭头、图片边界及跨页节奏。
 
+## V2.1.8 默认视觉选型与实图复核
+
+新建可编辑 PPTX 时，构建入口默认启用自动背景。普通内页可根据项目色和页面任务在本地生成柔光或纹理，材质生成失败时写入原生渐变，并在收据中记录。静底、品牌锁定和已指定的图片按规格保留。成稿回读核对实际背景类型和媒体。[查看自动构建与回读](references/visual-spec-build.md#自动背景和兜底)
+
+同一入口按实际文案选择标题、节点和正文的中西文字族，保留获准字族与回退记录。交付前从最终文件导出普通内页，复核首读对象、底材与字体层次。审阅记录绑定实际页图和 PPTX 文件。[查看字体应用与实图核对](references/visual-spec-build.md#角色字体进入成稿)
+
 ## V2.1.7 自有母版与原创示例
 
 新建演示稿可从项目自建的 PowerPoint 母版开始。关系图谱以自拟场景覆盖 22 类关系，示例提供可编辑的节点、连线和图表。用项目自己的内容替换示例时，按信息关系和阅读焦点重新确定布局。
@@ -35,7 +41,7 @@
 
 ## 安装与使用
 
-[下载 V2.1.7 完整版](https://github.com/SoberAming/mwdc-presentation-director/releases/download/v2.1.7/mwdc-presentation-director-v2.1.7-full.zip)
+[下载 V2.1.8 完整版](https://github.com/SoberAming/mwdc-presentation-director/releases/download/v2.1.8/mwdc-presentation-director-v2.1.8-full.zip)
 
 **Codex 本地使用。** 解压完整版，将整个 `mwdc-presentation-director` 文件夹放入项目的 `.agents/skills/`，或用户目录下的 `~/.agents/skills/`。确认文件夹内直接包含 `SKILL.md`。之后在 Codex CLI 或 IDE 扩展中用 `/skills` 选择技能，或在请求中输入 `$mwdc-presentation-director`。安装后若没有出现在列表中，可重启 Codex。[Codex 技能安装与发现](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
 

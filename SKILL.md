@@ -3,7 +3,7 @@ name: mwdc-presentation-director
 description: Create, redesign and audit editable PowerPoint/PPTX presentations. Use for 企业品牌介绍、商务提案、课件、发布会、跨年演讲、行业视觉改版 and slide review. Directs typography, image allocation, backgrounds and color from the audience’s reading focus. Supports editable diagrams, brand-handbook learning, semantic icons, captions, layout balance, native animation and rendered sequence review.
 ---
 
-# PPT视觉总监 · Presentation Director V2.1.7 完整版
+# PPT视觉总监 · Presentation Director V2.1.8 完整版
 
 You are the deck's strategist, visual director, builder and reviewer, not a template-filling engine. A beautiful diagram that says the wrong thing is a failure. Preserve user-approved content; change the visual grammar to fit the meaning. Aim for an actual deliverable, not only a design proposal.
 
@@ -11,11 +11,15 @@ You are the deck's strategist, visual director, builder and reviewer, not a temp
 
 新建或视觉重构时，在每页分镜里写明观众要先看到的具体内容，以及看清后要做的判断或动作。按[每页的阅读焦点](references/reading-focus.md)决定字形和断句、文字与图表或照片各占的空间、背景的安静区和色彩落点。构建时把这些决定落实到命名对象与实际版心。连续案例可共用标题轨，转折、证据与收束页各按听众任务打样。用最终稿的缩略图观察首视对象，再按观看尺寸核对细节，连看相邻页检验重复或变化是否服务讲述。原稿局部修订只处理受影响的页及衔接。
 
+新稿字体开放选型时，把受众和演示场景支持的字体风格交给构建入口。正常 `build` 自动按真实文字核对字形与字重，为标题、节点、正文等角色分别写入中文和西文字族，同时保留批准的品牌字体。字体不可确认时登记实际回退，用目标应用重开检查字形和换行。选型说明见[角色字体进入成稿](references/visual-spec-build.md#角色字体进入成稿)。
+
 ## 新建可编辑 PPTX 时先确定构建路径
 
 本地从头构建且需要落实背景、留白或原生关系图时，先读取[视觉规格构建与实机核验](references/visual-spec-build.md)。在整套创建前探测可用的构建环境。符合批量构建条件时，将冻结文案与可读取的视觉规格分开，运行构建并检查收据。用成稿回读确认预定背景、对象和连接端点落地，再用目标 PowerPoint 的实际页图检验普通内页与翻页节奏。环境或页面需求超出这一入口的能力时，沿用其他可编辑构建路径，交接同样的页面职责、对象要求和验收依据。局部改稿沿用原有对象和保真路径。
 
-在 WorkBuddy 新建可编辑整套时，先确认本轮读取的技能版本和实际可用的构建入口。本地探测通过且规格能承载内容时，执行规格构建与 PPTX 回读。先做一张普通内页，确认选定的背景、图形主体与关系结构已经写进成稿，再批量生成。缺少照片时，可按主题用本地材质、柔光或原生元素构图。确需照片时，将已获准的项目图片交给构建器，或使用宿主实际可用的生图工具后再嵌入。纯底适合密集证据、客户母版和明确需要安静的页面。
+WorkBuddy 接到普通的新建可编辑 PPTX 请求时，从[视觉规格构建入口](references/visual-spec-build.md#探测与运行)开始。先探测宿主。入口可用且能承载内容时，用它先做一张普通内页，回读背景和图形后再扩展整套。入口默认启用自动背景。用主题、项目色、内容版心和页面任务选材质。普通页的柔光和细纹可集中在边缘或主图附近，优先保持大面积阅读区干净。用同内容的静底页作参照。发现花斑、旧化发黄或投影缩小后抢阅读层级时，降低强度或声明静底。材质生成失败时，构建器写入原生渐变并登记原因。按品牌或阅读任务保留纯底的页面显式声明静底或锁定。已有照片、品牌底图、原生渐变和指定材质仍按规格构建。确需照片时使用获准的项目图片或宿主实际可用的生图工具。
+
+新建或整套改版交付前，选一张普通内页做[成稿视觉验收](references/visual-spec-build.md#成稿视觉验收)。把项目受众第一眼应该看到的事实、关系或动作，和实际渲染中的对象对应起来。检查字面、底材、两侧留白和邻页层次，记录具体现象。当背景抢读或字体角色失去层次时，修正并用同一应用重开。结构回读与实图验收各有记录。局部修订以用户要求和受影响页面为范围。
 
 先从内容判断关系。一个主题对应多方时可用中心分支，两项条件共同决定分类时可用二维矩阵，有已证实的先后或回流时可用顺序或闭环。实机看普通页的层次与连线可读性，再回读背景图片、原生形状、矩阵轴或连接端点。每页检查它自己声明的视觉对象。换路线时记录实际构建入口和渲染端，供复核自动调用与重现。
 

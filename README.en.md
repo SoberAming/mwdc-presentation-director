@@ -11,6 +11,12 @@ An agent skill for creating, redesigning, and reviewing editable PowerPoint pres
 - Choose colors, backgrounds, imagery, captions, and spacing for the presentation context. Use approved fonts, masters, and colors for branded projects.
 - Review both new and revised decks. Inspect text, cropping, tables, arrow directions, image boundaries, and visual pacing in the rendered output.
 
+## Default visual choices and rendered review in V2.1.8
+
+The editable PPTX entry point enables automatic backgrounds by default. It can generate subtle local lighting or texture for regular body slides from the project palette and slide role. If material generation fails, the builder writes a native gradient and records the reason. Quiet or locked backgrounds and specified images follow the project specification. Readback verifies the actual background and embedded media. [Build and verify a visual specification](references/visual-spec-build.md)
+
+The same entry point checks the actual slide text and selects East Asian and Latin font families for headlines, nodes, and body copy. It records approved faces and any fallback. Review a regular body slide from the finished deck for reading order, background interference, and typography. The review binds those observations to the slide image and its PPTX file. [Review typography and the rendered deck](references/visual-spec-build.md#角色字体进入成稿)
+
 ## Project-authored masters and examples in V2.1.7
 
 New decks can start from the project's own PowerPoint master. The diagram catalog uses fictional scenarios for 22 relationship families, with examples that include editable nodes, connectors, and charts. Choose the layout and reading focus for the new content when adapting an example.
@@ -35,7 +41,7 @@ An original store-opening checklist used a 5 × 3 native table to combine short 
 
 ## Install and use
 
-[Download the V2.1.7 full edition](https://github.com/SoberAming/mwdc-presentation-director/releases/download/v2.1.7/mwdc-presentation-director-v2.1.7-full.zip)
+[Download the V2.1.8 full edition](https://github.com/SoberAming/mwdc-presentation-director/releases/download/v2.1.8/mwdc-presentation-director-v2.1.8-full.zip)
 
 **Codex.** Extract the full ZIP and place the entire `mwdc-presentation-director` folder in your project’s `.agents/skills/` directory or your user-level `~/.agents/skills/` directory. The folder should contain `SKILL.md` directly. In the Codex CLI or IDE extension, select it in the skill picker or mention `$mwdc-presentation-director` in a prompt. Restart Codex if the skill does not appear after installation. [Codex skill discovery](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
 

@@ -11,8 +11,10 @@ from zipfile import BadZipFile, ZipFile
 from inspect_pptx import inventory
 from native_links import shape_map
 from pptx_audit import NS, audit, check_report_path, parse, pos, write_report
+import visual_background_policy
 import visual_spec_art
 import visual_spec_structures
+from visual_spec_type import select_faces, validate_faces
 
 
 def digest(path):
@@ -58,6 +60,14 @@ def read_background(root):
     return {'type': 'solid', 'colors': [solid.get('val').upper()]} if solid is not None else None
 
 
+def matches_faces(runs, faces, size=None):
+    return bool(runs) and all(
+        (size is None or abs(int(run.get('sz', '0')) - size) <= 1) and
+        all(run.find('a:' + script, NS) is not None and
+            run.find('a:' + script, NS).get('typeface') == face for script, face in faces.items())
+        for run in runs)
+
+
 def verify_title(objects, style, spec, faults):
     title = objects.get('page-title', [])
     if len(title) != 1:
@@ -74,12 +84,46 @@ def verify_title(objects, style, spec, faults):
     style_name = 'cover' if cover else 'title'
     expected_size = round(spec['typography'][style_name] * 100)
     fonts = node.findall('p:txBody/a:p/a:r/a:rPr', NS)
-    expected_family = spec['typography']['title_family']
-    if not fonts or any(abs(int(run.get('sz', '0')) - expected_size) > 1 or
-                        any(run.find('a:' + family, NS) is None or
-                            run.find('a:' + family, NS).get('typeface') != expected_family
-                            for family in ('latin', 'ea')) for run in fonts):
+    if not matches_faces(fonts, select_faces(spec['typography'], 'title'), expected_size):
         faults.append('title type or point size differs from contract')
+
+
+def verify_body_faces(nodes, source, style, typography, relationships, faults):
+    """Check the actual native runs where the contract enables role-based faces."""
+    if not typography.get('faces'):
+        return
+
+    def check(name, value, family, role=None, paragraph=None):
+        if not normalize(value):
+            return
+        found = nodes.get(name, [])
+        texts = found[0].findall('p:txBody/a:p', NS) if len(found) == 1 else []
+        if paragraph is not None:
+            texts = texts[paragraph:paragraph + 1]
+        fonts = [font for container in texts for font in container.findall('a:r/a:rPr', NS)]
+        if not matches_faces(fonts, select_faces(typography, family, role)):
+            faults.append(f'{name} {role or family} face differs from contract')
+
+    for name, value, family in (('page-lead', source['lead'], 'lead'),
+                                ('page-note', source['note'], 'body'),
+                                ('footer', source['footer'], 'body')):
+        check(name, value, family)
+    composition = style['composition']
+    for item in source['items']:
+        key = 'item-' + item['id']
+        if composition in {'pairs', 'bars', 'ledger'}:
+            check(key + '-title', item['title'], 'title' if composition == 'ledger' else 'body', 'node')
+            if composition == 'bars':
+                check(key + '-value', item['body'], 'body', 'number')
+            else:
+                check(key + '-body', item['body'], 'body')
+        else:
+            if style.get('presentation') == 'timeline':
+                key += '-label'
+            check(key, item['title'], 'title', 'node', paragraph=0)
+            check(key, item['body'], 'body', paragraph=1)
+    for name, value in visual_spec_structures.expected_axis_copy(style, relationships).items():
+        check(name, value, 'title', 'node')
 
 
 def matches_background(actual, wanted, palette):
@@ -115,20 +159,31 @@ def matrix_placement(nodes, relations):
     return errors
 
 
-def verify_page(archive, slide, source, recorded, spec, relationships, hashes, brief_path):
+def verify_page(archive, slide, source, recorded, spec, relationships, hashes, brief_path, plan):
     number = source['number']
     faults = []
     root = parse(archive, slide['part'])
     nodes = shape_map(root.find('p:cSld/p:spTree', NS))
     style = spec['roles'][source['role']]
-    wanted = spec['backgrounds'][style['background']]
+    reported_policy = recorded.get('background_policy')
+    if plan.fallback and isinstance(reported_policy, dict) and reported_policy.get('decision') == 'native_gradient':
+        reason = reported_policy.get('reason')
+        if reason in visual_background_policy.FALLBACK_REASONS:
+            plan = visual_background_policy.use_fallback(plan, reason)
+    wanted = plan.settings
+    if reported_policy != plan.record:
+        faults.append('recorded background policy differs from the resolved brief and contract')
     background = read_background(root)
     underlying = {'type': 'solid', 'color': wanted['color']} if wanted['type'] in {'material', 'image'} else wanted
-    if not matches_background(background, underlying, spec['palette']):
+    if not matches_background(background, underlying, plan.palette):
         faults.append('native fill or gradient differs from contract')
     artwork_sha, art_errors = visual_spec_art.verify_page_art(nodes, slide['shapes'], archive, wanted, style,
-                                                              spec['palette'], spec['canvas_pt'], brief_path)
+                                                              plan.palette, spec['canvas_pt'], brief_path)
     faults.extend(art_errors)
+    if plan.record:
+        receipt_background = recorded.get('artwork', {}).get('background') or {}
+        if receipt_background.get('sha256') != artwork_sha:
+            faults.append('background artwork fingerprint in receipt differs from the final slide')
     if recorded['page'] != number or recorded['role'] != source['role'] or recorded['applied_role'] != style \
             or recorded['applied_background'] != wanted:
         faults.append('page selection in receipt differs from brief or contract')
@@ -140,6 +195,7 @@ def verify_page(archive, slide, source, recorded, spec, relationships, hashes, b
     if root.get('show') in {'false', '0'}:
         faults.append('slide is hidden')
     verify_title(nodes, style, spec, faults)
+    verify_body_faces(nodes, source, style, spec['typography'], relationships, faults)
     copy = {shape['name']: normalize(shape['text']) for shape in slide['shapes']}
     for field in ('title', 'lead', 'note', 'footer'):
         source_key = 'footer' if field == 'footer' else 'page-' + field
@@ -173,14 +229,28 @@ def verify_page(archive, slide, source, recorded, spec, relationships, hashes, b
     actual_edges = {shape['name'] for shape in slide['shapes'] if shape['type'] == 'cxnSp'}
     if actual_edges != {edge['edge'] for edge in edges}:
         faults.append('native connector inventory differs from the receipt')
-    return {'page': number, 'background': background, 'background_picture_sha256': artwork_sha, 'errors': faults}, edges
+    report = {'page': number, 'background': background, 'background_picture_sha256': artwork_sha, 'errors': faults}
+    if plan.record:
+        report['background_policy'] = plan.record
+    return report, edges
 
 
 def verify(args, brief, paths):
     spec, receipt = load(args.contract), load(args.receipt)
+    validate_faces(spec['typography'])
+    if receipt.get('font_selection') is not None:
+        from plan_visual_fonts import fonts_from_receipt
+
+        fonts_from_receipt(brief, spec, receipt, exact=getattr(args, 'exact_fonts', False))
+        validate_faces(spec['typography'])
+    auto_background = getattr(args, 'auto_background', False)
     errors, pages, edges = [], [], []
     if receipt.get('status') != 'built':
         errors.append('receipt does not identify a completed build')
+    schema = (visual_background_policy.POLICY_SCHEMA
+              if visual_background_policy.has_auto_policy(brief, auto_background) else None)
+    if receipt.get('background_policy_schema') != schema:
+        errors.append('automatic background policy selection differs from the build mode')
     fingerprints = {key: digest(getattr(args, filename)) for key, filename in
                     (('brief_sha256', 'brief'), ('contract_sha256', 'contract'), ('pptx_sha256', 'deck'))}
     for key, value in fingerprints.items():
@@ -202,15 +272,20 @@ def verify(args, brief, paths):
     with ZipFile(args.deck) as archive:
         for source, slide, recorded in zip(brief['pages'], deck['slides'], receipt['pages']):
             source = dict(source, footer=brief['footer'])
+            plan = visual_background_policy.resolve(brief, spec, source, auto_background)
             row, page_edges = verify_page(archive, slide, source, recorded, spec,
-                                          relation.get(str(source['number']), {}), hashes, args.brief)
+                                          relation.get(str(source['number']), {}), hashes, args.brief, plan)
             pages.append(row)
             errors.extend(f"page {row['page']}: {fault}" for fault in row['errors'])
             edges.extend(page_edges)
     structure = audit(args.deck, {'edges': edges})
     errors.extend(structure['errors'])
-    return {**fingerprints, 'status': 'FAIL' if errors else 'PASS_STRUCTURAL_ONLY', 'errors': errors,
-            'warnings': structure['warnings'], 'edges_checked': structure['edges_checked'], 'pages': pages}
+    report = {**fingerprints, 'status': 'FAIL' if errors else 'PASS_STRUCTURAL_ONLY', 'errors': errors,
+              'warnings': structure['warnings'], 'edges_checked': structure['edges_checked'], 'pages': pages}
+    if receipt.get('font_selection') is not None:
+        report['font_selection'] = receipt['font_selection']
+        report['used_typography'] = spec['typography']
+    return report
 
 
 def main():
@@ -218,6 +293,10 @@ def main():
     for field in ('brief', 'contract', 'deck', 'receipt'):
         parser.add_argument('--' + field, required=True, type=Path)
     parser.add_argument('--out', type=Path)
+    parser.add_argument('--auto-background', action='store_true',
+                        help='verify the same automatic policy used to build the deck')
+    parser.add_argument('--exact-fonts', action='store_true',
+                        help='require the authored font contract without automatic planning')
     args = parser.parse_args()
     try:
         check_report_path(args.out, args.brief, args.contract, args.deck, args.receipt)
@@ -226,7 +305,7 @@ def main():
         check_report_path(args.out, *paths.values())
         if args.out:
             contract = load(args.contract)
-            backgrounds = (contract['backgrounds'][contract['roles'][page['role']]['background']]
+            backgrounds = (visual_background_policy.resolve(brief, contract, page, args.auto_background).settings
                            for page in brief['pages'])
             check_report_path(args.out, *(visual_spec_art.local_path(background['src'], args.brief)
                                          for background in backgrounds if background['type'] == 'image'))

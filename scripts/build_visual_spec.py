@@ -11,6 +11,7 @@ import re
 import sys
 from tempfile import TemporaryDirectory
 from time import perf_counter
+from unicodedata import east_asian_width
 
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_AUTO_SHAPE_TYPE
@@ -20,8 +21,10 @@ from pptx.parts.image import Image
 from pptx.util import Pt
 
 from presentation_seed import blank_layout, new_presentation
+import visual_background_policy
 import visual_spec_art
 import visual_spec_structures
+from visual_spec_type import select_faces, validate_faces
 
 
 COMPOSITIONS = {'cover', 'pairs', 'loop', 'sequence', 'bars', 'ledger'} | visual_spec_structures.COMPOSITIONS
@@ -129,7 +132,7 @@ def validate_role(style, page, palette):
                 raise ValueError(f'data value exceeds shared scale: {item["id"]}')
 
 
-def validate(brief, spec):
+def validate(brief, spec, auto_background=False):
     if type(spec.get('schema')) is not int or spec['schema'] != 1 or len(spec['canvas_pt']) != 2:
         raise ValueError('expected visual specification schema 1 and a two-value canvas')
     width, height = spec['canvas_pt']
@@ -149,6 +152,7 @@ def validate(brief, spec):
     typography = spec['typography']
     for key in ('title_family', 'body_family', 'lead_family'):
         string(typography[key], key)
+    validate_faces(typography)
     for key in ('cover', 'title', 'lead', 'node', 'body', 'note', 'footer'):
         number(typography[key], f'{key} font size', 2 if key in {'node', 'body'} else 0)
     string(brief['project'], 'project')
@@ -159,6 +163,7 @@ def validate(brief, spec):
     relations = brief.get('relationships', {})
     if not isinstance(relations, dict) or set(relations).difference(str(n) for n in range(1, len(pages) + 1)):
         raise ValueError('relationships keys must be one-based page numbers')
+    plans = []
     for index, page in enumerate(pages, 1):
         style = spec['roles'][page['role']]
         if type(page['number']) is not int or index != page['number'] or style['composition'] not in COMPOSITIONS:
@@ -187,10 +192,14 @@ def validate(brief, spec):
         elif edges:
             raise ValueError(f'page {index} has declared edges without a connected composition')
         validate_role(style, page, palette)
-        background = spec['backgrounds'][style['background']]
-        visual_spec_art.validate(background, style, palette)
-        if background['type'] not in IMAGE_BACKGROUNDS:
-            validate_background(background, palette)
+        plan = visual_background_policy.resolve(brief, spec, page, auto_background)
+        visual_spec_art.validate(plan.settings, style, plan.palette)
+        if plan.settings['type'] not in IMAGE_BACKGROUNDS:
+            validate_background(plan.settings, plan.palette)
+        if plan.fallback:
+            validate_background(plan.fallback, plan.palette)
+        plans.append(plan)
+    return plans
 
 
 def read_assets(brief, brief_path):
@@ -230,16 +239,18 @@ def publish(staged_outputs):
 
 
 class PagePainter:
-    def __init__(self, slide, brief, content, spec, bind_helpers):
+    def __init__(self, slide, brief, content, spec, bind_helpers, background_plan, authoring_defaults=False):
         self.slide = slide
         self.page = content
         self.number = content['number']
         self.footer = brief['footer']
         self.spec = spec
+        self.authoring_defaults = authoring_defaults
         self.guide = spec['anchors']
         self.type = spec['typography']
         self.style = spec['roles'][content['role']]
-        self.background = spec['backgrounds'][self.style['background']]
+        self.background = background_plan.settings
+        self.palette = background_plan.palette
         self.w, self.h = spec['canvas_pt']
         self.x = self.guide['left']
         self.right = self.w - self.guide['right']
@@ -256,7 +267,7 @@ class PagePainter:
         self.art_receipt = None
 
     def color(self, name):
-        return RGBColor.from_string(self.spec['palette'][name].upper())
+        return RGBColor.from_string(self.palette[name].upper())
 
     def check_bounds(self, name, x, y, width, height):
         if (min(x, y) < 0 or min(width, height) <= 0
@@ -279,50 +290,62 @@ class PagePainter:
         self.object_ids.append(name)
         return shape
 
-    def run(self, paragraph, value, size, color, family, bold):
+    def run(self, paragraph, value, size, color, family, bold, *, face_role=None):
         run = paragraph.add_run()
         run.text = value
         font = run.font
-        font.name = self.type[family + '_family']
+        faces = select_faces(self.type, family, face_role)
+        font.name = faces['latin']
         font.size = Pt(size)
         font.bold = bold
         font.color.rgb = self.color(color)
         east_asian = OxmlElement('a:ea')
-        east_asian.set('typeface', font.name)
+        east_asian.set('typeface', faces['ea'])
         run._r.get_or_add_rPr().append(east_asian)
 
-    def put(self, frame, segments, *, align=PP_ALIGN.LEFT, vertical=MSO_ANCHOR.TOP, inset=0):
+    def put(self, frame, segments, *, align=PP_ALIGN.LEFT, vertical=MSO_ANCHOR.TOP, inset=0,
+            face_role=None, top_inset=None):
         frame.clear()
         frame.word_wrap = True
         frame.auto_size = MSO_AUTO_SIZE.NONE
         frame.vertical_anchor = vertical
         frame.margin_left = frame.margin_right = Pt(inset)
         frame.margin_top = frame.margin_bottom = Pt(inset)
+        if top_inset is not None:
+            frame.margin_top = Pt(top_inset)
         for index, (value, size, color, family, bold, gap) in enumerate(segments):
             paragraph = frame.paragraphs[0] if index == 0 else frame.add_paragraph()
             paragraph.alignment = align
             paragraph.line_spacing = 1.15
             paragraph.space_before = Pt(0)
             paragraph.space_after = Pt(gap)
-            self.run(paragraph, value, size, color, family, bold)
+            if self.authoring_defaults:
+                properties = paragraph._p.get_or_add_pPr()
+                properties.set('eaLnBrk', '1')
+                properties.set('hangingPunct', '1')
+            # Title runs inside a multi-part diagram node are node labels.
+            self.run(paragraph, value, size, color, family, bold,
+                     face_role=face_role if face_role is not None else ('node' if family == 'title' else family))
 
     def text(self, name, value, x, y, width, height, size, color, *, family='body', bold=False,
-             align=PP_ALIGN.LEFT, break_after=None):
+             align=PP_ALIGN.LEFT, break_after=None, face_role=None):
         if not value:
             return
         self.check_bounds(name, x, y, width, height)
         shape = self.slide.shapes.add_textbox(Pt(x), Pt(y), Pt(width), Pt(height))
         shape.name = name
         self.object_ids.append(name)
+        face_role = face_role or family
         if break_after is None:
-            self.put(shape.text_frame, [(line, size, color, family, bold, 0) for line in value.split('\n')], align=align)
+            self.put(shape.text_frame, [(line, size, color, family, bold, 0) for line in value.split('\n')],
+                     align=align, face_role=face_role)
             return
         if not value.startswith(break_after) or len(value) <= len(break_after):
             raise ValueError('discretionary break must identify an exact nonfinal title prefix')
-        self.put(shape.text_frame, [(break_after, size, color, family, bold, 0)], align=align)
+        self.put(shape.text_frame, [(break_after, size, color, family, bold, 0)], align=align, face_role=face_role)
         paragraph = shape.text_frame.paragraphs[0]
         paragraph.add_line_break()
-        self.run(paragraph, value[len(break_after):], size, color, family, bold)
+        self.run(paragraph, value[len(break_after):], size, color, family, bold, face_role=face_role)
 
     def draw_background(self, prepared):
         paint = self.slide.background.fill
@@ -397,15 +420,33 @@ class PagePainter:
         top, bottom = self.guide['body_top'], self.guide['body_bottom']
         row_gap = 11
         height = (bottom - top - row_gap * (rows - 1)) / rows
+        if self.authoring_defaults and rows == 1 and width > 52:
+            title_pt, body_pt = self.type['node'], self.type['body'] - 1
+            if all(self.line_count(item['title'], title_pt, width - 32) == 1 for item in items):
+                body_rows = max(self.line_count(item['body'], body_pt, width - 32) for item in items)
+                compact = max(106, 54 + body_rows * body_pt * 1.24)
+                if compact < height:
+                    top += (height - compact) * .36
+                    height = compact
         for index, item in enumerate(items):
             x = self.x + (index % columns) * (width + gutter)
             y = top + (index // columns) * (height + row_gap)
             key = 'item-' + item['id']
             self.shape(key + '-panel', x, y, width, height, style['panel'], self.rule)
             self.shape(key + '-rail', x, y, 3.5, height, self.accent)
-            self.text(key + '-title', item['title'], x + 16, y + 10, width - 32, 23, self.type['node'], self.ink, bold=True)
+            self.text(key + '-title', item['title'], x + 16, y + 10, width - 32, 23, self.type['node'], self.ink,
+                      bold=True, face_role='node')
             self.text(key + '-body', item['body'], x + 16, y + 38, width - 32, height - 38, self.type['body'] - 1,
                       self.muted)
+
+    @staticmethod
+    def line_count(text, size, width):
+        # Conservative estimate for reserving space. Check final breaks in the actual PowerPoint render.
+        total = 0
+        for line in text.split('\n'):
+            units = sum(1 if east_asian_width(char) in {'F', 'W', 'A'} else .64 for char in line)
+            total += max(1, ceil(units * size / width))
+        return total
 
     def connected(self, relation, is_loop=False):
         items, style = self.page['items'], self.style
@@ -416,6 +457,15 @@ class PagePainter:
         y = top + (16 if is_loop else (bottom - top - height) * .42)
         if is_loop and y + height + style['return_clearance'] > bottom:
             raise ValueError(f'page {self.number}: return line does not fit body rails')
+        inset = 10 if count > 4 else 15
+        title_pt = self.type['node'] - (2 if count > 4 else 0)
+        body_pt = self.type['body'] - (2 if count > 4 else 0)
+        top_inset = None
+        if self.authoring_defaults and width > 2 * inset:
+            inner = width - 2 * inset
+            longest = max(title_pt * self.line_count(item['title'], title_pt, inner)
+                          + body_pt * self.line_count(item['body'], body_pt, inner) for item in items)
+            top_inset = max(inset, (height - 9 - 1.15 * longest) / 2)
         for index, item in enumerate(items, 1):
             emphasized = index == style.get('accent_node')
             key = 'item-' + item['id']
@@ -425,9 +475,10 @@ class PagePainter:
             ink = ('night' if self.dark else 'white') if emphasized else self.ink
             muted = ink if emphasized else self.muted
             self.put(shape.text_frame, [
-                (item['title'], self.type['node'] - (2 if count > 4 else 0), ink, 'title', True, 9),
-                (item['body'], self.type['body'] - (2 if count > 4 else 0), muted, 'body', False, 0),
-            ], vertical=MSO_ANCHOR.MIDDLE, inset=10 if count > 4 else 15)
+                (item['title'], title_pt, ink, 'title', True, 9),
+                (item['body'], body_pt, muted, 'body', False, 0),
+            ], vertical=MSO_ANCHOR.TOP if top_inset is not None else MSO_ANCHOR.MIDDLE,
+                     inset=inset, top_inset=top_inset)
         self.link_objects(relation, is_loop)
 
     def timeline(self, relation):
@@ -489,11 +540,11 @@ class PagePainter:
             y = top + row_h * index
             key = 'item-' + item['id']
             self.text(key + '-title', item['title'], self.x + 18, y + 5, start_x - self.x - 28, row_h,
-                      self.type['body'], self.ink)
+                      self.type['body'], self.ink, face_role='node')
             self.shape(key + '-track', start_x, y + (row_h - 9) / 2, track_w, 9, style['track'])
             self.shape(key + '-bar', start_x, y + (row_h - 9) / 2, track_w * value / style['scale'], 9, self.accent)
             self.text(key + '-value', item['body'], start_x + track_w + 18, y + 4, 72, row_h,
-                      self.type['body'] + 1, self.accent, bold=True)
+                      self.type['body'] + 1, self.accent, bold=True, face_role='number')
 
     def ledger(self):
         a, items = self.guide, self.page['items']
@@ -507,7 +558,7 @@ class PagePainter:
             self.shape(key + '-label-band', x, y, label_w, row_h, self.style['panel'])
             self.shape(key + '-body-band', x + label_w, y, width - label_w, row_h, 'paper', self.rule)
             self.text(key + '-title', item['title'], x + 19, y + 21, label_w - 34, row_h - 27,
-                      self.type['node'] + 7, 'white', family='title', bold=True)
+                      self.type['node'] + 7, 'white', family='title', bold=True, face_role='node')
             self.text(key + '-body', item['body'], x + label_w + 22, y + 26, width - label_w - 44, row_h - 30,
                       self.type['body'] + 1, self.ink)
 
@@ -534,16 +585,27 @@ def build(args):
     started = perf_counter()
     brief, brief_hash = load(args.brief)
     spec, contract_hash = load(args.contract)
-    validate(brief, spec)
+    auto_background = getattr(args, 'auto_background', False)
+    plans = validate(brief, spec, auto_background)
+    font_selection = None
+    if getattr(args, 'auto_fonts', False):
+        from plan_visual_fonts import resolve_default_fonts
+
+        font_selection = resolve_default_fonts(brief, spec)
+        validate_faces(spec['typography'])
     inputs = read_assets(brief, args.brief)
-    background_names = dict.fromkeys(spec['roles'][page['role']]['background'] for page in brief['pages'])
-    backgrounds = {name: spec['backgrounds'][name] for name in background_names}
-    prepared = {name: visual_spec_art.background_art(settings, spec['palette'], spec['canvas_pt'], args.brief)
-                for name, settings in backgrounds.items()}
+    # Equal settings and colors use the same picture bytes throughout the deck.
+    prepared_by_key = {}
+    prepared = []
+    for plan in plans:
+        key = json.dumps([plan.settings, plan.palette, plan.record, plan.fallback], sort_keys=True)
+        if key not in prepared_by_key:
+            prepared_by_key[key] = visual_background_policy.prepare(plan, spec['canvas_pt'], args.brief)
+        prepared.append(prepared_by_key[key])
     if not args.check:
         protected = {args.brief.resolve(), args.contract.resolve(), *(value[1] for value in inputs.values())}
-        protected.update((args.brief.parent / settings['src']).resolve()
-                         for settings in backgrounds.values() if settings['type'] == 'image')
+        protected.update(visual_spec_art.local_path(plan.settings['src'], args.brief)
+                         for plan in plans if plan.settings['type'] == 'image')
         outputs = {args.out.resolve(), args.receipt.resolve()}
         if len(outputs) != 2 or protected & outputs:
             raise ValueError('output and receipt must be distinct from each other and from project inputs')
@@ -557,16 +619,27 @@ def build(args):
     deck.core_properties.title = brief['project']
     deck.core_properties.subject = 'Editable presentation'
     result = []
-    for page in brief['pages']:
+    for page, (plan, art) in zip(brief['pages'], prepared):
         asset = inputs.get(page.get('asset'))
-        artist = PagePainter(deck.slides.add_slide(layout), brief, page, spec, helpers)
-        name = spec['roles'][page['role']]['background']
-        artist.render(asset, brief.get('relationships', {}).get(str(page['number']), {}), prepared[name])
-        result.append({'page': page['number'], 'role': page['role'], 'applied_role': artist.style,
-                       'applied_background': artist.background, 'artwork': artist.art_receipt,
-                       'native_objects': artist.object_ids, 'edges': artist.edges})
+        artist = PagePainter(deck.slides.add_slide(layout), brief, page, spec, helpers, plan,
+                             authoring_defaults=auto_background)
+        artist.render(asset, brief.get('relationships', {}).get(str(page['number']), {}), art)
+        row = {'page': page['number'], 'role': page['role'], 'applied_role': artist.style,
+               'applied_background': artist.background, 'artwork': artist.art_receipt,
+               'native_objects': artist.object_ids, 'edges': artist.edges}
+        if plan.record:
+            row['background_policy'] = plan.record
+        result.append(row)
     built = perf_counter()
     summary = {'page_count': len(result), 'native_edges': sum(len(row['edges']) for row in result)}
+    if font_selection:
+        summary['automatic_fonts'] = {'profile': font_selection['profile'],
+                                      'result': font_selection['result'],
+                                      'faces': spec['typography'].get('faces', {})}
+    if any(row.get('background_policy') for row in result):
+        summary['automatic_backgrounds'] = [
+            {'page': row['page'], **row['background_policy']} for row in result if 'background_policy' in row
+        ]
     if args.check:
         print(json.dumps({'status': 'ready', 'brief_sha256': brief_hash, 'contract_sha256': contract_hash,
                           **summary}, ensure_ascii=False))
@@ -586,6 +659,10 @@ def build(args):
                                                        'build_native_objects': round(built-ready, 4),
                                                        'write_pptx': round(written-built, 4),
                                                        'elapsed': round(written-started, 4)}}
+        if visual_background_policy.has_auto_policy(brief, auto_background):
+            manifest['background_policy_schema'] = visual_background_policy.POLICY_SCHEMA
+        if font_selection:
+            manifest['font_selection'] = font_selection
         staged_receipt.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
         publish(((staged_deck, args.out), (staged_receipt, args.receipt)))
     print(json.dumps({'out': str(args.out), 'receipt': str(args.receipt), 'elapsed_seconds': manifest['timing_seconds']['elapsed'],
@@ -599,6 +676,10 @@ def main():
     parser.add_argument('--out', type=Path)
     parser.add_argument('--receipt', type=Path)
     parser.add_argument('--skill-root', type=Path)
+    parser.add_argument('--auto-background', action='store_true',
+                        help='resolve missing or unlocked plain fills by theme and composition')
+    parser.add_argument('--auto-fonts', action='store_true',
+                        help='plan unlocked fonts by the deck direction and each text role')
     parser.add_argument('--check', action='store_true', help='build in memory without writing a deck or receipt')
     args = parser.parse_args()
     if not args.check and not (args.out and args.receipt):

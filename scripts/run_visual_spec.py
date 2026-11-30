@@ -9,13 +9,16 @@ import subprocess
 import sys
 
 
-DRIVERS = {'build': 'build_visual_spec.py', 'verify': 'verify_visual_spec.py'}
+DRIVERS = {'build': 'build_visual_spec.py', 'verify': 'verify_visual_spec.py',
+           'plan-fonts': 'plan_visual_fonts.py', 'review': 'review_visual_sample.py'}
+PROBE_TIMEOUT_SECONDS = 25
 PROBE = (
     'import json, sys; '
     'assert sys.version_info >= (3, 10); '
     'from pptx import Presentation; from pptx.oxml.xmlchemy import OxmlElement; '
-    'from lxml import etree; from PIL.Image import Resampling; '
-    'print(json.dumps({"python": sys.executable, "version": sys.version.split()[0]}))'
+    'from lxml import etree; from PIL import Image; '
+    'print(json.dumps({"python": sys.executable, "version": sys.version.split()[0], '
+    '"material_art": hasattr(Image, "Resampling")}))'
 )
 
 
@@ -40,29 +43,53 @@ def candidates(explicit):
 
 def compatible_python(explicit):
     settings = {'creationflags': subprocess.CREATE_NO_WINDOW} if os.name == 'nt' else {}
+    native_only = None
     for command in candidates(explicit):
         try:
             result = subprocess.run([*command, '-B', '-c', PROBE], capture_output=True,
-                                    timeout=8, check=True, **settings)
-            return json.loads(result.stdout)
+                                    timeout=PROBE_TIMEOUT_SECONDS, check=True, **settings)
+            runtime = json.loads(result.stdout)
+            if explicit or runtime['material_art']:
+                return runtime
+            if native_only is None:
+                native_only = runtime
         except (OSError, ValueError, subprocess.SubprocessError):
             continue
+    if native_only is not None:
+        return native_only
     raise SystemExit('No compatible local Python found. Select an available editable presentation builder.')
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--python', type=Path, help='Use this already installed interpreter')
-    parser.add_argument('action', choices=('probe', 'build', 'verify'))
+    parser.add_argument('--exact-backgrounds', action='store_true',
+                        help='Replay the authored backgrounds and fonts of a historical spec')
+    parser.add_argument('--exact-fonts', action='store_true', help='Use the authored fonts without automatic planning')
+    parser.add_argument('action', choices=('probe', *DRIVERS))
     args, extra = parser.parse_known_args()
-    if args.action == 'probe' and extra:
-        parser.error('probe takes no additional arguments')
+    exact_fonts = args.exact_fonts or args.exact_backgrounds
+    if args.action == 'probe' and (extra or exact_fonts):
+        parser.error('probe takes no additional action arguments')
+    if args.action in {'plan-fonts', 'review'} and exact_fonts:
+        parser.error('exact style modes apply to build and verify')
+    if args.exact_backgrounds and '--auto-background' in extra:
+        parser.error('choose either automatic backgrounds or exact backgrounds')
+    if exact_fonts and '--auto-fonts' in extra:
+        parser.error('choose either automatic fonts or exact fonts')
     runtime = compatible_python(args.python)
     if args.action == 'probe':
         print(json.dumps({'status': 'ready', **runtime}, ensure_ascii=True))
         return 0
     driver = Path(__file__).resolve().with_name(DRIVERS[args.action])
-    return subprocess.call([runtime['python'], '-B', str(driver), *extra])
+    flags = []
+    if args.action in {'build', 'verify'} and not args.exact_backgrounds and '--auto-background' not in extra:
+        flags.append('--auto-background')
+    if args.action == 'build' and not exact_fonts and '--auto-fonts' not in extra:
+        flags.append('--auto-fonts')
+    if args.action == 'verify' and exact_fonts:
+        flags.append('--exact-fonts')
+    return subprocess.call([runtime['python'], '-B', str(driver), *flags, *extra])
 
 
 if __name__ == '__main__':
