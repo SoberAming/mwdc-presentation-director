@@ -13,7 +13,7 @@ python scripts/run_visual_spec.py check-delivery --pptx delivery/final.pptx --re
 
 新稿设置 `design_intent: new` 并保留用户的 `request`。未声明意图、但提供原始请求的画板也走新稿默认。原模板保真与修订可声明 `preserve` 或 `revision`。新稿的版面限制用页级 `frame_lock` 登记，例如 `{"source":"existing-master","reason":"客户要求沿用母版的两栏比例"}`。允许的来源为 `user-request`、`existing-master`、`brand-guideline`。没有该来源的遗留 `frame_locked` 在新稿中会释放，标题框与照片框仍按已选构图写入。
 
-普通开放内页的 `background` 是基色。自动模式用主题色和文字安静区生成柔光，密表、长文及全幅照片按阅读需要保留静底。纯底有具体目的时用 `surface: {"kind":"flat","reason":"便于比较物件本色"}`。如果开放内页全部被写成无说明的纯底，构建器恢复它们的自动选择。成稿收据在 `appearance[页名].design_decision` 留下实际取舍。
+普通开放内页的 `background` 是基色。自动模式用主题色和文字安静区生成柔光，密表、长文及全幅照片按阅读需要保留静底。由构建器生成的主文字、次文字和强调色会兼顾柔光两端的对比；显式品牌色角色和字色继续按作者规格进入成稿。纯底有具体目的时用 `surface: {"kind":"flat","reason":"便于比较物件本色"}`。如果开放内页全部被写成无说明的纯底，构建器恢复它们的自动选择。成稿收据在 `appearance[页名].design_decision` 留下实际取舍。
 
 可选的顶层 `visual_design` 支持 `brand_color`、`paper`、`colors` 与 `type_direction`。经批准的品牌色优先，其次可取输入照片的中位色。颜色角色包括 `$ink`、`$muted`、`$accent`、`$brand`、`$paper`、`$light`、`$stripe`、`$stroke`。重要数据、判断或动作才使用强调色。在同一主题中，摄影页的背景可从主图取色，密表和证据页可以保持纯底。
 

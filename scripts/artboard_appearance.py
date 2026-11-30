@@ -22,13 +22,16 @@ def contrast(a, b):
     return (hi + .05) / (lo + .05)
 
 
-def readable(color, ground):
-    if contrast(color, ground) >= 4.5:
+def readable(color, *grounds):
+    def minimum_contrast(value):
+        return min(contrast(value, ground) for ground in grounds)
+
+    if minimum_contrast(color) >= 4.5:
         return color
-    end = max(("FFFFFF", "101010"), key=lambda c: contrast(c, ground))
+    end = max(("FFFFFF", "101010"), key=minimum_contrast)
     for step in range(1, 21):
         value = mix(color, end, step / 20)
-        if contrast(value, ground) >= 4.5:
+        if minimum_contrast(value) >= 4.5:
             return value
     return end
 
@@ -113,17 +116,6 @@ def prepare(doc):
         colors.update({k: rgb(v).upper() for k, v in overrides.items()})
         colors["paper"] = ground
         specs = p["blocks"]
-        for b in specs:
-            styles = role_style(doc, b, colors)
-            styles.setdefault("ink", colors["ink"])
-            if b["kind"] in ("chart", "table"):
-                for key in ("accent", "muted", "stroke", "stripe"):
-                    styles.setdefault(key, colors[key])
-                styles.setdefault("fill", ground)
-                styles.setdefault("on_accent", max(("FFFFFF","151515"), key=lambda c: contrast(c, styles["accent"])))
-            b["style"] = styles
-            if b["kind"] in ("text", "node", "table", "chart"):
-                texts.append(b)
         controls = {"quiet", "strength", "focal", "kind", "color", "light", "angle", "reason"}
         demand(not set(surface) - controls, "Unknown surface property")
         busy = any(b["kind"] in ("table", "chart") for b in specs)
@@ -147,6 +139,28 @@ def prepare(doc):
         angle = surface.get("angle", 0)
         demand(isinstance(angle, (int, float)) and math.isfinite(angle), "Invalid surface angle")
         light = token(surface.get("light", p.get("background_end", "$light")), colors)
+        if decision and not p.get("frame_locked") and kind == "soft-light":
+            peak = mix(ground, light, strength)
+            adjusted = {}
+            for key in ("ink", "muted", "accent"):
+                if key not in overrides:
+                    old = colors[key]
+                    colors[key] = readable(old, ground, peak)
+                    if colors[key] != old:
+                        adjusted[key] = {"before":old, "after":colors[key]}
+            if adjusted:
+                decision["text_colors_adjusted"] = adjusted
+        for b in specs:
+            styles = role_style(doc, b, colors)
+            styles.setdefault("ink", colors["ink"])
+            if b["kind"] in ("chart", "table"):
+                for key in ("accent", "muted", "stroke", "stripe"):
+                    styles.setdefault(key, colors[key])
+                styles.setdefault("fill", ground)
+                styles.setdefault("on_accent", max(("FFFFFF","151515"), key=lambda c: contrast(c, styles["accent"])))
+            b["style"] = styles
+            if b["kind"] in ("text", "node", "table", "chart"):
+                texts.append(b)
         p["_surface"] = dict(kind=kind, color=ground, light=light, quiet=list(quiet), focal=focal,
                              strength=strength, angle=angle % 360)
         p["_palette"] = colors

@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw
 from pptx import Presentation
 from pptx.enum.dml import MSO_FILL
 
-from artboard_appearance import appearance_receipt
+from artboard_appearance import appearance_receipt, contrast, mix
 from artboard_cases import plan
 from artboard_model import asset_hashes, load, sha
 from artboard_native import build
@@ -156,6 +156,18 @@ class CreationDefaultTests(TestCase):
         self.assertEqual(old["surface"]["kind"], "flat")
         self.assertNotEqual(new["surface"]["kind"], "flat")
         self.assertEqual(new["surface"]["color"], old["surface"]["color"])
+
+    def test_automatic_roles_remain_readable_over_the_lighting_envelope(self):
+        self.raw["visual_design"] = {"brand_color":"527764"}
+        self.raw["pages"][1]["blocks"][1]["style"]["ink"] = "$accent"
+        self.save()
+        doc = load(self.spec)
+        observed = appearance_receipt(doc)["plan"]
+        surface = observed["surface"]
+        peak = mix(surface["color"], surface["light"], surface["strength"])
+        actual = doc["pages"][1]["blocks"][1]["style"]["ink"]
+        self.assertIn("accent", observed["design_decision"]["text_colors_adjusted"])
+        self.assertGreaterEqual(contrast(actual, peak), 4.5)
 
     def test_approved_master_and_intentional_quiet_page_are_respected(self):
         cover, ordinary, _ = self.raw["pages"]
