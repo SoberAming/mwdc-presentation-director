@@ -1,0 +1,69 @@
+"""Select observed reading patterns by audience task and available project evidence."""
+import json
+from functools import lru_cache
+from pathlib import Path
+
+
+LIBRARY = Path(__file__).resolve().parents[1] / 'references/brand-visual-learning/library.json'
+
+
+@lru_cache(maxsize=1)
+def cases():
+    records = json.loads(LIBRARY.read_text('utf-8'))['cases']
+    return [case for case in records if 'study' in case]
+
+
+def select(page, brief, style):
+    if style.get('frame_locked') or brief.get('reference_guidance') == 'off':
+        return None
+    focus = str(page.get('reading_task', '')).casefold()
+    heading = ' '.join((page['title'], page.get('lead', ''))).casefold()
+    detail = ' '.join(i['title']+' '+i['body'] for i in page['items']).casefold()
+    request = str(brief.get('request', '')).casefold()
+    fig = page.get('figure') or {}
+    ranked = []
+    for case in cases():
+        study = case['study']
+        terms = study['terms']
+        scores = [sum(term in field for term in terms) for field in (focus,heading,detail,request)]
+        # Require local evidence. A deck-wide theme alone cannot select every page.
+        if not any(scores[:3]):
+            continue
+        action = study['operation']
+        compatible = {'detail':bool(fig),'callout':bool(fig),'compare':bool(fig.get('regions')),
+                      'record':style['composition']=='ledger','exception':style['composition'] in ('ledger','bars'),
+                      'pause':style['composition']=='cover'}[action]
+        score=sum(a*b for a,b in zip(scores,(7,4,2,1)))+3*compatible
+        ranked.append((score,case['id'],case))
+    if not ranked:
+        return None
+    case=max(ranked,key=lambda row:(row[0],row[1]))[2]
+    study=case['study']
+    return {'case':case['id'],'pair':study['pair'],'preview':study['preview'],
+            'first':study['first'],'transfer':study['retain'],'adapt':study['vary'],
+            'operation':study['operation']}
+
+
+def prepare(brief, spec, enabled):
+    if not enabled or not brief.get('request') or brief.get('reference_guidance')=='off':
+        return {}
+    picks={}
+    for page in brief['pages']:
+        if '_case' in page: raise ValueError('_case is a reserved computed field')
+        style=spec['roles'][page['role']]
+        pick=select(page,brief,style)
+        if pick:
+            page['_case']=pick
+            picks[str(page['number'])]=pick
+    return picks
+
+
+def emphasis(page,style):
+    if style['composition']!='ledger' or (page.get('_case') or {}).get('operation') not in ('exception','record'):
+        return set()
+    ids={item['id'] for item in page['items']}
+    selected=page.get('emphasize_items',[])
+    if not isinstance(selected,list) or any(not isinstance(k,str) or k not in ids for k in selected):
+        raise ValueError('ledger emphasize_items must refer to existing item IDs')
+    return set(selected)
+

@@ -32,7 +32,8 @@ def used_text(brief, contract):
     for page in brief["pages"]:
         titles.append(page["title"])
         leads.append(page.get("lead", ""))
-        paragraphs.append(page.get("note", ""))
+        paragraphs.extend([page.get("note", ""), page.get("footer", ""), (page.get("figure") or {}).get("caption", "")])
+        paragraphs.append(((page.get("figure") or {}).get("mark") or {}).get("label", ""))
         role = contract["roles"][page["role"]]
         if role["composition"] == "matrix":
             relation = brief.get("relationships", {}).get(str(page["number"]), {})

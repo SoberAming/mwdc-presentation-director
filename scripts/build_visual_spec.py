@@ -21,6 +21,9 @@ from pptx.parts.image import Image
 from pptx.util import Pt
 
 from presentation_seed import blank_layout, new_presentation
+import viewing_layout
+import reference_cases
+import evidence_views
 import visual_background_policy
 import visual_spec_art
 import visual_spec_structures
@@ -126,6 +129,10 @@ def validate_role(style, page, palette):
         raise ValueError('label_fraction must be below one')
     if composition == 'bars':
         palette_ref(palette, style['track'])
+        palette_ref(palette, style.get('comparison_color', 'muted'))
+        focus = page.get('emphasize_items', [])
+        if not isinstance(focus, list) or any(not isinstance(key, str) or key not in {i['id'] for i in items} for key in focus):
+            raise ValueError('emphasize_items must list item IDs on this page')
         scale = number(style['scale'], 'shared scale')
         for item in items:
             if number(item['value'], f'value for {item["id"]}') > scale:
@@ -166,6 +173,8 @@ def validate(brief, spec, auto_background=False):
     plans = []
     for index, page in enumerate(pages, 1):
         style = spec['roles'][page['role']]
+        viewing_layout.plan(brief, page, spec)
+        string(page.get('footer', brief['footer']), 'footer', allow_empty=True)
         if type(page['number']) is not int or index != page['number'] or style['composition'] not in COMPOSITIONS:
             raise ValueError(f'invalid role or page order: {index}')
         string(page['title'], 'page title')
@@ -205,8 +214,8 @@ def validate(brief, spec, auto_background=False):
 def read_assets(brief, brief_path):
     project = brief_path.resolve().parent
     result = {}
-    for page in brief['pages']:
-        name = page.get('asset')
+    names = [name for page in brief['pages'] for name in (page.get('asset'), (page.get('figure') or {}).get('src'))]
+    for name in names:
         if name is None:
             continue
         name = string(name, 'page asset')
@@ -243,7 +252,8 @@ class PagePainter:
         self.slide = slide
         self.page = content
         self.number = content['number']
-        self.footer = brief['footer']
+        self.view = viewing_layout.plan(brief, content, spec)
+        self.footer = content.get('footer', brief['footer'])
         self.spec = spec
         self.authoring_defaults = authoring_defaults
         self.guide = spec['anchors']
@@ -293,6 +303,8 @@ class PagePainter:
     def run(self, paragraph, value, size, color, family, bold, *, face_role=None):
         run = paragraph.add_run()
         run.text = value
+        if self.view and face_role == 'title':
+            run._r.get_or_add_rPr().set('spc', str(round(100*self.view['tracking_pt'])))
         font = run.font
         faces = select_faces(self.type, family, face_role)
         font.name = faces['latin']
@@ -316,7 +328,7 @@ class PagePainter:
         for index, (value, size, color, family, bold, gap) in enumerate(segments):
             paragraph = frame.paragraphs[0] if index == 0 else frame.add_paragraph()
             paragraph.alignment = align
-            paragraph.line_spacing = 1.15
+            paragraph.line_spacing = self.view['leading'] if self.view and face_role == 'title' else 1.15
             paragraph.space_before = Pt(0)
             paragraph.space_after = Pt(gap)
             if self.authoring_defaults:
@@ -542,42 +554,78 @@ class PagePainter:
             self.text(key + '-title', item['title'], self.x + 18, y + 5, start_x - self.x - 28, row_h,
                       self.type['body'], self.ink, face_role='node')
             self.shape(key + '-track', start_x, y + (row_h - 9) / 2, track_w, 9, style['track'])
-            self.shape(key + '-bar', start_x, y + (row_h - 9) / 2, track_w * value / style['scale'], 9, self.accent)
+            focus = self.page.get('emphasize_items', [])
+            bar_color = self.accent if not focus or item['id'] in focus else style.get('comparison_color', self.muted)
+            self.shape(key + '-bar', start_x, y + (row_h - 9) / 2, track_w * value / style['scale'], 9, bar_color)
             self.text(key + '-value', item['body'], start_x + track_w + 18, y + 4, 72, row_h,
-                      self.type['body'] + 1, self.accent, bold=True, face_role='number')
+                      self.type['body'] + 1, self.accent if not focus or item['id'] in focus else self.ink, bold=True, face_role='number')
 
     def ledger(self):
         a, items = self.guide, self.page['items']
         x, width = self.x, self.span
         label_w = width * self.style['label_fraction']
-        gap = 10
-        row_h = (a['body_bottom'] - a['body_top'] - gap * (len(items) - 1) - 1) / len(items)
-        for index, item in enumerate(items):
-            y = a['body_top'] + index * (row_h + gap)
+        from ledger_layout import fitted_rows, readable_ink
+        title_pt, body_pt = self.type['node'], self.type['body']
+        inset = min(15, label_w * .08, (width - label_w) * .08)
+        heights = fitted_rows(items, label_w - 2 * inset, width - label_w - 2 * inset,
+                              title_pt, body_pt, select_faces(self.type, 'title', 'node'),
+                              select_faces(self.type, 'body', 'body'))
+        gap = 7
+        y = a['body_top']
+        if sum(heights) + gap * (len(items) - 1) > a['body_bottom'] - y:
+            raise ValueError(f'page {self.number}: ledger copy needs wider columns or another page')
+        label_ink = readable_ink(self.palette, self.style['panel'])
+        body_ink = readable_ink(self.palette, 'paper')
+        focus = reference_cases.emphasis(self.page,self.style)
+        for item, height in zip(items, heights):
+            selected = item['id'] in focus
             key = 'item-' + item['id']
-            self.shape(key + '-label-band', x, y, label_w, row_h, self.style['panel'])
-            self.shape(key + '-body-band', x + label_w, y, width - label_w, row_h, 'paper', self.rule)
-            self.text(key + '-title', item['title'], x + 19, y + 21, label_w - 34, row_h - 27,
-                      self.type['node'] + 7, 'white', family='title', bold=True, face_role='node')
-            self.text(key + '-body', item['body'], x + label_w + 22, y + 26, width - label_w - 44, row_h - 30,
-                      self.type['body'] + 1, self.ink)
+            self.shape(key + '-label-band', x, y, label_w, height, self.accent if selected else self.style['panel'])
+            self.shape(key + '-body-band', x + label_w, y, width - label_w, height, 'paper', self.rule)
+            self.text(key + '-title', item['title'], x + inset, y + 7, label_w - 2*inset,
+                      height - 10, title_pt, readable_ink(self.palette,self.accent) if selected else label_ink, family='title', bold=True, face_role='node')
+            self.text(key + '-body', item['body'], x + label_w + inset, y + 7,
+                      width - label_w - 2*inset, height - 10, body_pt, body_ink)
+            y += height + gap
 
-    def render(self, asset, relation, prepared):
+    def render(self, asset, relation, prepared, figure=None):
         self.draw_background(prepared)
         composition = self.style['composition']
-        if composition == 'cover':
+        if self.view:
+            if figure and evidence_views.regions(self.page):
+                evidence_views.draw(self, figure)
+            elif figure:
+                viewing_layout.draw_figure(self, self.view, figure)
+            viewing_layout.draw_frame(self, self.view)
+            if figure or composition == 'cover':
+                if asset:
+                    x,y,width,_ = self.view['title_box']
+                    logo_w=min(45, max(1,y-8)*asset[2][0]/asset[2][1])
+                    self.asset(asset, logo_w, x+width-logo_w, 3)
+
+                return
+        elif composition == 'cover':
             self.cover(asset)
             return
-        self.shell()
+        else:
+            self.shell()
         if self.style.get('presentation') == 'timeline':
             self.timeline(relation)
+        elif (composition == 'sequence' and self.view and self.view['mode'] == 'stage'
+              and 2 <= len(self.page['items']) <= 4 and self.style.get('gutter',0)>=12):
+            viewing_layout.draw_stage_sequence(self, relation)
         elif composition in {'loop', 'sequence'}:
             self.connected(relation, is_loop=composition == 'loop')
         elif composition in visual_spec_structures.COMPOSITIONS:
             visual_spec_structures.draw_structure(self, relation)
+        elif self.view and self.view['mode'] == 'stage' and composition == 'ledger' and not reference_cases.emphasis(self.page,self.style):
+            viewing_layout.draw_stage_records(self)
+        elif self.view and composition == 'bars':
+            viewing_layout.draw_comparison(self, self.view)
         else:
             {'pairs': self.pairs, 'bars': self.bars, 'ledger': self.ledger}[composition]()
-        self.note()
+        if not self.view:
+            self.note()
         self.asset(asset, 45, self.right - 45, self.h * .048)
 
 
@@ -586,6 +634,7 @@ def build(args):
     brief, brief_hash = load(args.brief)
     spec, contract_hash = load(args.contract)
     auto_background = getattr(args, 'auto_background', False)
+    case_choices = reference_cases.prepare(brief, spec, auto_background)
     plans = validate(brief, spec, auto_background)
     font_selection = None
     if getattr(args, 'auto_fonts', False):
@@ -623,10 +672,15 @@ def build(args):
         asset = inputs.get(page.get('asset'))
         artist = PagePainter(deck.slides.add_slide(layout), brief, page, spec, helpers, plan,
                              authoring_defaults=auto_background)
-        artist.render(asset, brief.get('relationships', {}).get(str(page['number']), {}), art)
+        figure = inputs.get((page.get('figure') or {}).get('src'))
+        artist.render(asset, brief.get('relationships', {}).get(str(page['number']), {}), art, figure)
         row = {'page': page['number'], 'role': page['role'], 'applied_role': artist.style,
                'applied_background': artist.background, 'artwork': artist.art_receipt,
                'native_objects': artist.object_ids, 'edges': artist.edges}
+        if str(page['number']) in case_choices:
+            row['reference_case'] = case_choices[str(page['number'])]
+        if artist.view:
+            row['viewing_layout'] = artist.view
         if plan.record:
             row['background_policy'] = plan.record
         result.append(row)

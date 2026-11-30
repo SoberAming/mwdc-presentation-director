@@ -1,6 +1,848 @@
 {
   "schema_version": 1,
-  "library_version": "0.3.0",
-  "cases": [],
-  "rules": []
+  "library_version": "0.4.0",
+  "cases": [
+    {
+      "id": "pd-visual-example-stage",
+      "title": "越过山脊",
+      "page_count": 4,
+      "source_kind": "原创 PowerPoint 概念样稿",
+      "evidence_lineage": {
+        "editor": "pd-three-concept-decks"
+      },
+      "use_when": "现场演讲，有一句需要听众记住的提问，随后讲一个具体故事。",
+      "page_roles": [
+        "建立场景",
+        "提出问题",
+        "展开故事",
+        "展示累计结果"
+      ],
+      "transfer_exercise": "把“山径计划”换成夜班设备交接。先用经授权的现场照片或原创概念图试排一个交班故事，再用真实数据单独设计一个趋势页。",
+      "study": {
+        "pair": [
+          2,
+          3
+        ],
+        "preview": "pairs/stage.jpg",
+        "first": "停在一个问题上",
+        "reason": "让舞台把注意力交给一句问题，随后用场景照片承接故事。",
+        "retain": "短句的可朗读断行；强调色面积在提问和证据页间变化。",
+        "vary": "阅读稿需要保留回答这个问题的上下文。",
+        "terms": [
+          "现场演讲",
+          "转折",
+          "年度回顾",
+          "keynote",
+          "rhetorical"
+        ],
+        "operation": "pause"
+      }
+    },
+    {
+      "id": "pd-visual-example-paper",
+      "title": "泥与火",
+      "page_count": 4,
+      "source_kind": "原创 PowerPoint 概念样稿",
+      "evidence_lineage": {
+        "editor": "pd-three-concept-decks"
+      },
+      "use_when": "品牌画册、工艺说明或展览导览，读者需要看见材料与操作的关系。",
+      "page_roles": [
+        "辨认器物",
+        "看清手部动作",
+        "停下阅读一句话",
+        "查找器物"
+      ],
+      "transfer_exercise": "换成茶叶焙火记录。第 1 页可取干茶全貌，第 2 页选能看清翻叶动作的照片，第 4 页改放原始批次记录。重新取色与定标题长度。",
+      "study": {
+        "pair": [
+          1,
+          2
+        ],
+        "preview": "pairs/paper.jpg",
+        "first": "从全貌看手部动作",
+        "reason": "器物的轮廓建立对象身份，相邻特写把视线带到制造动作。",
+        "retain": "由完整物体转向动作局部；字面的松紧服从照片。",
+        "vary": "新素材换主角，保留动作接触点，重新确定中国字的行长。",
+        "terms": [
+          "手作",
+          "手部",
+          "工艺",
+          "材质",
+          "触感",
+          "craft",
+          "texture"
+        ],
+        "operation": "detail"
+      }
+    },
+    {
+      "id": "pd-visual-example-industry",
+      "title": "精密之环",
+      "page_count": 4,
+      "source_kind": "原创 PowerPoint 概念样稿",
+      "evidence_lineage": {
+        "editor": "pd-three-concept-decks"
+      },
+      "use_when": "产品提案或工程介绍，需要从整体识别走到局部观察，再核对规格。",
+      "page_roles": [
+        "识别整体",
+        "看清局部",
+        "核对参数",
+        "安排验证"
+      ],
+      "transfer_exercise": "换成光学镜头装调。使用项目原图挑出一个可核实的局部特征，再用项目数据重排一页规格。场景色和关键参数按新材料决定。",
+      "study": {
+        "pair": [
+          2,
+          3
+        ],
+        "preview": "pairs/industry.jpg",
+        "first": "从局部回到规格",
+        "reason": "刻槽微距先说明要看哪里，规格页将外径与单位放在一起。",
+        "retain": "局部证据与规格读数相邻。",
+        "vary": "关键单位随新产品改变，规格表需要原始数据。",
+        "terms": [
+          "刻槽",
+          "规格",
+          "参数",
+          "外径",
+          "尺寸",
+          "局部",
+          "部位",
+          "detail",
+          "specification"
+        ],
+        "operation": "detail"
+      }
+    },
+    {
+      "id": "pd-suite10-ops",
+      "title": "增长与毛利",
+      "page_count": 4,
+      "source_kind": "原创可编辑演示参考",
+      "evidence_lineage": {
+        "editor": "pd-ten-deck-series"
+      },
+      "audience_task": "沿列比较同一指标，找出需要决策的例外。",
+      "page_roles": [
+        "经营判断",
+        "渠道经营表",
+        "收入趋势",
+        "决策清单"
+      ],
+      "study": {
+        "pair": [
+          2,
+          3
+        ],
+        "preview": "pairs/ops.jpg",
+        "first": "找出一个例外",
+        "reason": "异常渠道所在行与整列数值保持对应，然后用趋势图解释变化。",
+        "retain": "同单位、同基线；只在有依据的行着色。",
+        "vary": "业务定义改变时重新确认异常与比较基准。",
+        "terms": [
+          "异常",
+          "偏差",
+          "毛利",
+          "杯测",
+          "经营",
+          "偏低",
+          "variance",
+          "margin",
+          "outlier"
+        ],
+        "operation": "exception"
+      }
+    },
+    {
+      "id": "pd-suite10-software",
+      "title": "让交接有据可查",
+      "page_count": 4,
+      "source_kind": "原创可编辑演示参考",
+      "evidence_lineage": {
+        "editor": "pd-ten-deck-series"
+      },
+      "audience_task": "先跟随一张工单，再判断试点能否购买。",
+      "page_roles": [
+        "价值主张",
+        "概念界面",
+        "试点验收",
+        "采购范围"
+      ],
+      "study": {
+        "pair": [
+          2,
+          3
+        ],
+        "preview": "pairs/software.jpg",
+        "first": "沿记录追踪再验收",
+        "reason": "沿一张工单看到交接事件，再把购买条件落到验收表。",
+        "retain": "证据旁放判断依据。",
+        "vary": "示意界面换成项目原始截图，标注跟随真实控件。",
+        "terms": [
+          "工单",
+          "界面",
+          "截图",
+          "试点",
+          "点击",
+          "按钮",
+          "interface",
+          "ticket"
+        ],
+        "operation": "callout"
+      }
+    },
+    {
+      "id": "pd-suite10-education",
+      "title": "影子去了哪里",
+      "page_count": 4,
+      "source_kind": "原创可编辑演示参考",
+      "evidence_lineage": {
+        "editor": "pd-ten-deck-series"
+      },
+      "audience_task": "先发现影长差异，再只改变一个实验条件。",
+      "page_roles": [
+        "提出问题",
+        "观察与预测",
+        "记录实验",
+        "迁移练习"
+      ],
+      "study": {
+        "pair": [
+          2,
+          3
+        ],
+        "preview": "pairs/education.jpg",
+        "first": "先观察，再比较",
+        "reason": "两次观察保留相同物体，记录表注明本次变化的条件。",
+        "retain": "控制比较尺度，让读者直接看出变化。",
+        "vary": "新实验须交代控制条件与可变项，不能用色调暗示结果。",
+        "terms": [
+          "对照",
+          "同尺度",
+          "两组",
+          "两盘",
+          "只改变",
+          "实验",
+          "预测",
+          "对比",
+          "compare",
+          "experiment"
+        ],
+        "operation": "compare"
+      }
+    },
+    {
+      "id": "pd-suite10-civic",
+      "title": "社区书房开放方案",
+      "page_count": 4,
+      "source_kind": "原创可编辑演示参考",
+      "evidence_lineage": {
+        "editor": "pd-ten-deck-series"
+      },
+      "audience_task": "对照文字找到适用对象、触发条件和时间要求。",
+      "page_roles": [
+        "方案封面",
+        "长文条款",
+        "职责与时限",
+        "运行复核"
+      ],
+      "study": {
+        "pair": [
+          2,
+          3
+        ],
+        "preview": "pairs/civic.jpg",
+        "first": "把职责和条件对应起来",
+        "reason": "原条款配执行摘记，下一页沿同一列查责任和时间。",
+        "retain": "保留完整说明，用同一起边查找条件。",
+        "vary": "重新判断哪些措辞需逐字保留，按新文案定行高。",
+        "terms": [
+          "职责",
+          "时限",
+          "责任",
+          "条款",
+          "执行细则",
+          "交接记录",
+          "policy",
+          "responsibility"
+        ],
+        "operation": "record"
+      }
+    },
+    {
+      "id": "pd-suite10-factory",
+      "title": "首件放行",
+      "page_count": 4,
+      "source_kind": "原创可编辑演示参考",
+      "evidence_lineage": {
+        "editor": "pd-ten-deck-series"
+      },
+      "audience_task": "从检验位置走到容差判定，再完成交班。",
+      "page_roles": [
+        "制造现场",
+        "测量位置",
+        "偏差判定",
+        "交班记录"
+      ],
+      "study": {
+        "pair": [
+          2,
+          3
+        ],
+        "preview": "pairs/factory.jpg",
+        "first": "先定位再判定",
+        "reason": "量爪所在位置写明测点，相邻页把实测值、阈值和处置放在同一行。",
+        "retain": "标记靠近测点；异常只强调有原始判定的对象。",
+        "vary": "新设备换用实际图和限值；示意图只用于解释操作。",
+        "terms": [
+          "测点",
+          "样件",
+          "公差",
+          "隔离",
+          "复核",
+          "交班",
+          "缺陷",
+          "检验",
+          "inspection",
+          "handover"
+        ],
+        "operation": "exception"
+      }
+    },
+    {
+      "id": "pd-suite10-beauty",
+      "title": "一抹李子色",
+      "page_count": 4,
+      "source_kind": "原创可编辑演示参考",
+      "evidence_lineage": {
+        "editor": "pd-ten-deck-series"
+      },
+      "audience_task": "先看妆容，再判断色调、步骤和服务选择。",
+      "page_roles": [
+        "造型主题",
+        "色彩与妆面",
+        "试妆服务",
+        "到店确认"
+      ],
+      "study": {
+        "pair": [
+          2,
+          3
+        ],
+        "preview": "pairs/beauty.jpg",
+        "first": "让色样解释色差",
+        "reason": "人物妆面切到原料细部与色样，让读者观察具体颜色变化。",
+        "retain": "色样必须与可见对象有对应关系。",
+        "vary": "换产品时从新照片取样，并核对照明和显示差异。",
+        "terms": [
+          "色差",
+          "色样",
+          "配色",
+          "色泽",
+          "妆面",
+          "swatch",
+          "shade"
+        ],
+        "operation": "compare"
+      }
+    },
+    {
+      "id": "pd-suite10-food",
+      "title": "一尾春鲜",
+      "page_count": 4,
+      "source_kind": "原创可编辑演示参考",
+      "evidence_lineage": {
+        "editor": "pd-ten-deck-series"
+      },
+      "audience_task": "先让食客辨认菜，再让服务人员准确复述做法。",
+      "page_roles": [
+        "季节主菜",
+        "风味与工序",
+        "餐单",
+        "桌边服务"
+      ],
+      "study": {
+        "pair": [
+          2,
+          3
+        ],
+        "preview": "pairs/food.jpg",
+        "first": "看见关键工序",
+        "reason": "先认成品，再放大决定风味的那一步。菜单页留给原料与价格。",
+        "retain": "把局部特写留给真正影响结果的动作。",
+        "vary": "取景随关键动作和材料变化。",
+        "terms": [
+          "风味",
+          "工序",
+          "餐品",
+          "食材",
+          "烘焙",
+          "烘豆",
+          "烘烤",
+          "roast",
+          "flavor"
+        ],
+        "operation": "detail"
+      }
+    },
+    {
+      "id": "pd-suite10-travel",
+      "title": "潮汐之间",
+      "page_count": 4,
+      "source_kind": "原创可编辑演示参考",
+      "evidence_lineage": {
+        "editor": "pd-ten-deck-series"
+      },
+      "audience_task": "先识别海岸地形，再按停留时段规划一日。",
+      "page_roles": [
+        "目的地印象",
+        "一日路线",
+        "步行计划",
+        "行前提醒"
+      ],
+      "study": {
+        "pair": [
+          2,
+          3
+        ],
+        "preview": "pairs/travel.jpg",
+        "first": "从方向走到行程",
+        "reason": "港湾近景带入路线和时刻，步行表单列行走与停留。",
+        "retain": "照片交代位置，时间与距离分开阅读。",
+        "vary": "地形和线路必须来自实际地点。",
+        "terms": [
+          "路线",
+          "行程",
+          "步行",
+          "地点",
+          "时刻",
+          "itinerary",
+          "route"
+        ],
+        "operation": "record"
+      }
+    },
+    {
+      "id": "pd-suite10-pet",
+      "title": "等一个家",
+      "page_count": 4,
+      "source_kind": "原创可编辑演示参考",
+      "evidence_lineage": {
+        "editor": "pd-ten-deck-series"
+      },
+      "audience_task": "从一只动物的可观察行为进入领养沟通。",
+      "page_roles": [
+        "认识动物",
+        "行为观察",
+        "适配对话",
+        "初次见面"
+      ],
+      "study": {
+        "pair": [
+          2,
+          3
+        ],
+        "preview": "pairs/pet.jpg",
+        "first": "由行为说明下一步",
+        "reason": "先看动物在闻什么，再从行为观察进入适配对话。",
+        "retain": "用真实可见的行为细节支撑提问。",
+        "vary": "照片不支持的性格推断要交给观察或访谈。",
+        "terms": [
+          "行为",
+          "观察动作",
+          "领养",
+          "照护",
+          "behavior",
+          "adoption"
+        ],
+        "operation": "detail"
+      }
+    },
+    {
+      "id": "pd-suite10-blog",
+      "title": "街角，早上七点",
+      "page_count": 4,
+      "source_kind": "原创可编辑演示参考",
+      "evidence_lineage": {
+        "editor": "pd-ten-deck-series"
+      },
+      "audience_task": "跟随一个日常小物，读完第一人称观察。",
+      "page_roles": [
+        "随笔题名",
+        "个人叙述",
+        "图像旁注",
+        "随笔收束"
+      ],
+      "study": {
+        "pair": [
+          2,
+          3
+        ],
+        "preview": "pairs/blog.jpg",
+        "first": "把旁注交给一个细节",
+        "reason": "一段街角叙述后，近景把目光落到半杯茶。",
+        "retain": "让细节图和短旁注共用一条阅读边。",
+        "vary": "新文本选择作者真正提到的细节。",
+        "terms": [
+          "随笔",
+          "旁注",
+          "第一人称",
+          "日记",
+          "essay",
+          "journal"
+        ],
+        "operation": "callout"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "pd-visual-example-stage-1",
+      "title": "按讲者的停顿切换画面",
+      "status": "observed",
+      "condition": "适合由讲者补充细节的现场。阅读稿需补足离开讲者也能理解的解释。",
+      "observations": [
+        {
+          "case_id": "pd-visual-example-stage",
+          "pages": [
+            1,
+            2,
+            3
+          ],
+          "attribution": "editor",
+          "summary": "开场用暗部承载标题。翻到第 2 页，整面橙色同时撤去照片，一句两行的问题承担停顿。第 3 页的近景才把观众带回故事。"
+        }
+      ]
+    },
+    {
+      "id": "pd-visual-example-stage-2",
+      "title": "让同一种橙色承担不同任务",
+      "status": "observed",
+      "condition": "有真实时间序列时可用。逐季累计、单位和所选重点数字要一起更新。",
+      "observations": [
+        {
+          "case_id": "pd-visual-example-stage",
+          "pages": [
+            2,
+            4
+          ],
+          "attribution": "editor",
+          "summary": "第 2 页整面橙色承担转折。第 4 页在浅底上把橙色留给四根柱子和短线，图上的 12 与左侧的重点数字呼应。"
+        }
+      ]
+    },
+    {
+      "id": "pd-visual-example-paper-1",
+      "title": "从器物全貌推进到手的动作",
+      "status": "observed",
+      "condition": "适合过程可以被观察的主题。若照片是工艺证据，使用经确认的原图，保留手与物件的接触点。",
+      "observations": [
+        {
+          "case_id": "pd-visual-example-paper",
+          "pages": [
+            1,
+            2
+          ],
+          "attribution": "editor",
+          "summary": "第 1 页把完整器物放在右半幅。第 2 页把收口时的手指和器沿放到左侧，右侧文字描述图中可看到的动作。"
+        }
+      ]
+    },
+    {
+      "id": "pd-visual-example-paper-2",
+      "title": "用材料色串起图注、章节与索引",
+      "status": "observed",
+      "condition": "品牌允许时从实物取色。换材质、品牌和设备后重新选色并检查中文字体回退。",
+      "observations": [
+        {
+          "case_id": "pd-visual-example-paper",
+          "pages": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "attribution": "editor",
+          "summary": "纸白底与陶土照片相邻。红褐色先出现在题名和图注里，第 3 页扩大到整幅，第 4 页回到浅底供查表。中宋标题贯穿图文页和转场页。"
+        }
+      ]
+    },
+    {
+      "id": "pd-visual-example-industry-1",
+      "title": "先看整体，再辨认工艺细节",
+      "status": "observed",
+      "condition": "有明确局部特征时使用。说明真实产品结构时务必换成经核实的照片或工程图。",
+      "observations": [
+        {
+          "case_id": "pd-visual-example-industry",
+          "pages": [
+            1,
+            2
+          ],
+          "attribution": "editor",
+          "summary": "封面将单个金属环放在钴蓝场景里。翻页把视距拉到刻槽，斜光使槽缘显影，右侧短文指出观众要观察的地方。"
+        }
+      ]
+    },
+    {
+      "id": "pd-visual-example-industry-2",
+      "title": "让品牌色从产品场景移到关键参数",
+      "status": "observed",
+      "condition": "关键参数需要与当前任务有关。多指标同权时按基准统一排表，避免突出任意数字。",
+      "observations": [
+        {
+          "case_id": "pd-visual-example-industry",
+          "pages": [
+            1,
+            3,
+            4
+          ],
+          "attribution": "editor",
+          "summary": "封面是蓝色场景，第 3 页转浅底，左侧蓝色 48 mm 对应右侧原生规格表的一行。第 4 页整面蓝色收束到三个验证动作。"
+        }
+      ]
+    },
+    {
+      "id": "pd-suite10-ops-reading",
+      "title": "沿列比较同一指标，找出需要决策的例外。",
+      "status": "observed",
+      "condition": "对比数字保持同一单位和小数位，例外所在行用有含义的弱底色。",
+      "observations": [
+        {
+          "case_id": "pd-suite10-ops",
+          "pages": [
+            2
+          ],
+          "attribution": "editor",
+          "summary": "七列表格把收入、完成率、毛利率放在一条阅读线上。浅杏色连续覆盖直营门店整行，便于沿行查到 −5.0 个百分点。"
+        },
+        {
+          "case_id": "pd-suite10-ops",
+          "pages": [
+            3
+          ],
+          "attribution": "editor",
+          "summary": "原生柱形图以零为基线，四根柱共用一种颜色。左侧放同一季度的金额与环比，分别回答规模和变化。"
+        }
+      ]
+    },
+    {
+      "id": "pd-suite10-software-reading",
+      "title": "先跟随一张工单，再判断试点能否购买。",
+      "status": "observed",
+      "condition": "样机页为客户真实截图预留完整比例；证据、验收标准与商业范围分别表达。",
+      "observations": [
+        {
+          "case_id": "pd-suite10-software",
+          "pages": [
+            2
+          ],
+          "attribution": "editor",
+          "summary": "界面示意占左侧大部分版心。时间、团队和状态按行对应，右侧短句引导读者找最后一次交接。"
+        },
+        {
+          "case_id": "pd-suite10-software",
+          "pages": [
+            3
+          ],
+          "attribution": "editor",
+          "summary": "三列表格把每项验收、如何采集以及通过条件排在同一行。"
+        }
+      ]
+    },
+    {
+      "id": "pd-suite10-education-reading",
+      "title": "先发现影长差异，再只改变一个实验条件。",
+      "status": "observed",
+      "condition": "一页只引入一个可观察变化，把答案放到讲者备注，留出学生作答时间。",
+      "observations": [
+        {
+          "case_id": "pd-suite10-education",
+          "pages": [
+            2
+          ],
+          "attribution": "editor",
+          "summary": "近景方块配一个问题，正文引导学生找影子尖端并判断光源。"
+        },
+        {
+          "case_id": "pd-suite10-education",
+          "pages": [
+            3
+          ],
+          "attribution": "editor",
+          "summary": "空白实验表保留预测和实测两列。活动指令在表格上方，测量口径在表格下方。"
+        }
+      ]
+    },
+    {
+      "id": "pd-suite10-civic-reading",
+      "title": "对照文字找到适用对象、触发条件和时间要求。",
+      "status": "observed",
+      "condition": "保留条款原句，按语义分段；责任和时限从经批准的同一版本逐项摘录。",
+      "observations": [
+        {
+          "case_id": "pd-suite10-civic",
+          "pages": [
+            2
+          ],
+          "attribution": "editor",
+          "summary": "左栏是两段自动换行的完整条款，右栏浅绿色摘记重复最需要执行的两个动作。"
+        },
+        {
+          "case_id": "pd-suite10-civic",
+          "pages": [
+            3
+          ],
+          "attribution": "editor",
+          "summary": "四列表把事项、牵头角色、触发时限和记录依据按行对应。"
+        }
+      ]
+    },
+    {
+      "id": "pd-suite10-factory-reading",
+      "title": "从检验位置走到容差判定，再完成交班。",
+      "status": "observed",
+      "condition": "测量位置使用真实工位图。公差、测量值与处置状态逐行对应，保留单位。",
+      "observations": [
+        {
+          "case_id": "pd-suite10-factory",
+          "pages": [
+            2
+          ],
+          "attribution": "editor",
+          "summary": "量爪局部图放在左边。右栏短标题先提示确认测点，随后给出量具编号和校准要求。"
+        },
+        {
+          "case_id": "pd-suite10-factory",
+          "pages": [
+            3
+          ],
+          "attribution": "editor",
+          "summary": "同一允许范围对应三个实测值。样件 A-02 整行上色，页下再解释超差 0.03 mm。"
+        }
+      ]
+    },
+    {
+      "id": "pd-suite10-beauty-reading",
+      "title": "先看妆容，再判断色调、步骤和服务选择。",
+      "status": "observed",
+      "condition": "用妆面局部和真实试色相互印证；屏幕色只用作沟通参考。",
+      "observations": [
+        {
+          "case_id": "pd-suite10-beauty",
+          "pages": [
+            2
+          ],
+          "attribution": "editor",
+          "summary": "妆品静物与三个可编辑色块同页。色样按从浅到深排列，各自有名称。"
+        },
+        {
+          "case_id": "pd-suite10-beauty",
+          "pages": [
+            3
+          ],
+          "attribution": "editor",
+          "summary": "每行并列服务、时长和可得到的内容，便于顾客横向核对。"
+        }
+      ]
+    },
+    {
+      "id": "pd-suite10-food-reading",
+      "title": "先让食客辨认菜，再让服务人员准确复述做法。",
+      "status": "observed",
+      "condition": "主菜摄影表现质地，后厨工序只展示影响口味的关键动作；价格、单位与过敏原用可改文字。",
+      "observations": [
+        {
+          "case_id": "pd-suite10-food",
+          "pages": [
+            2
+          ],
+          "attribution": "editor",
+          "summary": "葱丝照片只展示文案所讲的一步。文字使用纸白色大留白，照片独立成幅。"
+        },
+        {
+          "case_id": "pd-suite10-food",
+          "pages": [
+            3
+          ],
+          "attribution": "editor",
+          "summary": "菜单按菜名、原料和价格单位排列，价格对近邻齐列，细线区分菜品。"
+        }
+      ]
+    },
+    {
+      "id": "pd-suite10-travel-reading",
+      "title": "先识别海岸地形，再按停留时段规划一日。",
+      "status": "observed",
+      "condition": "景观用全景，抵达细节用近景；时刻、接驳与天气需按真实目的地更新。",
+      "observations": [
+        {
+          "case_id": "pd-suite10-travel",
+          "pages": [
+            2
+          ],
+          "attribution": "editor",
+          "summary": "木船与旧街照片交代抵达后的样子，右栏按时刻列三站，支持独立阅读。"
+        },
+        {
+          "case_id": "pd-suite10-travel",
+          "pages": [
+            3
+          ],
+          "attribution": "editor",
+          "summary": "里程、步行分钟与停留活动各列分开，底部汇总步行总时长并注明另计停留。"
+        }
+      ]
+    },
+    {
+      "id": "pd-suite10-pet-reading",
+      "title": "从一只动物的可观察行为进入领养沟通。",
+      "status": "observed",
+      "condition": "让眼睛处于稳定的视觉重心；将行为描述与家庭选择并列，保留个体差异。",
+      "observations": [
+        {
+          "case_id": "pd-suite10-pet",
+          "pages": [
+            2
+          ],
+          "attribution": "editor",
+          "summary": "闻毯子的行为照片配一则单次观察。右下角说明记录范围。"
+        },
+        {
+          "case_id": "pd-suite10-pet",
+          "pages": [
+            3
+          ],
+          "attribution": "editor",
+          "summary": "居住环境、日常安排与同住成员各自对应一个开放问题，便于双方交谈。"
+        }
+      ]
+    },
+    {
+      "id": "pd-suite10-blog-reading",
+      "title": "跟随一个日常小物，读完第一人称观察。",
+      "status": "observed",
+      "condition": "一张环境照片交代位置，一张近景对应具体句子，结尾给原文留出停顿。",
+      "observations": [
+        {
+          "case_id": "pd-suite10-blog",
+          "pages": [
+            2
+          ],
+          "attribution": "editor",
+          "summary": "时间单独占左栏，右栏保留两段可替换的连续散文，空白分开两次观察。"
+        },
+        {
+          "case_id": "pd-suite10-blog",
+          "pages": [
+            3
+          ],
+          "attribution": "editor",
+          "summary": "环境叙述转到一杯茶的特写，深色底上的旁注只写观众在画面中能找到的细节。"
+        }
+      ]
+    }
+  ]
 }

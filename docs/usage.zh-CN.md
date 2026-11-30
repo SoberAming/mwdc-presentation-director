@@ -1,10 +1,10 @@
-# PPT视觉总监 V2.1.8 版本与使用指南
+# PPT视觉总监 V2.2.0 版本与使用指南
 
 适用于新建、改版和审查可编辑的 PowerPoint 演示文稿。
 
 - **Codex 日常用 GPT-6.2 Sol。** 涉及品牌手册、大量素材、复杂结构图或正式对外交付，优先 GPT-6.2 Astra。
-- **WorkBuddy 优先用 Hy4。** 现有可编辑 PPTX 实测对应 V2.1.7。V2.1.8 在 Codex 已通过 PowerPoint 实机渲染，WorkBuddy 的新版独立跑稿仍待验证。
-- **公开最新版是 V2.1.8 完整版。** WorkBuddy 适用对应的独立轻量包。[V2.1.8 发布页](https://github.com/SoberAming/presentation-director/releases/tag/v2.1.8) · [完整版 ZIP](https://github.com/SoberAming/presentation-director/releases/download/v2.1.8/mwdc-presentation-director-v2.1.8-full.zip)
+- **WorkBuddy 优先用已实测过的模型。** Hy4 的普通提示词成稿记录来自 V2.1.7。V2.2.0 新会话在登录环节停止，自动调用仍待复验。
+- **公开完整版为 V2.2.0。** [发布说明](https://github.com/SoberAming/presentation-director/releases/tag/v2.2.0) · [完整版 ZIP](https://github.com/SoberAming/presentation-director/releases/download/v2.2.0/mwdc-presentation-director-v2.2.0-full.zip)
 
 ## 各版本主要更新
 
@@ -23,6 +23,8 @@
 | V2.1.6 | 对应 V2.1.5 RC2 的 WorkBuddy 轻量包发布号 | 这是当时的 WorkBuddy 包版本，完整版基线仍为 V2.1.5 RC2 |
 | V2.1.7 | 原创化整理完整版代码、母版、公开示例与素材，重建公开仓库。另交付独立 WorkBuddy 包 | 公开完整版提供代码和设计资源，WorkBuddy 版有普通提示词跑稿记录。[V2.1.7 发布页](https://github.com/SoberAming/presentation-director/releases/tag/v2.1.7) |
 | V2.1.8 | 自动触发本地背景构建，按主题、页面用途和阅读区选择背景。材质生成失败时回退到原生渐变。按标题、正文、数字等字位选字体，检查实际可用字体与 PPTX 写入结果 | 有执行工具时，即使模型没有生图能力，普通页也能使用主题相关的光场、渐变或低干扰材质。内容密集时可选择更干净的底。字体跟内容和场合走。[V2.1.8 发布页](https://github.com/SoberAming/presentation-director/releases/tag/v2.1.8) |
+| V2.1.9 RC1 / RC2 | 按页诊断旧稿，为影响决策或容易误读的页面分配试排，区分现场讲述和会后阅读 | 标题、图位、行高和证据顺序可以随用途变化 |
+| V2.2.0 | 把 13 组原创相邻内页接入默认构建，支持局部放大、同尺度比较、就近标注和重点记录 | 在[三个前后对照](../references/brand-visual-learning/tradeoffs.md)中查看相同材料怎样回应不同阅读任务 |
 
 V2.1.8 的两个 Codex 样例经过 Microsoft PowerPoint 导出检查。两套稿分别选了华文中宋和等线粗体作标题，正文用等线，工业样例的部分数字用 Consolas，体现按主题和字位选字体。WorkBuddy 已实测的 V2.1.7 普通提示词产生了 7 页 PPTX，包含 6 个原生连接线。V2.1.8 在 WorkBuddy 中用其他模型自动调用的效果仍待验证。
 
@@ -32,7 +34,7 @@ V2.1.8 的两个 Codex 样例经过 Microsoft PowerPoint 导出检查。两套�
 | --- | --- | --- |
 | Codex 日常 | **GPT-6.2 Sol**，有推理档位时可先用中档 | 单份资料转 PPT、普通内页优化、6–12 页业务或培训稿 |
 | Codex 复杂稿 | **GPT-6.2 Astra** | 多份手册抽取、品牌体系、复杂图解、长稿统一、需要多轮对照的正式稿 |
-| WorkBuddy 首选 | **Hy4**，官方文档列出 Hy4 preview | 目前本项目有 V2.1.7 跑稿证据。更新到 V2.1.8 后，优先用同模型以减少验证变量 |
+| WorkBuddy 首选 | **Hy4**，官方文档列出 Hy4 preview | 目前本项目有 V2.1.7 跑稿证据。验证 V2.2.0 时可沿用相同模型和普通提示词，便于核对自动调用 |
 | WorkBuddy 备选 | **GLM-5.3** 或 **DeepSeek-V4-Pro** | 前者可试多参考图和长材料，后者可试偏文字的长文档和结构梳理。这两个是试用建议，尚无本 Skill 的 WorkBuddy 成稿实测 |
 
 模型决定理解资料、设计取舍和调用工具的稳定性。最终能否生成原生可编辑对象，还取决于宿主能否读取 Skill、运行构建器、使用素材和写出 PPTX。生图能力缺失时，可通过本地背景构建和 PowerPoint 原生图形补位。要生成指定场景照片，再使用用户原图或可用的生图工具。

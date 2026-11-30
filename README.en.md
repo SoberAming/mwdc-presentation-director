@@ -4,6 +4,20 @@
 
 An agent skill for creating, redesigning, and reviewing editable PowerPoint presentations. It starts with what the audience needs to understand, compare, or decide, then turns the source material into slide plans, layouts, and checks on the finished deck. Use it for company introductions, business proposals, training, launch presentations, and existing decks.
 
+## V2.2.0 full edition
+
+The default build draws on 13 original pairs of consecutive slides. When readers need to inspect a detail, mark it in the source image and show a close-up. When comparing two regions from the same image, match their scale. When a record needs action, highlight it and keep the reason on the same line. See [three PowerPoint comparisons](references/brand-visual-learning/tradeoffs.md) and the [case selection guide](references/brand-visual-learning/case-use.md).
+
+Both five-slide versions were exported from Microsoft PowerPoint. Sample text and picture edits survived reopening. Automatic selection in a fresh WorkBuddy session still requires a signed-in test for V2.2.0.
+
+## V2.1.9-rc.2 candidate
+
+The default build path reads viewing intent, places editable focal photographs and adjusts title geometry, framing and comparison emphasis. A package dependency check identifies slides affected by local edits. [Usage and verification](references/viewing-layout.md)
+
+## V2.1.9-rc.1 candidate
+
+Review an existing deck in display order, allocate trials by decision and misreading risk, fit record rows to the copy, and highlight selected data items. Measure reference slides and transfer approved type, colors and margins to a new editable slide. [Reference workflow (Chinese)](references/reference-reconstruction.md)
+
 ## Capabilities
 
 - Turn a document, outline, or existing PPTX into a slide-by-slide plan with a clear visual hierarchy.
@@ -41,7 +55,7 @@ An original store-opening checklist used a 5 × 3 native table to combine short 
 
 ## Install and use
 
-[Download the V2.1.8 full edition](https://github.com/SoberAming/presentation-director/releases/download/v2.1.8/mwdc-presentation-director-v2.1.8-full.zip)
+[Download the V2.2.0 full edition](https://github.com/SoberAming/presentation-director/releases/download/v2.2.0/mwdc-presentation-director-v2.2.0-full.zip)
 
 **Codex.** Extract the full ZIP and place the entire `mwdc-presentation-director` folder in your project’s `.agents/skills/` directory or your user-level `~/.agents/skills/` directory. The folder should contain `SKILL.md` directly. In the Codex CLI or IDE extension, select it in the skill picker or mention `$mwdc-presentation-director` in a prompt. Restart Codex if the skill does not appear after installation. [Codex skill discovery](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
 

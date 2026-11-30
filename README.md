@@ -4,6 +4,20 @@
 
 一套用于制作、改版和审阅可编辑 PowerPoint 的 Agent Skill。它从观众需要理解、比较或决定的事出发，把原始材料转成逐页分镜、版式和成稿验收。适用于企业介绍、商务提案、教学课件、发布会及现有演示稿。
 
+## V2.2.0 完整版
+
+默认构建会参考 13 组原创相邻内页，根据观众在本页要完成的判断安排图文。要辨认细节，就在原图定位并放大同一处。要判断差异，就让同一原图的两个裁切保持相同尺度。要找待处理项，就突出对应记录，并把原因留在同行。查看[三组 PowerPoint 内页对照](references/brand-visual-learning/tradeoffs.md)和[案例调用方法](references/brand-visual-learning/case-use.md)。
+
+五页前后稿已用 Microsoft PowerPoint 导出，抽查的文字与图片修改在重新打开后保留。WorkBuddy V2.2.0 的新会话自动调用仍待登录后复验。
+
+## V2.1.9-rc.2 候选版
+
+默认构建器读取现场演讲或会后阅读要求，安排可裁切主图、可选页框、标题和比较页的强调面积。支持按成稿依赖定位局部修改影响的页面。[操作与验收](references/viewing-layout.md)
+
+## V2.1.9-rc.1 候选版
+
+整份改稿可按[逐页诊断与关键段](references/revision-decisions.md)冻结范围和试排预算。记录页按内容量确定行高，条形比较可按对象强调。用[参考稿拆解](references/reference-reconstruction.md)测量字体、颜色和边距，再在新内容上验证。
+
 ## 能做什么
 
 - 从文档、提纲或原有 PPTX 整理内容，把阅读焦点与视觉层级落实到每一页。
@@ -41,7 +55,7 @@
 
 ## 安装与使用
 
-[下载 V2.1.8 完整版](https://github.com/SoberAming/presentation-director/releases/download/v2.1.8/mwdc-presentation-director-v2.1.8-full.zip)
+[下载 V2.2.0 完整版](https://github.com/SoberAming/presentation-director/releases/download/v2.2.0/mwdc-presentation-director-v2.2.0-full.zip)
 
 **Codex 本地使用。** 解压完整版，将整个 `mwdc-presentation-director` 文件夹放入项目的 `.agents/skills/`，或用户目录下的 `~/.agents/skills/`。确认文件夹内直接包含 `SKILL.md`。之后在 Codex CLI 或 IDE 扩展中用 `/skills` 选择技能，或在请求中输入 `$mwdc-presentation-director`。安装后若没有出现在列表中，可重启 Codex。[Codex 技能安装与发现](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
 

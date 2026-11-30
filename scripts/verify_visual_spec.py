@@ -11,6 +11,8 @@ from zipfile import BadZipFile, ZipFile
 from inspect_pptx import inventory
 from native_links import shape_map
 from pptx_audit import NS, audit, check_report_path, parse, pos, write_report
+import viewing_layout
+import reference_cases
 import visual_background_policy
 import visual_spec_art
 import visual_spec_structures
@@ -31,8 +33,7 @@ def normalize(value):
 
 def asset_paths(folder, pages):
     result = {}
-    for page in pages:
-        asset = page.get('asset')
+    for asset in (name for page in pages for name in (page.get('asset'), (page.get('figure') or {}).get('src'))):
         if not asset:
             continue
         resolved = (folder / asset).resolve()
@@ -68,7 +69,7 @@ def matches_faces(runs, faces, size=None):
         for run in runs)
 
 
-def verify_title(objects, style, spec, faults):
+def verify_title(objects, style, spec, faults, view=None):
     title = objects.get('page-title', [])
     if len(title) != 1:
         faults.append('page-title is missing or ambiguous')
@@ -77,12 +78,12 @@ def verify_title(objects, style, spec, faults):
     coordinates = pos(node)
     cover = style['composition'] == 'cover'
     y = spec['canvas_pt'][1] * .220 if cover else spec['anchors']['title']
-    desired = (spec['anchors']['left'], y)
+    desired = view['title_box'] if view else (spec['anchors']['left'], y)
     if coordinates is None or any(abs(actual * 72 - expected) > .05
-                                  for actual, expected in zip(coordinates[0][:2], desired)):
+                                  for actual, expected in zip(coordinates[0], desired)):
         faults.append('title anchor differs from contract')
     style_name = 'cover' if cover else 'title'
-    expected_size = round(spec['typography'][style_name] * 100)
+    expected_size = round((view['title_size'] if view else spec['typography'][style_name]) * 100)
     fonts = node.findall('p:txBody/a:p/a:r/a:rPr', NS)
     if not matches_faces(fonts, select_faces(spec['typography'], 'title'), expected_size):
         faults.append('title type or point size differs from contract')
@@ -194,7 +195,15 @@ def verify_page(archive, slide, source, recorded, spec, relationships, hashes, b
         faults.append('deck contains hidden objects')
     if root.get('show') in {'false', '0'}:
         faults.append('slide is hidden')
-    verify_title(nodes, style, spec, faults)
+    view = viewing_layout.plan(source, source, spec)
+    if source.get('_case') != recorded.get('reference_case'):
+        faults.append('reference case differs from the reading task and evidence')
+    if recorded.get('viewing_layout') != view:
+        faults.append('viewing layout receipt differs from the intended reading task')
+    verify_title(nodes, style, spec, faults, view)
+    if view:
+        from viewing_readback import check
+        faults.extend(check(view, source, style, nodes, spec, brief_path))
     verify_body_faces(nodes, source, style, spec['typography'], relationships, faults)
     copy = {shape['name']: normalize(shape['text']) for shape in slide['shapes']}
     for field in ('title', 'lead', 'note', 'footer'):
@@ -214,7 +223,9 @@ def verify_page(archive, slide, source, recorded, spec, relationships, hashes, b
         faults.extend(matrix_placement(nodes, relationships))
     pictures = [shape.get('media_part') for shape in slide['shapes'] if shape['type'] == 'pic']
     realized_assets = [sha256(archive.read(part)).hexdigest() if part else None for part in pictures]
-    expected_assets = ([artwork_sha] if artwork_sha else []) + ([hashes[source['asset']]] if source.get('asset') else [])
+    expected_assets = [value for value in (artwork_sha, hashes.get((source.get('figure') or {}).get('src')), hashes.get(source.get('asset'))) if value]
+    if (source.get('figure') or {}).get('regions'):
+        expected_assets.insert(1 if artwork_sha else 0,hashes[source['figure']['src']])
     if realized_assets != expected_assets:
         faults.append('embedded original differs from the asset specified for this page')
     edges = recorded['edges']
@@ -237,6 +248,7 @@ def verify_page(archive, slide, source, recorded, spec, relationships, hashes, b
 
 def verify(args, brief, paths):
     spec, receipt = load(args.contract), load(args.receipt)
+    reference_cases.prepare(brief, spec, getattr(args, 'auto_background',False))
     validate_faces(spec['typography'])
     if receipt.get('font_selection') is not None:
         from plan_visual_fonts import fonts_from_receipt
@@ -271,7 +283,7 @@ def verify(args, brief, paths):
         errors.append('page counts differ between document, brief and receipt')
     with ZipFile(args.deck) as archive:
         for source, slide, recorded in zip(brief['pages'], deck['slides'], receipt['pages']):
-            source = dict(source, footer=brief['footer'])
+            source = dict(source, footer=source.get('footer',brief['footer']), viewing_task=viewing_layout.intent(brief))
             plan = visual_background_policy.resolve(brief, spec, source, auto_background)
             row, page_edges = verify_page(archive, slide, source, recorded, spec,
                                           relation.get(str(source['number']), {}), hashes, args.brief, plan)

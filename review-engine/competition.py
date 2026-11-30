@@ -22,6 +22,22 @@ def inside(root,path):
     if not p.is_relative_to(root.resolve()) or not p.is_file():raise ValueError('missing or unsafe artifact: '+path)
     return p
 
+def trial_rank(slide, role, priority):
+    rank = ROLES.get(role, 0)
+    reason = 'Page role'
+    need = slide.get('review_need')
+    if need is not None:
+        if not isinstance(need, dict) or not isinstance(need.get('reason'), str) or not need['reason'].strip():
+            raise ValueError('review_need requires a concrete reason')
+        levels = [need.get(key, 0) for key in ('decision', 'misread', 'evidence')]
+        if any(type(v) is not int or not 0 <= v <= 2 for v in levels):
+            raise ValueError('review_need levels must be integers between zero and two')
+        rank = min(185, 40 * sum(levels)) + rank / 10
+        reason = need['reason']
+    override = {'critical': 200, 'routine': -200, 'locked': -200}
+    return rank + override.get(priority, 0), reason
+
+
 def schedule(story,profile='standard',extra_budget=None):
     if profile not in PROFILES:raise ValueError('unknown profile')
     extra,limit,rounds=PROFILES[profile];extra=extra if extra_budget is None else extra_budget
@@ -32,7 +48,8 @@ def schedule(story,profile='standard',extra_budget=None):
         if priority not in ('auto','critical','routine','locked'):raise ValueError('invalid design_priority')
         # Explicit layout locked: compare alternate arrangement within the same skeleton only, or keep one.
         candidates=[{'id':p['id']+'-A','layout':p['layout'],'direction':'baseline','plan':p}]
-        tasks.append({'slide_id':p['id'],'page':p['page'],'role':p['role'],'priority':priority,'rank':ROLES.get(p['role'],0)+(200 if priority=='critical' else -200 if priority in ('routine','locked') else 0),'candidates':candidates,'source_digest':canon(original)})
+        rank, reason = trial_rank(original, p['role'], priority)
+        tasks.append({'slide_id':p['id'],'page':p['page'],'role':p['role'],'priority':priority,'rank':rank,'reason':reason,'candidates':candidates,'source_digest':canon(original)})
     for t in sorted(tasks,key=lambda v:(-v['rank'],v['page'])):
         if remaining==0 or limit==1 or t['priority'] in ('routine','locked') or (t['rank']<70 and t['priority']!='critical'):continue
         s=byid[t['slide_id']];p=t['candidates'][0]['plan'];options=[]

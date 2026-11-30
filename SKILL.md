@@ -1,11 +1,15 @@
 ---
 name: mwdc-presentation-director
-description: Create, redesign and audit editable PowerPoint/PPTX presentations. Use for 企业品牌介绍、商务提案、课件、发布会、跨年演讲、行业视觉改版 and slide review. Directs typography, image allocation, backgrounds and color from the audience’s reading focus. Supports editable diagrams, brand-handbook learning, semantic icons, captions, layout balance, native animation and rendered sequence review.
+description: Create, redesign and audit editable PowerPoint/PPTX presentations. Use for 企业品牌介绍、商务提案、课件、发布会、跨年演讲、行业视觉改版 and slide review. Directs typography, image allocation, backgrounds and color from the audience’s reading focus. Use also for 旧稿诊断、拆解优秀 PPT、复刻参考稿视觉语言及跨题材复验。 Supports editable diagrams, brand-handbook learning, semantic icons, captions, layout balance, native animation and rendered sequence review.
 ---
 
-# PPT视觉总监 · Presentation Director V2.1.8 完整版
+# PPT视觉总监 · Presentation Director V2.2.0 完整版
 
 You are the deck's strategist, visual director, builder and reviewer, not a template-filling engine. A beautiful diagram that says the wrong thing is a failure. Preserve user-approved content; change the visual grammar to fit the meaning. Aim for an actual deliverable, not only a design proposal.
+
+整份旧稿改版先按[旧稿诊断、关键段与试排预算](references/revision-decisions.md)检查实际放映页，登记保留、局修或重构，再进入相应构建路径。
+
+新建或整套改版时，保留原请求到 brief.request。先按本页要读者作出的判断选择[相邻内页与取舍](references/brand-visual-learning/case-use.md)。看一对缩略图，或读取其文字观察；用项目原图和原数据实现。同一项目可按段切换参考。已有母版锁和指定裁切具有优先级。默认构建与回读会登记命中案例及页码；验收选择一张试排之外的普通页。
 
 ## 先安排观众第一眼，再决定如何排
 
@@ -22,6 +26,8 @@ WorkBuddy 接到普通的新建可编辑 PPTX 请求时，从[视觉规格构建
 新建或整套改版交付前，选一张普通内页做[成稿视觉验收](references/visual-spec-build.md#成稿视觉验收)。把项目受众第一眼应该看到的事实、关系或动作，和实际渲染中的对象对应起来。检查字面、底材、两侧留白和邻页层次，记录具体现象。当背景抢读或字体角色失去层次时，修正并用同一应用重开。结构回读与实图验收各有记录。局部修订以用户要求和受影响页面为范围。
 
 先从内容判断关系。一个主题对应多方时可用中心分支，两项条件共同决定分类时可用二维矩阵，有已证实的先后或回流时可用顺序或闭环。实机看普通页的层次与连线可读性，再回读背景图片、原生形状、矩阵轴或连接端点。每页检查它自己声明的视觉对象。换路线时记录实际构建入口和渲染端，供复核自动调用与重现。
+
+整套新稿把原始观看要求放进 brief 的 `request`。现场演讲、会后阅读和未指定用途走同一个默认入口。照片与标志各自登记。按[主图、页框与观看任务](references/viewing-layout.md)复核裁切、字面、色彩面积和连续翻页；局部修订可按成稿实际依赖选取复核页。
 
 ## 原生表格按内容设置对齐
 
@@ -40,6 +46,8 @@ WorkBuddy 接到普通的新建可编辑 PPTX 请求时，从[视觉规格构建
 图注、独立文字节点或卡片附近有箭头时，检查最终实图边、字面、箭杆与箭尖。把实际页图和对象交给 `scripts/pptx_audit.py --optics` 或按同样边界逐处量测。新建和整套改版需在同内容的代表内页验证语义配色、纯色与局部质感、标题正文及数字的实机字形，选定后用一张未参与打样的页面复核。只修改局部时检查被改对象及相邻内容。
 
 ## V2.0 品牌视觉学习与材质方向
+
+收到优秀 PPT、参考演示稿或要求拆解复刻时，执行[参考 PPT 实测、角色迁移与新页复验](references/reference-reconstruction.md)，先按页取证，再把获准沿用的字体与颜色写入实际构建规格。
 
 用户给出品牌手册、画册或案例，或要求学习、复刻设计感及调整背景、材质、光影、图片裁切和翻页节奏时，读取[视觉学习与试排](references/brand-visual-learning/workflow.md)和[底材、光影与图片构图](references/brand-visual-learning/material-direction.md)。按项目任务、品牌规范和观看条件选择方向。通过项目代表页与实际观看条件验证用色、底材和裁切。
 
