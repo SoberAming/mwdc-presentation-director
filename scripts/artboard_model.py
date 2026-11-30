@@ -57,7 +57,7 @@ def style(doc, b):
     return s
 
 
-def load(path):
+def load(path, planning=False):
     path = Path(path).resolve()
     d = json.loads(path.read_text(encoding="utf-8-sig"))
     demand(d.get("format") == "editable-artboards/1", "Unknown artboard format")
@@ -77,6 +77,7 @@ def load(path):
         kinds = {b["id"]: b["kind"] for b in p["blocks"]}
         for b in p["blocks"]:
             k = b["kind"]
+            demand(not any(key.startswith("_") for key in b), "Reserved internal object field")
             demand(k in KINDS, f"Unsupported editable object {k}")
             s = style(d, b)
             if k in ("node", "text"):
@@ -140,14 +141,14 @@ def load(path):
                 and e.get("path", "straight") in ("straight", "elbow"),
                 "Invalid edge route",
             )
-        for key, areas in p["layouts"].items():
+        for key, areas in p.get("layouts", {}).items():
             demand(ID.fullmatch(key) and set(areas) == ids, f"{p['id']}/{key}: missing or surplus object")
             for x, y, bw, bh in areas.values():
                 demand(
                     min(x, y) >= 0 and min(bw, bh) > 0 and x + bw <= w + 0.001 and y + bh <= h + 0.001,
                     f"Out of bounds on {p['id']}/{key}",
                 )
-        demand(p["layouts"], "Page needs a layout")
+        demand(planning or p.get("layouts"), "Page needs a layout")
     return d
 
 

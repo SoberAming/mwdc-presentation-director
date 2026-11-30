@@ -21,19 +21,26 @@ def select(page, brief, style):
     detail = ' '.join(i['title']+' '+i['body'] for i in page['items']).casefold()
     request = str(brief.get('request', '')).casefold()
     fig = page.get('figure') or {}
+    has_photo = bool(fig.get('src'))
+    available = {'detail':has_photo, 'callout':has_photo,
+                 'compare':has_photo and len(fig.get('regions') or []) == 2,
+                 'record':style['composition']=='ledger', 'exception':style['composition'] in ('ledger','bars'),
+                 'pause':style['composition']=='cover'}
+    return rank((focus, heading, detail, request), available)
+
+
+def rank(fields, available):
     ranked = []
     for case in cases():
         study = case['study']
+        if not available.get(study['operation']):
+            continue
         terms = study['terms']
-        scores = [sum(term in field for term in terms) for field in (focus,heading,detail,request)]
+        scores = [sum(term.casefold() in field for term in terms) for field in fields]
         # Require local evidence. A deck-wide theme alone cannot select every page.
         if not any(scores[:3]):
             continue
-        action = study['operation']
-        compatible = {'detail':bool(fig),'callout':bool(fig),'compare':bool(fig.get('regions')),
-                      'record':style['composition']=='ledger','exception':style['composition'] in ('ledger','bars'),
-                      'pause':style['composition']=='cover'}[action]
-        score=sum(a*b for a,b in zip(scores,(7,4,2,1)))+3*compatible
+        score=sum(a*b for a,b in zip(scores,(7,4,2,1)))
         ranked.append((score,case['id'],case))
     if not ranked:
         return None

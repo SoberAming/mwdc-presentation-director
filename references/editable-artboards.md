@@ -16,6 +16,12 @@
 
 ## 执行
 
+在绘制布局前，先写每页的 reading_task 和真实 blocks。运行 `python scripts/run_visual_spec.py plan-cases --artboards content.json --out plan`。这一步可以省略 layouts；reference-plan.json 会给出入选案例、相邻页码、可迁移的规则和目标对象。trial 和 build 自动重算，区分 applied（留有具体变化）、guidance（仅供选型）、no-match 和 disabled。源码材料或已选页的试排规则改变后，重新取得收据。
+
+- 同一张原图用于两个对照图窗时，比较类案例可把图窗调到相同尺寸。细节页可在 photo.subject_point 写入从原图观察到的横纵位置（各为 0–1）；仅在实际发生裁切时调整取景。明确指定的 focus 优先。标为 caption_for 的图下说明可与其照片共用起边。
+- 表格中的 evidence_row 须来自原始判定，0 为表头。符合异常记录任务时可强调该行；长说明列可以顶对齐。页面 frame_locked 或 reference_guidance 为 off 时沿用作者规格。收据 changes 的每项列出对象、属性、原值和结果，涉及图窗时还列出构图名。
+- trial 检查浏览器中字行的实际交叠。build 和 verify 在原生 PPTX 的前景文字对象上复查，原生字面位置由字体和对齐方式估算。明确需要叠印时，在页内 intentional_overlaps 列出对象对，例如 `[{"objects":["shadow","title"],"layout":"poster","reason":"同文异色叠印"}]`。白边相交、原图上的独立图注和无字背景本身不构成叠字。此检查不能取代目标 PowerPoint 的实际放映。
+
 入口为 scripts/run_visual_spec.py。Python 3.10+、python-pptx、lxml、Pillow 构建原生对象；浏览器试排还需 Python Playwright 与可启动的 Chromium、Edge 或 Chrome。纯原生任务沿用现有入口与依赖。下面使用包内可以直接运行的原创小样，输出目录必须是新目录。
 
 ~~~sh

@@ -52,6 +52,10 @@ flowchart TD
 
 The seven-column operations table went through this loop. Adding one row made it overlap the totals underneath. After adjusting the column widths and reserving space below the table, we added the row again, saved and reopened the deck. About 36 points remained between the table and the totals. The same edit makes a practical test for the next table expected to grow. [Release validation notes](https://github.com/SoberAming/presentation-director/releases/tag/v2.3.0-rc.1)
 
+## V2.3.0-rc.2 full candidate
+
+An inventory of actual page objects filters the reference library before cases are ranked by the reading task. Receipts identify the reference pages, transferred rule and changed objects. Browser trials and native PPTX readback check foreground text collisions, with pair-specific exceptions for intentional overlays. [Planning, overlaps and verification](references/editable-artboards.md)
+
 ## V2.3.0-rc.1 full candidate
 
 [GitHub pre-release and validation notes](https://github.com/SoberAming/presentation-director/releases/tag/v2.3.0-rc.1)

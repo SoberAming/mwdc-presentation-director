@@ -1,6 +1,7 @@
 """Compile measured objects to PowerPoint, preserving data and attachment points."""
 
 from PIL import Image
+from artboard_cases import focus_for
 from math import isclose
 from io import BytesIO
 from pptx import Presentation
@@ -185,7 +186,9 @@ def draw(slide, b, s, coords):
         sh = slide.shapes.add_picture(str(b["_path"]), *region)
         with Image.open(b["_path"]) as im:
             sh.crop_left, sh.crop_top, sh.crop_right, sh.crop_bottom = crop(
-                im.width / im.height, coords[2] / coords[3], b.get("focus", [0.5, 0.5])
+                im.width / im.height,
+                coords[2] / coords[3],
+                focus_for(b, im.width / im.height, coords[2] / coords[3]),
             )
         sh._element.xpath(".//p:cNvPr")[0].set("descr", b.get("alt", ""))
         return sh
@@ -276,6 +279,14 @@ def audit(doc, layouts, path):
             set(shapes) == {i["id"] for i in p["blocks"] + p.get("edges", [])},
             f"{p['id']}: shape identities",
         )
+        from artboard_model import layout_name
+        from artboard_overlap import check
+
+        native_boxes = {
+            k: [v / u(1) for v in (shapes[k].left, shapes[k].top, shapes[k].width, shapes[k].height)]
+            for k in areas
+        }
+        check(doc, p, layout_name(p), native_boxes)
         for b in p["blocks"]:
             sh = shapes[b["id"]]
             tag = p["id"] + "/" + b["id"]
@@ -284,11 +295,17 @@ def audit(doc, layouts, path):
             demand(all(abs(a - u(v)) <= u(1.5) for a, v in zip(actual, areas[b["id"]])), tag + ": bounds")
             if kind in ("node", "text"):
                 demand(sh.text == b["text"], tag + ": editable text")
+                expected_anchor = {
+                    "top": MSO_ANCHOR.TOP,
+                    "middle": MSO_ANCHOR.MIDDLE,
+                    "bottom": MSO_ANCHOR.BOTTOM,
+                }[style(doc, b)["valign"]]
+                demand(sh.text_frame.vertical_anchor == expected_anchor, tag + ": native text anchor")
             if kind == "photo":
                 demand(sh.image.blob == b["_path"].read_bytes(), tag + ": photo bytes")
                 iw, ih = sh.image.size
                 w, h = areas[b["id"]][2:]
-                desired = crop(iw / ih, w / h, b.get("focus", [0.5, 0.5]))
+                desired = crop(iw / ih, w / h, focus_for(b, iw / ih, w / h))
                 demand(
                     all(
                         abs(x - y) < 0.00002
@@ -307,6 +324,23 @@ def audit(doc, layouts, path):
                     == [[str(v) for v in row] for row in b["rows"]],
                     tag + ": native cells",
                 )
+                for row in b.get("highlight_rows", []):
+                    ink = style(doc, b).get("stripe", "E8EFEB").upper()
+                    demand(
+                        all(
+                            str(sh.table.cell(row, j).fill.fore_color.rgb) == ink
+                            for j in range(len(b["widths"]))
+                        ),
+                        tag + ": native highlighted row",
+                    )
+                for j in b.get("prose_columns", []):
+                    demand(
+                        all(
+                            sh.table.cell(row, j).vertical_anchor == MSO_ANCHOR.TOP
+                            for row in range(1, len(b["rows"]))
+                        ),
+                        tag + ": native prose alignment",
+                    )
             if kind == "chart":
                 c = sh.chart
                 demand(

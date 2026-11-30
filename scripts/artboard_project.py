@@ -9,6 +9,7 @@ import tempfile
 from artboard_model import asset_hashes, demand, geometry, layout_name, load, needs_browser, sha
 from artboard_web import BrowserUnavailable, browser_session, html, measure
 from artboard_native import audit, build
+from artboard_cases import plan
 
 
 def write(path, value):
@@ -36,14 +37,26 @@ def page_hash(doc, p):
 def capture(client, doc, p, name, folder):
     path = folder / f"{p['id']}--{name}.html"
     path.write_text(html(doc, p, name), encoding="utf-8")
-    boxes = measure(client, doc, path)
+    boxes = measure(client, doc, path, p, name)
     for key, (_, _, _, h) in p["layouts"][name].items():
         demand(boxes[key][3] <= h + 1, f"{p['id']}/{key} exceeds reserved text height")
     return boxes
 
 
 def run(args, folder):
-    doc = load(args.artboards)
+    doc = load(args.artboards, planning=args.action == "plan-cases")
+    receipt = (
+        json.loads((folder / "receipt.json").read_text(encoding="utf-8"))
+        if args.action == "verify"
+        else None
+    )
+    legacy = (
+        receipt is not None and "artboard_revision" not in receipt and "reference_cases" not in receipt
+    )
+    picks = {} if legacy else {p["id"]: plan(doc, p) for p in doc["pages"]}
+    if args.action == "plan-cases":
+        write(folder / "reference-plan.json", picks)
+        return
     if args.action == "trial":
         p = next((p for p in doc["pages"] if p["id"] == args.page), None)
         demand(p is not None, "Unknown --page")
@@ -56,11 +69,21 @@ def run(args, folder):
             result = {n: capture(client, doc, p, n, folder) for n in p["layouts"]}
         write(
             folder / "trial.json",
-            {"page": p["id"], "design_sha256": page_hash(doc, p), "measured": result},
+            {
+                "page": p["id"],
+                "design_sha256": page_hash(doc, p),
+                "measured": result,
+                "reference": picks[p["id"]],
+            },
         )
         return
     if args.action == "verify":
-        receipt = json.loads((folder / "receipt.json").read_text(encoding="utf-8"))
+        if not legacy:
+            demand(
+                receipt.get("artboard_revision") == 2
+                and receipt.get("reference_cases") == json.loads(json.dumps(picks)),
+                "Referenced cases or object changes differ",
+            )
         demand(
             receipt["source_sha256"] == sha(args.artboards)
             and receipt["assets"] == asset_hashes(doc)
@@ -98,6 +121,7 @@ def run(args, folder):
                 demand(
                     proof
                     and proof["design_sha256"] == page_hash(doc, p)
+                    and proof.get("reference") == json.loads(json.dumps(picks[p["id"]]))
                     and set(proof["measured"]) == set(p["layouts"]),
                     f"Supply matching --trial-receipt for {p['id']}",
                 )
@@ -146,11 +170,13 @@ def run(args, folder):
     write(
         folder / "receipt.json",
         {
+            "artboard_revision": 2,
             "source_sha256": sha(args.artboards),
             "assets": asset_hashes(doc),
             "pptx_sha256": sha(path),
             "routes": routes,
             "bounds": layouts,
+            "reference_cases": picks,
             "review_on_edit": companions,
             **counts,
         },
@@ -159,7 +185,7 @@ def run(args, folder):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["build", "verify", "trial"])
+    parser.add_argument("action", choices=["build", "verify", "trial", "plan-cases"])
     parser.add_argument("--artboards", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--page")

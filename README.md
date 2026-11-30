@@ -52,6 +52,10 @@ flowchart TD
 
 七列经营表就走过这条回路。初稿加一行后，新增记录与表下合计叠在一起。修正列宽并留出增行空间后，再次加行、保存、重开，表底与合计文字之间仍有约 36 磅。这个结果给下一份需要追加记录的表提供了验收办法。[本版实测记录](https://github.com/SoberAming/presentation-director/releases/tag/v2.3.0-rc.1)
 
+## V2.3.0-rc.2 完整候选版
+
+可编辑试排会先按实有图片、表格和文字筛选参考案例，再按观众任务排名。收据列出所用参考页、规则和对象变化。浏览器试排和原生 PPTX 回读会拦截前景叠字，支持按具体对象对声明有意叠印。[构图选型、叠层与回读](references/editable-artboards.md)
+
 ## V2.3.0-rc.1 完整候选版
 
 [GitHub 预发布与实测说明](https://github.com/SoberAming/presentation-director/releases/tag/v2.3.0-rc.1)

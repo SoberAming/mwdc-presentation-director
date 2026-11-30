@@ -8,6 +8,8 @@ import mimetypes
 import os
 from pathlib import Path
 from artboard_model import formatted, port, style
+from artboard_cases import focus_for
+from PIL import Image
 
 
 class BrowserUnavailable(RuntimeError):
@@ -73,7 +75,8 @@ def chart_svg(b, s, w, h):
 def content(b, s, w, h):
     k = b["kind"]
     if k == "photo":
-        fx, fy = b.get("focus", [0.5, 0.5])
+        with Image.open(b["_path"]) as im:
+            fx, fy = focus_for(b, im.width / im.height, w / h)
         return f'<img alt="{esc(b.get("alt",""))}" style="object-position:{100*fx}% {100*fy}%" src="{img_src(b)}">'
     if k in ("text", "node"):
         return '<div class="copy">' + esc(b["text"]).replace("\n", "<br>") + "</div>"
@@ -163,7 +166,7 @@ def html(doc, p, name):
     return f'<!doctype html><html lang="{esc(doc.get("lang","zh-CN"))}"><meta charset="utf-8"><title>{esc(p["id"])}</title><style>{css}</style><main style="width:{w}px;height:{h}px;background:{bg}">{edges}{"".join(items)}</main></html>'
 
 
-def measure(client, doc, path):
+def measure(client, doc, path, page=None, layout=None):
     w, h = doc["canvas"]
     tab = client.new_page(viewport={"width": int(w), "height": int(h)}, device_scale_factor=1)
     try:
@@ -183,6 +186,9 @@ def measure(client, doc, path):
           return [el.parentElement.dataset.id,{declaredFont:css.fontFamily,fontSize:css.fontSize,fragments:lines}];
         }))"""
         )
+        if page is not None:
+            from artboard_overlap import check
+            check(doc, page, layout, result, line_details)
         path.with_suffix(".measure.json").write_text(
             json.dumps(
                 {"viewport": [w, h], "bounds": result, "text": line_details}, ensure_ascii=False, indent=2

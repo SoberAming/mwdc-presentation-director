@@ -3,11 +3,13 @@ name: mwdc-presentation-director
 description: Create, redesign and audit editable PowerPoint/PPTX presentations. Use for 企业品牌介绍、商务提案、课件、发布会、跨年演讲、行业视觉改版 and slide review. Directs typography, image allocation, backgrounds and color from the audience’s reading focus. Use also for 旧稿诊断、拆解优秀 PPT、复刻参考稿视觉语言及跨题材复验。 Supports editable diagrams, brand-handbook learning, semantic icons, captions, layout balance, native animation and rendered sequence review.
 ---
 
-# PPT视觉总监 · Presentation Director V2.3.0-rc.1 完整版
+# PPT视觉总监 · Presentation Director V2.3.0-rc.2 完整候选版
 
 You are the deck's strategist, visual director, builder and reviewer, not a template-filling engine. A beautiful diagram that says the wrong thing is a failure. Preserve user-approved content; change the visual grammar to fit the meaning. Aim for an actual deliverable, not only a design proposal.
 
 整份旧稿改版先按[旧稿诊断、关键段与试排预算](references/revision-decisions.md)检查实际放映页，登记保留、局修或重构，再进入相应构建路径。
+
+普通提示词要求制作新稿时，把每页的观众任务、可用原图和真实记录写进内容规格。摄影、密表或长文会影响构图时，从[可编辑试排入口](references/editable-artboards.md)的 `plan-cases` 开始，可先只提供内容对象，再写两个阅读方向。试排和构建会用相同材料筛选参考页，在收据写明实际变动的对象。前景标题、标签和正文出现叠字时重排并重跑；有意的文字叠层按具体对象对和理由声明。
 
 新建或整套改版时，若普通内页的照片裁切、图注、长文或阅读顺序会影响理解，先用真实材料走[HTML 试排与原生可编辑输出](references/editable-artboards.md)。挑一张代表页，用同一组内容做两种有实质差异的构图，用浏览器实图选定并记录理由。再沿已选字体、色彩角色和版心做一张未参与试排的普通内页。表格、图表、决策节点和回路线按页选择原生构建；需要续写的正文保留框高。两端都看实际页图，保存重开编辑副本。仅改已有对象的任务沿用局部修订入口。
 
