@@ -1,0 +1,130 @@
+{
+  "format": "editable-artboards/1",
+  "canvas": [
+    960,
+    540
+  ],
+  "roles": {
+    "title": {
+      "size": 44,
+      "bold": true,
+      "ink": "183F39"
+    },
+    "label": {
+      "size": 22,
+      "ink": "985835",
+      "bold": true
+    },
+    "body": {
+      "size": 27,
+      "ink": "23453E"
+    }
+  },
+  "pages": [
+    {
+      "id": "compare",
+      "route": "browser",
+      "background": "F8F7F0",
+      "choice": "rows",
+      "reason": "两条责任说明在同一列起笔，阅读者可以直接比较交接对象。",
+      "blocks": [
+        {
+          "id": "title",
+          "kind": "text",
+          "role": "title",
+          "text": "交接时各看一项"
+        },
+        {
+          "id": "first",
+          "kind": "text",
+          "role": "label",
+          "text": "交出方"
+        },
+        {
+          "id": "second",
+          "kind": "text",
+          "role": "label",
+          "text": "接收方"
+        },
+        {
+          "id": "state",
+          "kind": "text",
+          "role": "body",
+          "text": "说明当前状态，并指出待确认的记录。"
+        },
+        {
+          "id": "owner",
+          "kind": "text",
+          "role": "body",
+          "text": "核对同一条记录，确认下一位负责人。"
+        }
+      ],
+      "layouts": {
+        "rows": {
+          "title": [
+            60,
+            50,
+            840,
+            80
+          ],
+          "first": [
+            60,
+            190,
+            150,
+            60
+          ],
+          "second": [
+            60,
+            320,
+            150,
+            60
+          ],
+          "state": [
+            220,
+            190,
+            680,
+            60
+          ],
+          "owner": [
+            220,
+            320,
+            680,
+            60
+          ]
+        },
+        "columns": {
+          "title": [
+            60,
+            50,
+            840,
+            80
+          ],
+          "first": [
+            60,
+            190,
+            360,
+            55
+          ],
+          "second": [
+            510,
+            190,
+            380,
+            55
+          ],
+          "state": [
+            60,
+            270,
+            360,
+            150
+          ],
+          "owner": [
+            510,
+            270,
+            380,
+            150
+          ]
+        }
+      }
+    }
+  ]
+}

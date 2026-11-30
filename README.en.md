@@ -4,7 +4,11 @@
 
 An agent skill for creating, redesigning, and reviewing editable PowerPoint presentations. It starts with what the audience needs to understand, compare, or decide, then turns the source material into slide plans, layouts, and checks on the finished deck. Use it for company introductions, business proposals, training, launch presentations, and existing decks.
 
-## V2.2.0 full edition
+## V2.3.0-rc.1 full candidate
+
+Choose browser proofs or native construction per slide. Compare two reading orders with identical content, then build editable text, photos with crops, shapes, tables, charts with embedded data and attached connectors. Preview one ordinary slide first and use a held-out slide to test consistency. Run the bundled [example](examples/editable-artboards.json) using the trial, build and verify commands in the [artboard guide](references/editable-artboards.md).
+
+## Published V2.2.0 baseline
 
 The default build draws on 13 original pairs of consecutive slides. When readers need to inspect a detail, mark it in the source image and show a close-up. When comparing two regions from the same image, match their scale. When a record needs action, highlight it and keep the reason on the same line. See [three PowerPoint comparisons](references/brand-visual-learning/tradeoffs.md) and the [case selection guide](references/brand-visual-learning/case-use.md).
 

@@ -1,4 +1,4 @@
 interface:
   display_name: "PPT视觉总监"
-  short_description: "旧稿诊断、参考 PPT 拆解、字体配色迁移与可编辑成稿复核"
-  default_prompt: "使用 $mwdc-presentation-director 制作或优化 PPT。先确定每页要观众看到什么，再安排字体、图文占比、背景与色彩。按内容关系选择结构和图标，校准图注与两侧留白，按内容设置表格单元格对齐，连看相邻页检查节奏。现场讲解按需编排原生动画，检查实际成稿和放映效果。"
+  short_description: "普通内页视觉试排、参考 PPT 拆解与原生可编辑成稿"
+  default_prompt: "使用 $mwdc-presentation-director 制作或优化 PPT。按阅读任务决定字体、图文占比、背景、色彩、结构和图标。摄影、图注或阅读顺序有取舍时，在一张普通内页用相同材料试两种构图，再把选中的设计延续到其他页。校准两侧留白、表格对齐、跨页节奏和需要的原生动画，检查最终可编辑文件的实图。"

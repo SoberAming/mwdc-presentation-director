@@ -1,6 +1,6 @@
 {
   "name": "mwdc-presentation-director",
-  "version": "2.1.7",
+  "version": "2.3.0-rc.1",
   "private": true,
   "description": "Original optional local demo helpers for the presentation director skill",
   "dependencies": {

@@ -1,0 +1,348 @@
+"""Compile measured objects to PowerPoint, preserving data and attachment points."""
+
+from PIL import Image
+from math import isclose
+from io import BytesIO
+from pptx import Presentation
+from pptx.chart.data import CategoryChartData
+from pptx.dml.color import RGBColor
+from pptx.enum.chart import XL_CHART_TYPE, XL_DATA_LABEL_POSITION, XL_TICK_MARK
+from pptx.enum.shapes import MSO_SHAPE
+from pptx.enum.text import MSO_ANCHOR, PP_ALIGN, MSO_AUTO_SIZE
+from pptx.oxml.xmlchemy import OxmlElement
+from pptx.util import Pt
+from artboard_model import SIDES, crop, demand, style, weights
+import native_links
+from presentation_seed import new_presentation, blank_layout
+
+
+def u(v):
+    return Pt(v * 0.75)
+
+
+def color(v):
+    return RGBColor.from_string(v.upper())
+
+
+def solid(fill, v):
+    fill.solid()
+    fill.fore_color.rgb = color(v)
+
+
+def font(f, s):
+    f.name = s["font"]
+    f.size = u(s["size"])
+    f.bold = s["bold"]
+    f.color.rgb = color(s["ink"])
+    props = f._element
+    if not props.xpath("./a:ea"):
+        ea = OxmlElement("a:ea")
+        ea.set("typeface", s["font"])
+        props.append(ea)
+
+
+def write(tf, value, s):
+    tf.clear()
+    tf.word_wrap = True
+    tf.auto_size = MSO_AUTO_SIZE.NONE
+    tf.vertical_anchor = {
+        "top": MSO_ANCHOR.TOP,
+        "middle": MSO_ANCHOR.MIDDLE,
+        "bottom": MSO_ANCHOR.BOTTOM,
+    }[s["valign"]]
+    tf.margin_top = tf.margin_bottom = tf.margin_left = tf.margin_right = u(s["pad"])
+    for i, line in enumerate(str(value).split("\n")):
+        p = tf.add_paragraph() if i else tf.paragraphs[0]
+        p.space_before = p.space_after = Pt(0)
+        p.line_spacing = u(s["size"] * s["line"])
+        p.alignment = {"left": PP_ALIGN.LEFT, "right": PP_ALIGN.RIGHT, "center": PP_ALIGN.CENTER}[
+            s["align"]
+        ]
+        r = p.add_run()
+        r.text = line
+        font(r.font, s)
+
+
+def table(slide, b, s, coords):
+    rows = b["rows"]
+    x, y, w, h = coords
+    sh = slide.shapes.add_table(len(rows), len(rows[0]), *(u(a) for a in coords))
+    obj = sh.table
+    obj.first_row = obj.horz_banding = False
+    for col, width in zip(obj.columns, weights(b["widths"], w)):
+        col.width = u(width)
+    for i, (row, height) in enumerate(zip(rows, weights(b.get("heights", [1] * len(rows)), h))):
+        obj.rows[i].height = u(height)
+        for j, value in enumerate(row):
+            c = obj.cell(i, j)
+            fill = (
+                s.get("accent", "20584F")
+                if i == 0
+                else (
+                    s.get("stripe", "E8EFEB")
+                    if i in b.get("highlight_rows", [])
+                    else s.get("fill", "FFFFFF")
+                )
+            )
+            solid(c.fill, fill)
+            va = "top" if "\n" in str(value) or j in b.get("prose_columns", []) and i > 0 else "middle"
+            write(
+                c.text_frame,
+                value,
+                {
+                    **s,
+                    "bold": i == 0,
+                    "ink": "FFFFFF" if i == 0 else s["ink"],
+                    "align": "left" if j in b.get("left_columns", [0]) else "right",
+                    "valign": va,
+                    "pad": 0,
+                },
+            )
+            c.margin_left = c.margin_right = u(9)
+            c.margin_top = c.margin_bottom = u(3)
+            c.vertical_anchor = c.text_frame.vertical_anchor
+            # Native tables inherit lines from tableStyles unless each edge has its own fill.
+            props = c._tc.get_or_add_tcPr()
+            for side in ("L", "R", "T", "B"):
+                border = OxmlElement("a:ln" + side)
+                border.set("w", str(int(u(0.8))))
+                fill_node = OxmlElement("a:solidFill" if side == "B" else "a:noFill")
+                if side == "B":
+                    tint = OxmlElement("a:srgbClr")
+                    tint.set("val", s.get("stroke", "CAD5D0"))
+                    fill_node.append(tint)
+                border.append(fill_node)
+                props.insert(0, border)
+    return sh
+
+
+def chart(slide, b, s, coords):
+    data = CategoryChartData()
+    data.categories = b["categories"]
+    data.add_series(b["label"], b["values"], number_format=b.get("excel_format", "0.0"))
+    sh = slide.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, *(u(a) for a in coords), data)
+    c = sh.chart
+    c.has_legend = False
+    c.has_title = False
+    if "ratio_source" in b:
+        import xlsxwriter
+
+        mem = BytesIO()
+        with xlsxwriter.Workbook(mem, {"in_memory": True}) as book:
+            sheet = book.add_worksheet("Sheet1")
+            raw = b["ratio_source"]
+            sheet.write_row(0, 0, ["", b["label"], raw["numerator_label"], raw["denominator_label"]])
+            percent = book.add_format({"num_format": b.get("excel_format", "0.0%")})
+            for i, (cat, val, n, d) in enumerate(
+                zip(b["categories"], b["values"], raw["numerator"], raw["denominator"]), 1
+            ):
+                sheet.write_string(i, 0, cat)
+                sheet.write_formula(i, 1, f"=C{i+1}/D{i+1}", percent, val)
+                sheet.write_row(i, 2, [n, d])
+        c.part.chart_workbook.update_from_xlsx_blob(mem.getvalue())
+    frame = OxmlElement("c:spPr")
+    frame.append(OxmlElement("a:noFill"))
+    outline = OxmlElement("a:ln")
+    outline.append(OxmlElement("a:noFill"))
+    frame.append(outline)
+    c._chartSpace.insert_element_before(frame, "c:txPr", "c:externalData", "c:printSettings", "c:extLst")
+    ax = c.value_axis
+    ax.minimum_scale = 0
+    ax.maximum_scale = b["max"]
+    ax.major_unit = b["max"] / 3
+    ax.tick_labels.number_format = b.get("excel_format", "0.0")
+    ax.has_major_gridlines = True
+    ax.major_gridlines.format.line.color.rgb = color(s.get("stroke", "CAD5D0"))
+    for a in (ax, c.category_axis):
+        a.major_tick_mark = XL_TICK_MARK.NONE
+        a.minor_tick_mark = XL_TICK_MARK.NONE
+        a.tick_labels.font.name = s["font"]
+        a.tick_labels.font.size = u(s["size"] * 0.85)
+        a.tick_labels.font.color.rgb = color(s["ink"])
+        a.format.line.fill.background()
+    plot = c.plots[0]
+    plot.gap_width = 95
+    plot.has_data_labels = True
+    dl = plot.data_labels
+    dl.position = XL_DATA_LABEL_POSITION.OUTSIDE_END
+    dl.show_value = True
+    dl.number_format = b.get("excel_format", "0.0")
+    dl.font.size = u(s["size"])
+    dl.font.name = s["font"]
+    dl.font.color.rgb = color(s["ink"])
+    for i, point in enumerate(c.series[0].points):
+        solid(
+            point.format.fill,
+            s.get("accent", "20584F") if i == b.get("highlight", -1) else s.get("muted", "74978D"),
+        )
+    return sh
+
+
+def draw(slide, b, s, coords):
+    region = [u(a) for a in coords]
+    k = b["kind"]
+    if k == "photo":
+        sh = slide.shapes.add_picture(str(b["_path"]), *region)
+        with Image.open(b["_path"]) as im:
+            sh.crop_left, sh.crop_top, sh.crop_right, sh.crop_bottom = crop(
+                im.width / im.height, coords[2] / coords[3], b.get("focus", [0.5, 0.5])
+            )
+        sh._element.xpath(".//p:cNvPr")[0].set("descr", b.get("alt", ""))
+        return sh
+    if k == "table":
+        return table(slide, b, s, coords)
+    if k == "chart":
+        return chart(slide, b, s, coords)
+    if k == "polygon":
+        pts = [(round(x * 10000), round(y * 10000)) for x, y in b["points"]]
+        builder = slide.shapes.build_freeform(*pts[0], scale=(region[2] / 10000, region[3] / 10000))
+        builder.add_line_segments(pts[1:], close=True)
+        shape = builder.convert_to_shape(*region[:2])
+        solid(shape.fill, s.get("fill", s["ink"]))
+        shape.line.fill.background()
+        return shape
+    sh = (
+        slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, *region)
+        if k in ("rect", "node") or "fill" in s
+        else slide.shapes.add_textbox(*region)
+    )
+    if "fill" in s:
+        solid(sh.fill, s["fill"])
+    else:
+        sh.fill.background()
+    if "stroke" in s and k in ("rect", "node"):
+        sh.line.color.rgb = color(s["stroke"])
+        sh.line.width = u(1)
+    else:
+        sh.line.fill.background()
+    if k in ("text", "node"):
+        write(sh.text_frame, b["text"], s)
+    return sh
+
+
+def build(doc, layouts, path):
+    deck = new_presentation()
+    deck.slide_width, deck.slide_height = map(u, doc["canvas"])
+    for p in doc["pages"]:
+        slide = deck.slides.add_slide(blank_layout(deck))
+        fill = slide.background.fill
+        if "background_end" in p:
+            fill.gradient()
+            fill.gradient_angle = 0
+            for stop, tint in zip(
+                fill.gradient_stops, [p.get("background", "FFFFFF"), p["background_end"]]
+            ):
+                stop.color.rgb = color(tint)
+        else:
+            solid(fill, p.get("background", "FFFFFF"))
+        areas = layouts[p["id"]]
+        shapes = {}
+        for b in p["blocks"]:
+            obj = draw(slide, b, style(doc, b), areas[b["id"]])
+            obj.name = b["id"]
+            shapes[obj.name] = obj
+        tree = slide.shapes._spTree
+        objects = native_links.shape_map(tree)
+        for e in p.get("edges", []):
+            spec = dict(
+                slide=len(deck.slides),
+                edge=e["id"],
+                connection="native",
+                meaning=e.get("meaning", e["id"]),
+                directed=True,
+                from_port=e["start"],
+                to_port=e["end"],
+                route=e.get("path", "straight"),
+                color=p.get("edge_color", "647975"),
+                width_pt=1.5,
+            )
+            spec.update({"from": e["from"], "to": e["to"]})
+            if "detour" in e:
+                spec["clearance_pt"] = e["detour"] * 0.75
+            native_links.draw_link(tree, objects, spec)
+    deck.save(path)
+
+
+def audit(doc, layouts, path):
+    from zipfile import ZipFile
+    from lxml import etree
+
+    deck = Presentation(path)
+    demand(len(deck.slides) == len(doc["pages"]), "Slide count")
+    for p, slide in zip(doc["pages"], deck.slides):
+        shapes = {s.name: s for s in slide.shapes}
+        areas = layouts[p["id"]]
+        demand(
+            set(shapes) == {i["id"] for i in p["blocks"] + p.get("edges", [])},
+            f"{p['id']}: shape identities",
+        )
+        for b in p["blocks"]:
+            sh = shapes[b["id"]]
+            tag = p["id"] + "/" + b["id"]
+            kind = b["kind"]
+            actual = [sh.left, sh.top, sh.width, sh.height]
+            demand(all(abs(a - u(v)) <= u(1.5) for a, v in zip(actual, areas[b["id"]])), tag + ": bounds")
+            if kind in ("node", "text"):
+                demand(sh.text == b["text"], tag + ": editable text")
+            if kind == "photo":
+                demand(sh.image.blob == b["_path"].read_bytes(), tag + ": photo bytes")
+                iw, ih = sh.image.size
+                w, h = areas[b["id"]][2:]
+                desired = crop(iw / ih, w / h, b.get("focus", [0.5, 0.5]))
+                demand(
+                    all(
+                        abs(x - y) < 0.00002
+                        for x, y in zip(
+                            desired, [sh.crop_left, sh.crop_top, sh.crop_right, sh.crop_bottom]
+                        )
+                    ),
+                    tag + ": crop",
+                )
+            if kind == "table":
+                demand(
+                    [
+                        [sh.table.cell(i, j).text for j in range(len(sh.table.columns))]
+                        for i in range(len(sh.table.rows))
+                    ]
+                    == [[str(v) for v in row] for row in b["rows"]],
+                    tag + ": native cells",
+                )
+            if kind == "chart":
+                c = sh.chart
+                demand(
+                    list(c.plots[0].categories) == b["categories"]
+                    and list(c.series[0].values) == b["values"],
+                    tag + ": chart cache",
+                )
+                data = c.part.chart_workbook.xlsx_part.blob
+                ns = {"s": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
+                with ZipFile(BytesIO(data)) as z:
+                    xml = etree.fromstring(z.read("xl/worksheets/sheet1.xml"))
+                    strings = etree.fromstring(z.read("xl/sharedStrings.xml"))
+                    texts = ["".join(si.xpath(".//s:t/text()", namespaces=ns)) for si in strings]
+                    for i, (cat, val) in enumerate(zip(b["categories"], b["values"]), 2):
+                        getter = lambda ref: xml.xpath(f'string(//s:c[@r="{ref}{i}"]/s:v)', namespaces=ns)
+                        demand(
+                            texts[int(getter("A"))] == cat
+                            and isclose(float(getter("B")), val, rel_tol=1e-12),
+                            tag + ": workbook",
+                        )
+                        if "ratio_source" in b:
+                            raw = b["ratio_source"]
+                            formula = xml.xpath(f'string(//s:c[@r="B{i}"]/s:f)', namespaces=ns)
+                            demand(
+                                formula == f"C{i}/D{i}"
+                                and float(getter("C")) == raw["numerator"][i - 2]
+                                and float(getter("D")) == raw["denominator"][i - 2],
+                                tag + ": source formula",
+                            )
+        for e in p.get("edges", []):
+            el = shapes[e["id"]]._element
+            for endpoint, role, side in (("stCxn", "from", "start"), ("endCxn", "to", "end")):
+                block = el.xpath(".//a:" + endpoint)[0]
+                demand(
+                    int(block.get("id")) == shapes[e[role]].shape_id
+                    and int(block.get("idx")) == SIDES.index(e[side]),
+                    e["id"] + ": binding",
+                )
+    return {"pages": len(deck.slides), "objects": sum(len(s.shapes) for s in deck.slides)}

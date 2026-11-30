@@ -66,7 +66,7 @@ def main():
     parser.add_argument('--exact-backgrounds', action='store_true',
                         help='Replay the authored backgrounds and fonts of a historical spec')
     parser.add_argument('--exact-fonts', action='store_true', help='Use the authored fonts without automatic planning')
-    parser.add_argument('action', choices=('probe', *DRIVERS))
+    parser.add_argument('action', choices=('probe', 'trial', *DRIVERS))
     args, extra = parser.parse_known_args()
     exact_fonts = args.exact_fonts or args.exact_backgrounds
     if args.action == 'probe' and (extra or exact_fonts):
@@ -81,6 +81,11 @@ def main():
     if args.action == 'probe':
         print(json.dumps({'status': 'ready', **runtime}, ensure_ascii=True))
         return 0
+    if args.action == 'trial' or any(x == '--artboards' or x.startswith('--artboards=') for x in extra):
+        if args.action not in {'build', 'verify', 'trial'} or exact_fonts:
+            parser.error('artboards accept build, verify or trial with role fonts declared in the specification')
+        driver = Path(__file__).resolve().with_name('artboard_project.py')
+        return subprocess.call([runtime['python'], '-B', str(driver), args.action, *extra])
     driver = Path(__file__).resolve().with_name(DRIVERS[args.action])
     flags = []
     if args.action in {'build', 'verify'} and not args.exact_backgrounds and '--auto-background' not in extra:
