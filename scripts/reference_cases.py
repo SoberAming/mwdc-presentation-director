@@ -29,7 +29,16 @@ def select(page, brief, style):
     return rank((focus, heading, detail, request), available)
 
 
-def rank(fields, available):
+TASK_TERMS = {
+    'callout': ('定位', '标出', '标注', '指出', '找到位置', 'locate', 'point to', 'identify the location'),
+    'detail': ('放大', '近看', '特写', 'inspect closely', 'magnify', 'close-up'),
+    'compare': ('对照', '比较', '对比', 'same scale', 'compare'),
+    'exception': ('异常', '例外', '未达标', '偏离', 'outlier', 'exception'),
+    'record': ('核对条款', '逐条核对', '交接说明', 'check each', 'verify each'),
+}
+
+
+def rank(fields, available, *, task_match=True):
     ranked = []
     for case in cases():
         study = case['study']
@@ -38,9 +47,11 @@ def rank(fields, available):
         terms = study['terms']
         scores = [sum(term.casefold() in field for term in terms) for field in fields]
         # Require local evidence. A deck-wide theme alone cannot select every page.
-        if not any(scores[:3]):
+        operation = study['operation']
+        task = task_match and any(term in fields[0] for term in TASK_TERMS.get(operation, ()))
+        if not any(scores[:3]) and not task:
             continue
-        score=sum(a*b for a,b in zip(scores,(7,4,2,1)))
+        score=sum(a*b for a,b in zip(scores,(7,4,2,1))) + (9 if task else 0)
         ranked.append((score,case['id'],case))
     if not ranked:
         return None

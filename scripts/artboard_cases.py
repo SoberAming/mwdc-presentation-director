@@ -24,7 +24,7 @@ def focus_for(block, source_ratio, frame_ratio):
     ]
 
 
-def plan(doc, page):
+def plan(doc, page, *, task_match=True):
     if (
         doc.get("reference_guidance") == "off"
         or page.get("reference_guidance") == "off"
@@ -72,7 +72,7 @@ def plan(doc, page):
     fields = [
         str(v).casefold() for v in (page.get("reading_task", ""), title, contents, doc.get("request", ""))
     ]
-    pick = rank(fields, available)
+    pick = rank(fields, available, task_match=task_match)
     if not pick:
         return {"status": "no-match", "changes": []}
     changes = []

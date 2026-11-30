@@ -2,17 +2,19 @@
 
 from PIL import Image
 from artboard_cases import focus_for
+from artboard_appearance import background
+from pptx.oxml.ns import qn
 from math import isclose
 from io import BytesIO
 from pptx import Presentation
 from pptx.chart.data import CategoryChartData
 from pptx.dml.color import RGBColor
-from pptx.enum.chart import XL_CHART_TYPE, XL_DATA_LABEL_POSITION, XL_TICK_MARK
+from pptx.enum.chart import XL_CHART_TYPE, XL_DATA_LABEL_POSITION, XL_LEGEND_POSITION, XL_TICK_MARK
 from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN, MSO_AUTO_SIZE
 from pptx.oxml.xmlchemy import OxmlElement
 from pptx.util import Pt
-from artboard_model import SIDES, crop, demand, style, weights
+from artboard_model import SIDES, axis_step, crop, demand, style, weights
 import native_links
 from presentation_seed import new_presentation, blank_layout
 
@@ -31,7 +33,7 @@ def solid(fill, v):
 
 
 def font(f, s):
-    f.name = s["font"]
+    f.name = s.get("font_latin", s["font"])
     f.size = u(s["size"])
     f.bold = s["bold"]
     f.color.rgb = color(s["ink"])
@@ -93,7 +95,7 @@ def table(slide, b, s, coords):
                 {
                     **s,
                     "bold": i == 0,
-                    "ink": "FFFFFF" if i == 0 else s["ink"],
+                    "ink": s.get("on_accent", "FFFFFF") if i == 0 else s["ink"],
                     "align": "left" if j in b.get("left_columns", [0]) else "right",
                     "valign": va,
                     "pad": 0,
@@ -123,7 +125,13 @@ def chart(slide, b, s, coords):
     data.add_series(b["label"], b["values"], number_format=b.get("excel_format", "0.0"))
     sh = slide.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, *(u(a) for a in coords), data)
     c = sh.chart
-    c.has_legend = False
+    c.has_legend = bool(b.get("legend", False))
+    if c.has_legend:
+        c.legend.position = XL_LEGEND_POSITION.BOTTOM
+        c.legend.include_in_layout = False
+        c.legend.font.name = s.get("font_latin", s["font"])
+        c.legend.font.size = u(s["size"] * .85)
+        c.legend.font.color.rgb = color(s["ink"])
     c.has_title = False
     if "ratio_source" in b:
         import xlsxwriter
@@ -150,7 +158,7 @@ def chart(slide, b, s, coords):
     ax = c.value_axis
     ax.minimum_scale = 0
     ax.maximum_scale = b["max"]
-    ax.major_unit = b["max"] / 3
+    ax.major_unit = axis_step(b)
     ax.tick_labels.number_format = b.get("excel_format", "0.0")
     ax.has_major_gridlines = True
     ax.major_gridlines.format.line.color.rgb = color(s.get("stroke", "CAD5D0"))
@@ -229,9 +237,22 @@ def build(doc, layouts, path):
     for p in doc["pages"]:
         slide = deck.slides.add_slide(blank_layout(deck))
         fill = slide.background.fill
-        if "background_end" in p:
+        pixels = background(p, doc["canvas"])
+        if pixels:
+            fill.solid()
+            props = slide._element.cSld.bg.bgPr
+            _, rel = slide.part.get_or_add_image_part(BytesIO(pixels))
+            bitmap = OxmlElement("a:blipFill")
+            blip = OxmlElement("a:blip")
+            blip.set(qn("r:embed"), rel)
+            bitmap.append(blip)
+            stretch = OxmlElement("a:stretch")
+            stretch.append(OxmlElement("a:fillRect"))
+            bitmap.append(stretch)
+            props.replace(props.xpath("./a:solidFill")[0], bitmap)
+        elif "background_end" in p:
             fill.gradient()
-            fill.gradient_angle = 0
+            fill.gradient_angle = p.get("_surface", {}).get("angle", 0)
             for stop, tint in zip(
                 fill.gradient_stops, [p.get("background", "FFFFFF"), p["background_end"]]
             ):
@@ -273,6 +294,19 @@ def audit(doc, layouts, path):
     deck = Presentation(path)
     demand(len(deck.slides) == len(doc["pages"]), "Slide count")
     for p, slide in zip(doc["pages"], deck.slides):
+        if "_surface" in p:
+            pix = background(p, doc["canvas"])
+            if pix:
+                refs = slide._element.cSld.bg.xpath("./p:bgPr/a:blipFill/a:blip/@r:embed")
+                demand(len(refs) == 1 and slide.part.related_part(refs[0]).blob == pix,
+                       p["id"] + ": background image differs")
+            elif "background_end" in p:
+                fill = slide.background.fill
+                demand(abs(fill.gradient_angle - p["_surface"]["angle"]) < .001 and
+                       [str(s.color.rgb) for s in fill.gradient_stops] == [p["background"], p["background_end"]],
+                       p["id"] + ": native gradient differs")
+            else:
+                demand(str(slide.background.fill.fore_color.rgb) == p["background"], p["id"] + ": base color")
         shapes = {s.name: s for s in slide.shapes}
         areas = layouts[p["id"]]
         demand(
@@ -295,6 +329,14 @@ def audit(doc, layouts, path):
             demand(all(abs(a - u(v)) <= u(1.5) for a, v in zip(actual, areas[b["id"]])), tag + ": bounds")
             if kind in ("node", "text"):
                 demand(sh.text == b["text"], tag + ": editable text")
+                if "_surface" in p:
+                    face = style(doc, b)
+                    for para in sh.text_frame.paragraphs:
+                        for run in para.runs:
+                            demand(str(run.font.color.rgb) == face["ink"].upper(), tag + ": text ink differs")
+                            demand(run.font.name == face.get("font_latin", face["font"])
+                                   and run._r.xpath("./a:rPr/a:ea/@typeface") == [face["font"]],
+                                   tag + ": font face differs")
                 expected_anchor = {
                     "top": MSO_ANCHOR.TOP,
                     "middle": MSO_ANCHOR.MIDDLE,
@@ -343,6 +385,9 @@ def audit(doc, layouts, path):
                     )
             if kind == "chart":
                 c = sh.chart
+                if "_surface" in p or "major_unit" in b or "integer_ticks" in b or "legend" in b:
+                    demand(c.has_legend == bool(b.get("legend", False)) and
+                           isclose(c.value_axis.major_unit, axis_step(b)), tag + ": chart scale or legend")
                 demand(
                     list(c.plots[0].categories) == b["categories"]
                     and list(c.series[0].values) == b["values"],

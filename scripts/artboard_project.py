@@ -10,6 +10,7 @@ from artboard_model import asset_hashes, demand, geometry, layout_name, load, ne
 from artboard_web import BrowserUnavailable, browser_session, html, measure
 from artboard_native import audit, build
 from artboard_cases import plan
+from artboard_appearance import appearance_receipt
 
 
 def write(path, value):
@@ -44,16 +45,18 @@ def capture(client, doc, p, name, folder):
 
 
 def run(args, folder):
-    doc = load(args.artboards, planning=args.action == "plan-cases")
     receipt = (
         json.loads((folder / "receipt.json").read_text(encoding="utf-8"))
         if args.action == "verify"
         else None
     )
+    current = receipt is None or receipt.get("artboard_revision", 0) >= 3
+    doc = load(args.artboards, planning=args.action == "plan-cases", enable_appearance=current)
+    appearance = appearance_receipt(doc)
     legacy = (
         receipt is not None and "artboard_revision" not in receipt and "reference_cases" not in receipt
     )
-    picks = {} if legacy else {p["id"]: plan(doc, p) for p in doc["pages"]}
+    picks = {} if legacy else {p["id"]: plan(doc, p, task_match=current) for p in doc["pages"]}
     if args.action == "plan-cases":
         write(folder / "reference-plan.json", picks)
         return
@@ -80,10 +83,12 @@ def run(args, folder):
     if args.action == "verify":
         if not legacy:
             demand(
-                receipt.get("artboard_revision") == 2
+                receipt.get("artboard_revision") in (2, 3)
                 and receipt.get("reference_cases") == json.loads(json.dumps(picks)),
                 "Referenced cases or object changes differ",
             )
+            if current:
+                demand(receipt.get("appearance") == appearance, "Resolved background, color or type differs")
         demand(
             receipt["source_sha256"] == sha(args.artboards)
             and receipt["assets"] == asset_hashes(doc)
@@ -170,7 +175,8 @@ def run(args, folder):
     write(
         folder / "receipt.json",
         {
-            "artboard_revision": 2,
+            "artboard_revision": 3,
+            "appearance": appearance,
             "source_sha256": sha(args.artboards),
             "assets": asset_hashes(doc),
             "pptx_sha256": sha(path),

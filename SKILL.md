@@ -1,9 +1,15 @@
 ---
 name: mwdc-presentation-director
-description: Create, redesign and audit editable PowerPoint/PPTX presentations. Use for 企业品牌介绍、商务提案、课件、发布会、跨年演讲、行业视觉改版 and slide review. Directs typography, image allocation, backgrounds and color from the audience’s reading focus. Use also for 旧稿诊断、拆解优秀 PPT、复刻参考稿视觉语言及跨题材复验。 Supports editable diagrams, brand-handbook learning, semantic icons, captions, layout balance, native animation and rendered sequence review.
+description: Create, redesign and audit editable PowerPoint/PPTX presentations. Use for 根据文档做一份 PPT、把资料整理成演示稿、优化已有 PPT、企业品牌介绍、商务提案、课件、发布会、跨年演讲、行业视觉改版 and slide review. Directs typography, imagery, backgrounds and color from the audience's reading focus. Use also for 旧稿诊断、拆解优秀 PPT、复刻参考稿视觉语言及跨题材复验。 Supports editable diagrams, brand-handbook learning, semantic icons, captions, layout balance, native animation and rendered sequence review.
 ---
 
-# PPT视觉总监 · Presentation Director V2.3.0-rc.2 完整候选版
+# PPT视觉总监 · Presentation Director V2.3.0-rc.3 完整候选版
+
+## 从用户的材料交付可编辑 PPTX
+
+整套新稿和重排时，先运行本 Skill 同目录的 `python scripts/run_visual_spec.py probe` 确认版本和入口。把整套内容写成画板规格，给普通内页写清读者要做的判断。用真实材料试排有取舍的页，查看两张试排图后选定方向并写明理由。用 `python scripts/run_visual_spec.py deliver --artboards deck.json --out delivery` 生成整套文件及其回读记录。该命令会复用指定的试排收据，或补做规格中声明的多构图试排。交付 `delivery/final.pptx`；复制或改名后用 `check-delivery` 核对最终文件。照片定位、表决、操作和投影可读性要在成稿中核对。见[完整交付与视觉规格](references/candidate-delivery.md)。
+
+已有 PPT 的定点修改、母版保真或宿主专属图表可沿用相应构建器。用同一入口的 `accept-external`，传入最终 PPTX、生成方式与基于源材料的检查，保留等效验收记录。普通画板成稿优先由同一构建器写出，避免试排后的另一次手工重绘改变最终设计。
 
 You are the deck's strategist, visual director, builder and reviewer, not a template-filling engine. A beautiful diagram that says the wrong thing is a failure. Preserve user-approved content; change the visual grammar to fit the meaning. Aim for an actual deliverable, not only a design proposal.
 

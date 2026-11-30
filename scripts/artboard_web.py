@@ -2,13 +2,15 @@
 
 import base64
 import json
+import math
 from contextlib import contextmanager
 from html import escape
 import mimetypes
 import os
 from pathlib import Path
-from artboard_model import formatted, port, style
+from artboard_model import axis_step, formatted, port, style
 from artboard_cases import focus_for
+from artboard_appearance import web_surface
 from PIL import Image
 
 
@@ -53,14 +55,18 @@ def img_src(b):
 def chart_svg(b, s, w, h):
     n = len(b["values"])
     l, r, t, bottom = 50, w - 12, 28, h - 42
+    if b.get("legend"):
+        bottom -= s["size"] * 1.45
     slot = (r - l) / n
     pieces = [
         f'<svg width="100%" height="100%" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(b["label"])}" fill="#{s["ink"]}" font-size="{s["size"]}" text-anchor="middle">'
     ]
-    for i in range(4):
-        y = bottom - (bottom - t) * i / 3
+    step = axis_step(b)
+    for i in range(math.floor(b["max"] / step + 1e-9) + 1):
+        value = i * step
+        y = bottom - (bottom - t) * value / b["max"]
         pieces.append(
-            f'<line x1="{l}" x2="{r}" y1="{y}" y2="{y}" stroke="#{s.get("stroke","CCD5D2")}" /><text x="{l-5}" y="{y+4}" text-anchor="end" font-size="{s["size"]*.76}">{esc(formatted(b,b["max"]*i/3))}</text>'
+            f'<line x1="{l}" x2="{r}" y1="{y}" y2="{y}" stroke="#{s.get("stroke","CCD5D2")}" /><text x="{l-5}" y="{y+4}" text-anchor="end" font-size="{s["size"]*.76}">{esc(formatted(b,value))}</text>'
         )
     for i, (label, val) in enumerate(zip(b["categories"], b["values"])):
         x = l + (i + 0.5) * slot
@@ -69,6 +75,8 @@ def chart_svg(b, s, w, h):
         pieces.append(
             f'<rect x="{x-slot*.24}" y="{y}" width="{slot*.48}" height="{bottom-y}" fill="#{color}"/><text x="{x}" y="{y-5}">{esc(formatted(b,val))}</text><text x="{x}" y="{bottom+25}">{esc(label)}</text>'
         )
+    if b.get("legend"):
+        pieces.append(f'<text x="{w/2}" y="{h-6}">{esc(b["label"])}</text>')
     return "".join(pieces) + "</svg>"
 
 
@@ -100,7 +108,7 @@ def content(b, s, w, h):
                         else s.get("fill", "FFFFFF")
                     )
                 )
-                ink = "FFFFFF" if i == 0 else s["ink"]
+                ink = s.get("on_accent", "FFFFFF") if i == 0 else s["ink"]
                 align = "left" if j in b.get("left_columns", [0]) else "right"
                 va = "top" if "\n" in str(v) or j in b.get("prose_columns", []) and i > 0 else "middle"
                 out.append(
@@ -129,6 +137,9 @@ def html(doc, p, name):
         css = f"left:{x}px;top:{y}px;width:{bw}px;height:{bh}px;font-family:'{face}',sans-serif;font-size:{s['size']}px;line-height:{s['line']};font-weight:{700 if s['bold'] else 400};color:#{s['ink']};background:{'#'+s['fill'] if 'fill' in s else 'transparent'};text-align:{s['align']};justify-content:{v};padding:{gap}px"
         if b["kind"] == "polygon":
             css += ";background:transparent"
+        if s.get("font_latin"):
+            latin = s["font_latin"].replace("\\", "").replace("'", "").replace(";", "")
+            css += f";font-family:'{latin}','{face}',sans-serif"
         if b.get("fit_height") and b["kind"] == "text":
             css += ";height:auto"
         if s.get("stroke") and b["kind"] in ("rect", "node"):
@@ -160,9 +171,7 @@ def html(doc, p, name):
         )
     edges = f'<svg class="edges" viewBox="0 0 {w} {h}" style="color:#{p.get("edge_color","647975")}"><defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker></defs>{"".join(edge_parts)}</svg>'
     css = "*{box-sizing:border-box}html,body{margin:0}main{position:relative;overflow:hidden}.box{position:absolute;display:flex;flex-direction:column;overflow:hidden}.copy{white-space:pre-wrap;overflow-wrap:anywhere;min-height:0;flex:none}img,.edges{width:100%;height:100%}img{object-fit:cover}.edges{position:absolute;inset:0}table{table-layout:fixed;border-collapse:collapse;width:100%;height:100%}td{padding:3px 9px}"
-    bg = "#" + p.get("background", "FFFFFF")
-    if "background_end" in p:
-        bg = f'linear-gradient(to right,{bg},#{p["background_end"]})'
+    bg = web_surface(p, doc["canvas"])
     return f'<!doctype html><html lang="{esc(doc.get("lang","zh-CN"))}"><meta charset="utf-8"><title>{esc(p["id"])}</title><style>{css}</style><main style="width:{w}px;height:{h}px;background:{bg}">{edges}{"".join(items)}</main></html>'
 
 

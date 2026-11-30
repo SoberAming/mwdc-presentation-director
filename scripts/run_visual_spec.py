@@ -66,7 +66,8 @@ def main():
     parser.add_argument('--exact-backgrounds', action='store_true',
                         help='Replay the authored backgrounds and fonts of a historical spec')
     parser.add_argument('--exact-fonts', action='store_true', help='Use the authored fonts without automatic planning')
-    parser.add_argument('action', choices=('probe', 'trial', 'plan-cases', *DRIVERS))
+    delivery_actions = ('deliver', 'accept-external', 'check-delivery')
+    parser.add_argument('action', choices=('probe', 'trial', 'plan-cases', *delivery_actions, *DRIVERS))
     args, extra = parser.parse_known_args()
     exact_fonts = args.exact_fonts or args.exact_backgrounds
     if args.action == 'probe' and (extra or exact_fonts):
@@ -79,8 +80,13 @@ def main():
         parser.error('choose either automatic fonts or exact fonts')
     runtime = compatible_python(args.python)
     if args.action == 'probe':
-        print(json.dumps({'status': 'ready', **runtime}, ensure_ascii=True))
+        root = Path(__file__).resolve().parents[1]
+        version = json.loads((root / "package.json").read_text(encoding="utf-8-sig"))["version"]
+        print(json.dumps({'status': 'ready', 'skill_version': version, 'entry': str(root / "SKILL.md"), **runtime}, ensure_ascii=True))
         return 0
+    if args.action in delivery_actions:
+        driver = Path(__file__).resolve().with_name('slide_delivery.py')
+        return subprocess.call([runtime['python'], '-B', str(driver), args.action, *extra])
     if args.action in {'trial', 'plan-cases'} or any(x == '--artboards' or x.startswith('--artboards=') for x in extra):
         if args.action not in {'build', 'verify', 'trial', 'plan-cases'} or exact_fonts:
             parser.error('artboards accept build, verify or trial with role fonts declared in the specification')

@@ -57,7 +57,7 @@ def style(doc, b):
     return s
 
 
-def load(path, planning=False):
+def load(path, planning=False, enable_appearance=True):
     path = Path(path).resolve()
     d = json.loads(path.read_text(encoding="utf-8-sig"))
     demand(d.get("format") == "editable-artboards/1", "Unknown artboard format")
@@ -66,6 +66,17 @@ def load(path, planning=False):
     d["canvas"] = [w, h]
     unique_ids(d["pages"])
     demand(d["pages"], "Empty deck")
+    for p in d["pages"]:
+        demand(not any(k.startswith("_") for k in p), "Reserved internal page field")
+        for b in p["blocks"]:
+            demand(not any(k.startswith("_") for k in b), "Reserved internal object field")
+            if b["kind"] == "photo":
+                src = (path.parent / b["src"]).resolve()
+                demand(src.is_file(), f"Missing image {src}")
+                b["_path"] = src
+    if enable_appearance:
+        from artboard_appearance import prepare
+        prepare(d)
     for p in d["pages"]:
         ids = unique_ids(p["blocks"])
         demand(
@@ -77,7 +88,6 @@ def load(path, planning=False):
         kinds = {b["id"]: b["kind"] for b in p["blocks"]}
         for b in p["blocks"]:
             k = b["kind"]
-            demand(not any(key.startswith("_") for key in b), "Reserved internal object field")
             demand(k in KINDS, f"Unsupported editable object {k}")
             s = style(d, b)
             if k in ("node", "text"):
@@ -91,9 +101,6 @@ def load(path, planning=False):
                     "Polygon vertices must span a unit frame",
                 )
             if k == "photo":
-                src = (path.parent / b["src"]).resolve()
-                demand(src.is_file(), f"Missing image {src}")
-                b["_path"] = src
                 demand(
                     all(0 <= v <= 1 for v in b.get("focus", [0.5, 0.5]))
                     and len(b.get("focus", [0.5, 0.5])) == 2,
@@ -109,6 +116,8 @@ def load(path, planning=False):
                 demand(len(heights) == len(rows) and min(heights) > 0, "Invalid row heights")
             if k == "chart":
                 cats, vals = b["categories"], b["values"]
+                if "legend" in b:
+                    demand(isinstance(b["legend"], bool), "legend must be boolean")
                 demand(
                     set(b.get("review_on_edit", [])) <= ids
                     and b["id"] not in b.get("review_on_edit", []),
@@ -200,7 +209,35 @@ def weights(seq, total):
 
 
 def formatted(b, value):
-    return format(value, b.get("number_format", ".1f"))
+    default = ".0f" if count_axis(b) else ".1f"
+    return format(value, b.get("number_format", default))
+
+
+def count_axis(chart):
+    if "integer_ticks" in chart:
+        demand(isinstance(chart["integer_ticks"], bool), "integer_ticks must be boolean")
+        return chart["integer_ticks"]
+    return chart.get("excel_format") in ("0", "#,##0") and all(
+        float(v).is_integer() for v in chart["values"]
+    )
+
+
+def axis_step(chart):
+    maximum = chart["max"]
+    integral = count_axis(chart)
+    if "major_unit" in chart:
+        step = chart["major_unit"]
+    elif integral:
+        exponent = max(0, math.floor(math.log10(max(1, maximum / 3))))
+        candidates = [n * 10**exponent for n in (1, 2, 5, 10)]
+        step = min(candidates, key=lambda n: abs(maximum/n - 3.5))
+    else:
+        step = maximum / 3
+    demand(isinstance(step, (float, int)) and not isinstance(step, bool) and math.isfinite(step)
+           and step > 0 and maximum / step <= 100, "Invalid chart scale or too many ticks")
+    if integral:
+        demand(float(step).is_integer(), "Count axis requires a whole major unit")
+    return step
 
 
 def geometry(layout):

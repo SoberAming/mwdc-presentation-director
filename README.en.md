@@ -6,6 +6,8 @@ An agent skill for creating, redesigning, and reviewing editable PowerPoint pres
 
 ## How a reading task shapes a slide
 
+RC3 carries the selected layout, background, palette and font roles from the browser proof into the editable deck. Its delivery receipt identifies the exported file after copying or renaming. Optional checks cover native tables, charts, connectors and required evidence across slides. [Delivery workflow](references/candidate-delivery.md)
+
 In one warehouse review, an inspector needs to spot damage, a manager needs to check a rate, and a team lead needs to know when to repack a box. Each question calls for a different visual and a different kind of edit in PowerPoint.
 
 ```mermaid
