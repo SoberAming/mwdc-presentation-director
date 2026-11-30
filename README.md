@@ -41,9 +41,11 @@
 
 ## 安装与使用
 
-[下载 V2.1.8 完整版](https://github.com/SoberAming/mwdc-presentation-director/releases/download/v2.1.8/mwdc-presentation-director-v2.1.8-full.zip)
+[下载 V2.1.8 完整版](https://github.com/SoberAming/presentation-director/releases/download/v2.1.8/mwdc-presentation-director-v2.1.8-full.zip)
 
 **Codex 本地使用。** 解压完整版，将整个 `mwdc-presentation-director` 文件夹放入项目的 `.agents/skills/`，或用户目录下的 `~/.agents/skills/`。确认文件夹内直接包含 `SKILL.md`。之后在 Codex CLI 或 IDE 扩展中用 `/skills` 选择技能，或在请求中输入 `$mwdc-presentation-director`。安装后若没有出现在列表中，可重启 Codex。[Codex 技能安装与发现](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
+
+[使用指南](docs/usage.zh-CN.md) · 查看各版本更新、模型建议、Codex 和 WorkBuddy 调用方法，以及五条示例提示词。
 
 ### 示例提示词
 

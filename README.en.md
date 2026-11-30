@@ -41,9 +41,11 @@ An original store-opening checklist used a 5 × 3 native table to combine short 
 
 ## Install and use
 
-[Download the V2.1.8 full edition](https://github.com/SoberAming/mwdc-presentation-director/releases/download/v2.1.8/mwdc-presentation-director-v2.1.8-full.zip)
+[Download the V2.1.8 full edition](https://github.com/SoberAming/presentation-director/releases/download/v2.1.8/mwdc-presentation-director-v2.1.8-full.zip)
 
 **Codex.** Extract the full ZIP and place the entire `mwdc-presentation-director` folder in your project’s `.agents/skills/` directory or your user-level `~/.agents/skills/` directory. The folder should contain `SKILL.md` directly. In the Codex CLI or IDE extension, select it in the skill picker or mention `$mwdc-presentation-director` in a prompt. Restart Codex if the skill does not appear after installation. [Codex skill discovery](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
+
+[Usage guide (Chinese)](docs/usage.zh-CN.md) · Version history, recommended models, Codex and WorkBuddy setup, and five prompts you can copy.
 
 ### Example prompt
 
